@@ -2199,7 +2199,7 @@
     fetch(PAYMENT_WORKER_URL + '/create-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: pendingAmount })
+      body: JSON.stringify({ items: pendingOrderItems })
     })
     .then(r => r.json())
     .then(order => {
@@ -2761,6 +2761,128 @@
   scrollLockObserver.observe(document.getElementById('imageLightbox'), { attributes:true, attributeFilter:['class'] });
   scrollLockObserver.observe(document.getElementById('welcome'), { attributes:true, attributeFilter:['style'] });
   updateScrollLock();
+
+</script>
+<script>
+(() => {
+  const css = `
+  :root{--ink:#17201a;--paper:#fff;--surface:#f4f6f3;--line:#e4e8e2;--muted:#6c756e;
+    --accent:#2f6b3a;--accent-ink:#fff;--glass-bg:rgba(255,255,255,.82);--glass-border:#e4e8e2}
+  #welcome,#loginModal{background:#fff}
+  #welcome img{width:96px;height:96px;border-radius:26px;animation:nxPop .8s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes nxPop{from{opacity:0;transform:scale(.5)}}
+  #topbar,#bottombar{box-shadow:0 8px 28px rgba(23,32,26,.08)}
+  .search-wrap,.icon-btn,.icon-btn:hover,.form-input,.login-box input,.login-box input:focus,
+  .auth-tabs,.qty-stepper button,.cart-item .ci-remove,#drawer .close-drawer,.login-box .close-drawer,
+  .section-title span.tag,.profile-edit{background:var(--surface);border-color:var(--line)}
+  #drawer{background:#fff;border-color:var(--line)}
+  .login-box{box-shadow:0 20px 60px rgba(23,32,26,.12)}
+  .google-btn{border:1px solid var(--line)}
+  .toggle{background:#cdd3cc}.toggle.on{background:var(--accent)}.toggle.on::after{background:#fff}
+  .nav-item.active svg{stroke:#fff}.nav-item.active .nav-label{color:#fff}
+  #orderSuccessModal .success-check svg{stroke:#fff}
+  .card{background:#fff;border-color:var(--line);border-radius:18px;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card:hover{box-shadow:0 14px 28px rgba(23,32,26,.1)}
+  .card .img-wrap,.pd-carousel{background:var(--surface)}
+  .card .add-btn:hover svg{stroke:#fff}
+  .card .buy-btn,.btn-primary,#checkoutBtn,.pd-buy-btn,.pd-add-btn{border-radius:999px}
+  .discount-badge{color:var(--accent);background:#e5f0e6}
+  .hero{min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+  .hero-bg.show ~ *:not(button){color:#fff}
+  .nx-cats{display:flex;gap:8px;overflow-x:auto;margin:-14px 0 28px;scrollbar-width:none}
+  .nx-cats button{flex:0 0 auto;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+  .nx-rail{margin-bottom:36px;overflow:hidden}
+  .nx-stage{height:300px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;position:relative}
+  .nx-ring{position:absolute;left:50%;top:24px;transform-style:preserve-3d}
+  .nx-item{position:absolute;left:-75px;width:150px;text-align:center;cursor:pointer;border:0;background:none;color:var(--ink)}
+  .nx-item::before{content:"";display:block;width:22px;height:18px;margin:0 auto -1px;
+    border:2px solid #9aa39b;border-bottom:0;border-radius:12px 12px 0 0}
+  .nx-item img{width:150px;height:200px;object-fit:contain;background:var(--surface);border-radius:14px;
+    border-top:3px solid #9aa39b;pointer-events:none}
+  .nx-item span{display:block;margin-top:8px;font-size:12px;font-weight:600}
+  .nx-rail input{display:block;width:60%;max-width:280px;margin:0 auto;accent-color:var(--accent)}
+  `;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+
+  // Demo "Payment methods" page hata diya: site ko card number kabhi nahi lena chahiye
+  document.getElementById('rowPaymentMethods').style.display = 'none';
+
+  const grid = document.getElementById('homeGrid');
+  const title = grid.previousElementSibling;
+  const cats = Object.assign(document.createElement('div'), { className: 'nx-cats' });
+  const rail = Object.assign(document.createElement('div'), { className: 'nx-rail' });
+  rail.innerHTML = `<div class="section-title">The rail</div>
+    <div class="nx-stage"><div class="nx-ring"></div></div>
+    <input type="range" min="0" max="360" value="0" aria-label="Rail ghumao">`;
+  title.before(cats, rail);
+
+  const stage = rail.querySelector('.nx-stage');
+  const ring = rail.querySelector('.nx-ring');
+  const slider = rail.querySelector('input');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle = 0, radius = 0, step = 0, startX = null, startAngle = 0, moved = false, pausedUntil = 0;
+  const pause = () => { pausedUntil = Date.now() + 3000; };
+
+  function draw() {
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${angle}deg)`;
+    [...ring.children].forEach((el, i) => {
+      const facing = Math.cos((i * step + angle) * Math.PI / 180);
+      el.style.opacity = 0.25 + 0.75 * Math.max(0, facing);
+      el.style.pointerEvents = facing > 0.3 ? 'auto' : 'none';
+    });
+    slider.value = ((-angle % 360) + 360) % 360;
+  }
+
+  function showCategory(cat) {
+    goPage('products');
+    const list = products.filter(p => p.cat === cat);
+    document.getElementById('productsGrid').innerHTML = list.map(cardHTML).join('');
+    document.getElementById('productCountTag').textContent = list.length + ' items';
+    document.getElementById('collectionLabel').textContent = cat;
+    document.getElementById('collectionBanner').style.display = 'flex';
+  }
+
+  function build() {
+    if (!products.length) return;
+    cats.replaceChildren(...[...new Set(products.map(p => p.cat))].map(c => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: c });
+      b.onclick = () => showCategory(c);
+      return b;
+    }));
+    const items = products.slice(0, 10);
+    step = 360 / items.length;
+    radius = Math.max(190, Math.round(85 / Math.tan(Math.PI / Math.max(items.length, 3))));
+    ring.replaceChildren(...items.map((p, i) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'nx-item' });
+      b.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+      const img = Object.assign(document.createElement('img'), { src: productImg(p, 300, 400), alt: p.name });
+      b.append(img, Object.assign(document.createElement('span'), { textContent: p.name }));
+      b.onclick = () => { if (!moved) openProductDetail(p.seed); };
+      return b;
+    }));
+    draw();
+  }
+
+  stage.addEventListener('pointerdown', e => { startX = e.clientX; startAngle = angle; moved = false; pause(); });
+  addEventListener('pointermove', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) moved = true;
+    angle = startAngle + dx * 0.35;
+    pause(); draw();
+  });
+  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { startX = null; }));
+  slider.addEventListener('input', () => { angle = -slider.value; pause(); draw(); });
+
+  (function spin() {
+    if (!calm && startX === null && Date.now() > pausedUntil && stage.offsetParent) { angle -= 0.15; draw(); }
+    requestAnimationFrame(spin);
+  })();
+
+  new MutationObserver(build).observe(grid, { childList: true });
+  build();
+})();
 
 </script>
 </body>
