@@ -1,5 +1,5 @@
 /* NXTSOUL service worker — offline shell, never touches payments/auth/API calls */
-const VERSION = 'nxtsoul-v1';
+const VERSION = 'nxtsoul-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
