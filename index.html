@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>(function(){var d=document.documentElement,t='light',mo='full';try{var s=localStorage.getItem('nxt_theme');if(s==='light'||s==='dark'){t=s;}var m=localStorage.getItem('nxt_motion');if(m==='full'||m==='reduced'){mo=m;}else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){mo='reduced';}}catch(e){}
-d.setAttribute('data-theme',t);d.setAttribute('data-motion',mo);
+d.setAttribute('data-theme',t);d.setAttribute('data-motion',mo);d.className+=' intro-on';
 var ua=navigator.userAgent||'';if(/(Chrome|Chromium)\/\d+/.test(ua)&&!/CriOS|FxiOS|EdgiOS|Firefox/.test(ua)){d.className+=' lg-svg';}
 var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('content',t==='dark'?'#0a0a0a':'#ffffff');}})();</script>
 <title>NXTSOUL</title>
@@ -647,7 +647,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     touch-action:none; cursor:grab; transform-origin:50% 0; outline:none;
     -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
   }
-  body.scene-open #themeCord{ z-index:520; height:100px; }
+  body.scene-open #themeCord{ z-index:520; height:58px; }
   body.scene-dark #themeCord .cord-line{ background:rgba(255,255,255,.6); }
   #themeCord.drag{ cursor:grabbing; }
   #themeCord .cord-line{
@@ -728,8 +728,6 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   .auth-inner{ padding:20px 24px max(22px, env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
   #loginModal.show .auth-sheet{ animation:sheetIn .6s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes sheetIn{ from{ transform:translateY(46px); opacity:0; } to{ transform:none; opacity:1; } }
-  #loginModal[data-mode="signup"] .auth-hero{ display:none; }
-  @media (min-height:930px){ #loginModal[data-mode="signup"] .auth-hero{ display:flex; } }
   @media (max-height:720px){ .auth-hero p{ display:none; } .auth-hero h1{ font-size:34px; } .auth-hero{ padding-bottom:16px; } }
   @media (max-height:600px){ .auth-hero{ display:none; } }
   @media (min-width:700px){ .auth-sheet{ border-radius:28px; border-bottom:1px solid var(--line); margin-bottom:6vh; } }
@@ -1228,6 +1226,134 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   :root[data-motion="reduced"] #loginModal.show .coin img, :root[data-motion="reduced"] #loginModal.show .auth-hero p, :root[data-motion="reduced"] #loginModal.show .auth-primary::after{ animation:none; }
   @keyframes sheetFade{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
 
+  /* ===== App-start intro: hanger drops in, NXTSOUL hangs from it on threads ===== */
+  #intro{ position:fixed; inset:0; z-index:2000; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    opacity:1; transition:opacity .28s ease; overflow:hidden; animation:inFail .01s linear 2.8s forwards; }
+  #intro.out{ opacity:0; pointer-events:none; }
+  @keyframes inFail{ to{ opacity:0; visibility:hidden; pointer-events:none; } }
+  html.intro-on #welcome, html.intro-on #welcome *{ animation-play-state:paused !important; }
+
+  .in-drop{ font-size:calc(min(300px, 80vw) / 30); width:30em; margin-top:-7vh; animation:inDrop .52s cubic-bezier(.2,.9,.28,1.08) both; }
+  .in-rig{ transform-origin:50% 0; animation:inSway 1s cubic-bezier(.35,.1,.3,1) .4s both; }
+  @keyframes inDrop{ from{ transform:translateY(-80vh) rotate(-6deg); } to{ transform:none; } }
+  @keyframes inSway{ 0%{ transform:rotate(0); } 26%{ transform:rotate(-2.8deg); } 56%{ transform:rotate(1.8deg); } 80%{ transform:rotate(-.7deg); } 100%{ transform:rotate(0); } }
+
+  .in-hanger{ display:block; width:30em; height:10em; overflow:visible; position:relative; z-index:2; }
+  .in-hanger path{ fill:none; stroke:var(--ink); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  .in-row{ --L:4.4em; display:flex; justify-content:center; align-items:flex-start; gap:.7em; margin-top:-.6em; position:relative; z-index:1; }
+  .in-l{ position:relative; display:block; flex:none; transform-origin:50% 0;
+    --d: calc(.28s + var(--i) * .04s);
+    animation:inSwing .7s cubic-bezier(.3,.6,.35,1) calc(var(--d) + .27s) both; }
+  @keyframes inSwing{ 0%{ transform:rotate(0); } 24%{ transform:rotate(calc(var(--s) * 6deg)); } 52%{ transform:rotate(calc(var(--s) * -3.5deg)); } 78%{ transform:rotate(calc(var(--s) * 1.6deg)); } 100%{ transform:rotate(0); } }
+  /* lime knot where each pair of threads ties off on the bar */
+  .in-l::before{ content:""; position:absolute; top:-.28em; left:50%; width:.56em; height:.56em; margin-left:-.28em; border-radius:50%;
+    background:var(--hl); box-shadow:0 0 0 1px var(--ink); z-index:3; animation:inShow .01s step-end var(--d) both; }
+  .in-t{ display:block; width:100%; height:var(--L); overflow:visible; transform-origin:50% 0;
+    animation:inThread .4s cubic-bezier(.3,1.3,.4,1) var(--d) both; }
+  .in-t path{ fill:none; stroke:var(--ink); stroke-width:1.2px; vector-effect:non-scaling-stroke; stroke-linecap:round; opacity:.9; }
+  .in-g{ display:block; margin-top:-.25em; position:relative; overflow:visible; fill:var(--ink);
+    animation:inFall .4s cubic-bezier(.3,1.3,.4,1) var(--d) both, inShow .01s step-end var(--d) both; }
+  @keyframes inThread{ from{ transform:scaleY(0); } to{ transform:none; } }
+  @keyframes inFall{ from{ transform:translateY(calc(-1 * var(--L))); } to{ transform:none; } }
+  @keyframes inShow{ from{ opacity:0; } to{ opacity:1; } }
+
+  html[data-motion="reduced"] #intro *{ animation:none !important; }
+  html[data-motion="reduced"] #intro{ transition-duration:.2s; }
+
+  /* ===== layout pass: search under the bar, smaller banner, compact sign-up, iPhone polish ===== */
+  main{ padding-top:calc(80px + env(safe-area-inset-top)); }
+  #themeCord{ height:calc(76px + env(safe-area-inset-top)); }
+  #topbar{ padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:8px; }
+
+  .search-row{ display:none; margin:0 0 16px; }
+  body:not([data-page]) .search-row, body[data-page="home"] .search-row, body[data-page="products"] .search-row{ display:block; }
+  .search-row .search-wrap{ position:relative; max-width:none; width:100%; height:46px; padding:0 14px 0 16px; gap:11px; background:var(--fill-1); }
+  .search-row .search-wrap input{ font-size:16px; height:100%; }
+  .search-row .search-wrap:focus-within{ border-color:var(--accent-line); background:var(--paper); box-shadow:0 0 0 3px var(--accent-wash); }
+  .search-x{ display:none; flex:none; width:26px; height:26px; border:0; border-radius:50%; background:var(--fill-3); align-items:center; justify-content:center; cursor:pointer; padding:0; }
+  .search-x svg{ opacity:.7; }
+  .search-wrap.has-q .search-x{ display:flex; }
+  .search-wrap input::-webkit-search-cancel-button{ display:none; }
+
+  /* ---- smaller banner ---- */
+  .hero{ padding:4px 0 22px; margin:0 0 22px; }
+  .hero h1{ font-size:clamp(28px,8.4vw,44px); margin:10px 0 10px; line-height:.98; }
+  .hero p{ font-size:13.5px; margin-bottom:16px; }
+  .hero button{ padding:11px 20px; font-size:13px; }
+  .hero.has-img{ min-height:clamp(176px,25vh,236px); margin-bottom:22px; padding:0; }
+  .hero.has-img > *:not(.hero-bg){ margin-left:16px; margin-right:16px; }
+  .hero.has-img .eyebrow{ font-size:11.5px; }
+  .hero.has-img h1{ font-size:clamp(22px,6.6vw,32px); margin:6px 0 6px; max-width:16ch; }
+  .hero.has-img p{ font-size:12.5px; line-height:1.4; margin-bottom:12px; max-width:34ch; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .hero.has-img button{ padding:9px 16px; font-size:12.5px; margin-bottom:16px; }
+
+  /* ---- compact auth sheet (sign-up was too tall) ---- */
+  .auth-sheet{ max-height:min(86vh, calc(100dvh - 84px)); }
+  .auth-inner{ padding:14px 22px max(16px, env(safe-area-inset-bottom)); }
+  .auth-topline{ margin-bottom:0; }
+  .auth-inner h2{ font-size:21px; margin:2px 0 2px; }
+  .auth-intro{ font-size:13px; line-height:1.4; margin-bottom:10px; }
+  .auth-inner .field{ margin-bottom:9px; }
+  .auth-inner label{ margin-bottom:4px; font-size:11.5px; }
+  .auth-inner .control input{ height:45px; }
+  .auth-strength{ margin:-3px 0 9px; }
+  .auth-strength.on:not(.has){ display:none; }
+  .auth-strength small{ margin-top:3px; min-height:0; }
+  .auth-primary{ height:52px; margin-top:2px; }
+  .auth-or{ margin:12px 0 10px; }
+  .auth-google{ height:45px; }
+  .auth-switch{ margin-top:12px; }
+  .auth-foot{ margin-top:6px; }
+  #loginModal[data-mode="signup"] .auth-intro, #loginModal[data-mode="signup"] .auth-foot{ display:none; }
+  #loginModal[data-mode="signup"] .auth-inner h2{ margin-bottom:8px; }
+  .auth-hero{ padding-bottom:18px; }
+  @media (max-height:760px){
+    .auth-inner .field{ margin-bottom:7px; }
+    .auth-inner .control input{ height:42px; }
+    .auth-primary{ height:48px; }
+    .auth-google{ height:42px; }
+    .auth-or{ margin:9px 0 8px; }
+    .auth-switch{ margin-top:9px; }
+  }
+
+  /* ---- iPhone / app polish ---- */
+  html{ overscroll-behavior-y:none; }
+  .card, .nav-item, .icon-btn, .add-btn, button, .drawer a, #drawer a{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  a, button, .card, .nav-item, .icon-btn, .add-btn{ touch-action:manipulation; }
+  input, textarea, select{ -webkit-user-select:text; user-select:text; }
+  @supports (-webkit-touch-callout:none){ input, select, textarea{ font-size:16px !important; } }
+  #themeCord{ transition:opacity .25s ease; }
+  body.scrolled:not(.scene-open) #themeCord{ opacity:0; pointer-events:none; }
+
+  /* ===== product open morph + add-to-cart runner ===== */
+  .pd-ghost{ position:fixed; z-index:310; object-fit:cover; border-radius:3px; pointer-events:none; box-shadow:0 22px 44px rgba(0,0,0,.24); will-change:left,top,width,height; background:var(--img-bg); }
+  .fullpage.pd-measure{ transition:none !important; }
+  .fullpage.pd-rise > *:not(.fp-header):not(.pd-carousel){ animation:pdRise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.18s + var(--k, 0) * 42ms); }
+  .fullpage.pd-rise > .fp-header{ animation:pdRise .45s cubic-bezier(.2,.8,.2,1) .05s both; }
+  @keyframes pdRise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+
+  .cr-layer{ position:fixed; inset:0; z-index:1500; pointer-events:none; overflow:hidden; }
+  .cr-ghost{ position:absolute; left:0; top:0; transform-origin:0 0; object-fit:cover; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.28); will-change:transform; background:var(--img-bg); }
+  .cr-cart{ position:absolute; left:0; top:0; width:100px; height:78px; transform-origin:50% 100%; will-change:transform; }
+  .cr-svg{ display:block; overflow:visible; filter:drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 7px 7px rgba(0,0,0,.16)); }
+  .cr-ink path{ fill:none; stroke:var(--ink); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+  .cr-svg .wh{ transform-box:fill-box; transform-origin:center; animation:crSpin .3s linear infinite; }
+  .cr-svg .wh circle{ fill:var(--hl); stroke:var(--ink); stroke-width:3; }
+  .cr-svg .wh path{ fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; }
+  @keyframes crSpin{ to{ transform:rotate(360deg); } }
+  html[data-motion="reduced"] .cr-layer, html[data-motion="reduced"] .pd-ghost{ display:none; }
+
+  /* skeleton cards */
+  .sk{ position:relative; overflow:hidden; background:var(--fill-2); border-radius:3px; }
+  .sk::after{ content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation:skMove 1.3s ease-in-out infinite; }
+  :root[data-theme="dark"] .sk::after{ background:linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
+  @keyframes skMove{ to{ transform:translateX(100%); } }
+  .sk-card .sk-img{ aspect-ratio:4/5; min-height:150px; }
+  .sk-card .sk-l{ height:10px; margin-top:12px; width:62%; }
+  .sk-card .sk-l.s{ width:34%; }
+  html[data-motion="reduced"] .sk::after{ animation:none; }
+
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
@@ -1237,7 +1363,9 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
 </head>
 <body>
 
-    <div id="welcome">
+    <div id="intro" aria-hidden="true"><div class="in-drop"><div class="in-rig"><svg class="in-hanger" viewBox="0 0 300 100" aria-hidden="true"><path d="M150 44V32C150 26 158 24 160 18C162 11 157 5 150 5C144 5 140 9 140 14"/><path d="M150 44C128 54 70 74 14 94M150 44C172 54 230 74 286 94M14 94H286"/></svg><div class="in-row"><span class="in-l" style="--i:0;--s:1;width:3.10em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L12 100M50 0L88 100"/></svg><svg class="in-g" viewBox="0 0 40.5 35.2" style="width:3.10em;height:2.69em"><path d="M0 34.6V0.6H9L26.6 16.5Q27.1 16.8 27.8 17.5Q28.5 18.2 29.3 19Q30 19.7 30.6 20.3H31.1Q31 19.5 31 18.1Q31 16.8 31 15.7V0.6H40.5V34.6H31.6L14.4 19.1Q13.2 18 11.9 16.8Q10.6 15.5 9.9 14.7H9.5Q9.5 15.4 9.5 16.8Q9.5 18.2 9.5 19.9V34.6Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:1;--s:1;width:3.41em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L15 100M50 0L85 100"/></svg><svg class="in-g" viewBox="0 0 44.6 35.2" style="width:3.41em;height:2.69em"><path d="M0 34.6 16.1 17 1.5 0.6H14.5L22.4 10.1H22.9L31.2 0.6H43.2L28.5 16.6L44.6 34.6H31.6L22.2 23.5H21.7L12.1 34.6Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:2;--s:1;width:3.02em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L20 100M50 0L80 100"/></svg><svg class="in-g" viewBox="0 0 39.5 35.2" style="width:3.02em;height:2.69em"><path d="M14.7 34.6V8.7H0V0.6H39.5V8.7H24.8V34.6Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:3;--s:1;width:2.92em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L26 100M50 0L78 100"/></svg><svg class="in-g" viewBox="0 0 38.2 35.2" style="width:2.92em;height:2.69em"><path d="M19.8 35.2Q15.7 35.2 12.1 34.7Q8.5 34.2 5.8 33Q3.1 31.7 1.5 29.5Q0 27.3 0 23.9Q0 23.8 0 23.6Q0 23.4 0 23.3H9.9Q9.9 23.5 9.9 23.7Q9.8 23.9 9.8 24.2Q9.8 25.7 11 26.5Q12.1 27.4 14.2 27.8Q16.3 28.1 19.1 28.1Q20.3 28.1 21.5 28Q22.7 28 23.8 27.8Q25 27.6 25.9 27.3Q26.8 26.9 27.3 26.4Q27.8 25.9 27.8 25.1Q27.8 24.1 26.7 23.4Q25.6 22.8 23.6 22.4Q21.7 22.1 19.3 21.8Q16.9 21.5 14.3 21.1Q11.7 20.7 9.3 20Q6.9 19.2 5 18Q3 16.9 1.9 15Q0.8 13.1 0.8 10.4Q0.8 7.7 2.1 5.7Q3.5 3.8 6 2.5Q8.4 1.2 11.8 0.6Q15.2 0 19.1 0Q23.2 0 26.4 0.6Q29.7 1.3 32.1 2.5Q34.5 3.8 35.7 5.7Q37 7.6 37 10.2V10.9H27.2V10.5Q27.2 9.4 26.3 8.6Q25.4 7.8 23.7 7.3Q22 6.9 19.6 6.9Q16.7 6.9 14.8 7.2Q12.9 7.6 12 8.2Q11.1 8.8 11.1 9.6Q11.1 10.6 12.3 11.2Q13.4 11.8 15.4 12.1Q17.3 12.4 19.7 12.7Q22.1 13 24.7 13.4Q27.3 13.8 29.7 14.5Q32.1 15.2 34 16.4Q35.9 17.6 37.1 19.3Q38.2 21.1 38.2 23.8Q38.2 27.9 35.9 30.4Q33.5 32.9 29.3 34Q25.2 35.2 19.8 35.2Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:4;--s:1;width:3.41em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L28 100M50 0L72 100"/></svg><svg class="in-g" viewBox="0 0 44.6 35.2" style="width:3.41em;height:2.69em"><path d="M22.3 35.2Q15.5 35.2 10.4 33.1Q5.4 31 2.7 27.1Q0 23.1 0 17.6Q0 12 2.7 8.1Q5.4 4.2 10.4 2.1Q15.5 0 22.3 0Q29.2 0 34.2 2.1Q39.2 4.2 41.9 8.1Q44.6 12 44.6 17.6Q44.6 23.1 41.9 27.1Q39.2 31 34.2 33.1Q29.2 35.2 22.3 35.2ZM22.3 27.7Q25 27.7 27.2 27.1Q29.4 26.4 31 25.2Q32.6 23.9 33.4 22.1Q34.3 20.4 34.3 18.1V17Q34.3 14.7 33.4 13Q32.6 11.2 31 10Q29.4 8.7 27.2 8.1Q25 7.5 22.3 7.5Q19.7 7.5 17.5 8.1Q15.3 8.7 13.7 10Q12.1 11.2 11.2 13Q10.4 14.7 10.4 17V18.1Q10.4 20.4 11.2 22.1Q12.1 23.9 13.7 25.2Q15.3 26.4 17.5 27.1Q19.7 27.7 22.3 27.7Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:5;--s:1;width:3.04em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L12 100M50 0L88 100"/></svg><svg class="in-g" viewBox="0 0 39.8 35.2" style="width:3.04em;height:2.69em"><path d="M19.9 35.2Q13.2 35.2 8.8 33.2Q4.3 31.3 2.2 27.5Q0 23.8 0 18.6V0.6H10.1V18.1Q10.1 22.7 12.6 25.2Q15.2 27.7 19.9 27.7Q24.6 27.7 27.2 25.2Q29.7 22.7 29.7 18.1V0.6H39.8V18.6Q39.8 23.8 37.6 27.5Q35.5 31.3 31 33.2Q26.6 35.2 19.9 35.2Z" transform="scale(1.000)"/></svg></span><span class="in-l" style="--i:6;--s:1;width:2.44em"><svg class="in-t" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0L10 100M50 0L26 100"/></svg><svg class="in-g" viewBox="0 0 31.9 35.2" style="width:2.44em;height:2.69em"><path d="M0 34.6V0.6H10.1V26.5H31.9V34.6Z" transform="scale(1.000)"/></svg></span></div></div></div></div>
+<script>(function(){var d=document.documentElement,el=document.getElementById("intro");if(!el)return;var red=d.getAttribute("data-motion")==="reduced",T=red?600:1060,go=false;function start(){if(go)return;go=true;setTimeout(function(){el.classList.add("out");d.classList.remove("intro-on");},T);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},T+320);}el.addEventListener("animationstart",function(e){if(e.animationName==="inDrop")start();});setTimeout(start,red?0:1500);})();</script>
+<div id="welcome">
     <div class="w-stage">
       <div class="tag-shadow"></div>
       <div class="tag-rig">
@@ -1374,10 +1502,6 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   <div id="app">
   <div id="topbar">
     <div class="left-group">
-      <div class="search-wrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" type="text" placeholder="Search products...">
-      </div>
       <div class="icon-btn" id="cartBtn">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-badge" id="cartCount">0</span>
@@ -1408,6 +1532,12 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   </div>
 
   <main>
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="text" placeholder="Search products" enterkeyhint="search" autocomplete="off">
+      <button type="button" class="search-x" id="searchClear" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    </div>
     <!-- HOME -->
     <section class="page active" id="page-home">
       <div id="resumeOrderBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; background:var(--accent); color:var(--accent-ink); border-radius:14px; padding:14px 16px; margin-bottom:16px;">
@@ -1423,7 +1553,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
       </div>
 
       <div class="section-title">Trending now <span class="tag" id="homeCountTag">8 items</span></div>
-      <div class="grid" id="homeGrid"><p style="color:var(--muted);font-size:13px;">Loading products...</p></div>
+      <div class="grid" id="homeGrid"><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div></div>
     </section>
 
     <!-- PRODUCTS -->
@@ -1934,7 +2064,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   function cardHTML(p, idx){
     const oos = (p.stock !== undefined && p.stock <= 0);
     return `
-      <div class="card r3d" onclick="openProductDetail('${p.seed}')">
+      <div class="card r3d" onclick="openProductDetail('${p.seed}', this)">
         <div class="img-wrap">
           ${oos ? `<span class="badge" style="background:#666; color:#fff;">Out of Stock</span>` : (p.badge ? `<span class="badge">${p.badge}</span>` : "")}
           <img src="${productImg(p,400,500)}" alt="${p.name}" style="${oos?'opacity:0.45;':''}">
@@ -1993,7 +2123,9 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     const p = products.find(x=>x.seed===seed);
     if(p.stock !== undefined && p.stock <= 0){ alert('Sorry, this item is out of stock.'); return; }
     cartItems.push({ name:p.name, price:priceForSize(p,p.sizes[0]), seed:p.seed, size:p.sizes[0], qty:1, imageUrl:p.imageUrl||'' });
-    renderCart();
+    const btn = e.currentTarget;
+    const fly = cartFly(btn && btn.closest ? btn.closest('.card') : null, null);
+    renderCartSoft(fly); popAdd(btn);
   }
   function removeFromCart(idx){
     cartItems.splice(idx,1);
@@ -2138,7 +2270,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     document.getElementById('imageLightbox').classList.remove('show');
   }
 
-  function openProductDetail(seed){
+  function openProductDetail(seed, cardEl){
     const p = products.find(x=>x.seed===seed);
     detailProduct = p;
     detailSize = p.sizes[0];
@@ -2196,9 +2328,9 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     document.getElementById('pdAddCart').style.opacity = oos ? 0.4 : 1;
     document.getElementById('pdBuyNow').style.opacity = oos ? 0.4 : 1;
     document.getElementById('pdBuyNow').textContent = oos ? 'Out of Stock' : 'Buy Now';
-    productDetailPage.classList.add('open');
+    pdOpenAnimated(cardEl);
   }
-  document.getElementById('closeProductDetail').onclick = ()=> productDetailPage.classList.remove('open');
+  document.getElementById('closeProductDetail').onclick = ()=> pdCloseAnimated();
 
   document.getElementById('qtyMinus').onclick = ()=>{
     if(detailQty>1){ detailQty--; document.getElementById('pdQty').textContent = detailQty; }
@@ -2209,9 +2341,10 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   document.getElementById('pdAddCart').onclick = ()=>{
     const unit = priceForSize(detailProduct, detailSize);
     cartItems.push({ name:detailProduct.name, price:unit, seed:detailProduct.seed, size:detailSize, qty:detailQty, imageUrl:detailProduct.imageUrl||'' });
-    renderCart();
-    productDetailPage.classList.remove('open');
-    cartDrawer.classList.add('open');
+    const fly = cartFly(byId('pdTrack').children[pdActiveIdx], byId('pdAddCart'));
+    renderCartSoft(fly);
+    if(fly){ setTimeout(()=> productDetailPage.classList.remove('open'), 700); setTimeout(()=> cartDrawer.classList.add('open'), 1280); }
+    else { productDetailPage.classList.remove('open'); cartDrawer.classList.add('open'); }
   };
   document.getElementById('pdBuyNow').onclick = ()=>{
     const unit = priceForSize(detailProduct, detailSize);
@@ -2470,9 +2603,9 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   // 2) Email Services > Add a service (connect Gmail or use their default) > copy the Service ID.
   // 3) Email Templates > Create template with a {{code}} and {{to_email}} variable > copy the Template ID.
   // 4) Account > General > copy your Public Key.
-const EMAILJS_PUBLIC_KEY = "mdaEYbeCzs3gt1AA1";
-const EMAILJS_SERVICE_ID = "service_lq3kyqk";
-const EMAILJS_TEMPLATE_ID = "template_932fliw";
+  const EMAILJS_PUBLIC_KEY = "your-public-key";
+  const EMAILJS_SERVICE_ID = "your-service-id";
+  const EMAILJS_TEMPLATE_ID = "your-template-id";
   if(typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'your-public-key'){
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
@@ -2680,6 +2813,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(p.length && p.length < 6) s = 0;
     const lvl = p ? Math.max(1, s) : 0;
     byId('authStrength').querySelectorAll('.bars i').forEach((el,i)=>{ el.className = i < lvl ? 's'+lvl : ''; });
+    byId('authStrength').classList.toggle('has', !!p);
     byId('authStrengthLabel').textContent = !p ? '' : p.length < 6 ? 'Too short. Use at least 6 characters.' : ['', 'Weak', 'Okay', 'Good', 'Strong'][lvl];
   }
   authEl.pass.addEventListener('input', updateStrength);
@@ -3424,6 +3558,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   function goPage(name){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     document.getElementById('page-'+name).classList.add('active');
+    document.body.dataset.page = name;
     navItems.forEach(n=>n.classList.toggle('active', n.dataset.page===name));
     window.scrollTo({top:0, behavior:'smooth'});
     if(name==='orders'){ loadOrders(); }
@@ -3591,7 +3726,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   (function(){
     const cord = byId('themeCord'), bead = cord.querySelector('.cord-bead'), hint = byId('cordHint');
     const MAX = 74, TRIG = 26;
-    const baseH = ()=> document.body.classList.contains('scene-open') ? 100 : 150;
+    let baseCache = 76; const baseH = ()=> baseCache;
     let dragging = false, startY = 0, pull = 0, moved = false, raf = 0;
     const setPull = p => { pull = p; cord.style.height = (baseH() + p) + 'px'; };
     const beadOrigin = ()=>{ const r = bead.getBoundingClientRect(); return { x:r.left + r.width/2, y:r.top + r.height/2 }; };
@@ -3616,7 +3751,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       raf = requestAnimationFrame(step);
     }
     cord.addEventListener('pointerdown', e=>{
-      dragging = true; moved = false; startY = e.clientY;
+      dragging = true; moved = false; startY = e.clientY; baseCache = cord.offsetHeight || baseCache;
       try{ cord.setPointerCapture(e.pointerId); }catch(err){}
       cancelAnimationFrame(raf); cord.classList.remove('swing'); cord.classList.add('drag'); hideHint(true);
       e.preventDefault();
@@ -4051,6 +4186,156 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   // ---- service worker (offline shell + installable) ----
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+  }
+
+  // ---- search clear button + fade the pull-cord while scrolling ----
+  (function(){
+    const inp = byId('searchInput'), clr = byId('searchClear'); if(!inp || !clr) return;
+    const wrap = inp.closest('.search-wrap');
+    const sync = ()=> wrap.classList.toggle('has-q', inp.value.length > 0);
+    inp.addEventListener('input', sync);
+    clr.addEventListener('click', ()=>{ inp.value = ''; sync(); inp.dispatchEvent(new Event('input', { bubbles:true })); inp.focus(); });
+    inp.addEventListener('keydown', e=>{ if(e.key === 'Enter') inp.blur(); });
+    let sc = false;
+    const onScroll = ()=>{ const v = window.scrollY > 36; if(v !== sc){ sc = v; document.body.classList.toggle('scrolled', v); } };
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  })();
+
+  // =========================================================
+  // MOTION — product opens by morphing its photo, add-to-cart runner
+  // =========================================================
+  const EASE_OUT = 'cubic-bezier(.2,.8,.2,1)';
+  let pdSrcCard = null, pdBusy = false;
+
+  function pdGhost(src, r){
+    const g = document.createElement('img');
+    g.className = 'pd-ghost'; g.src = src; g.alt = '';
+    g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
+    document.body.appendChild(g);
+    return g;
+  }
+  const rectFrames = (a, b)=> [
+    { left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:a.height + 'px' },
+    { left:b.left + 'px', top:b.top + 'px', width:b.width + 'px', height:b.height + 'px' }
+  ];
+
+  function pdOpenAnimated(card){
+    const pg = productDetailPage, car = byId('pdCarousel');
+    const img0 = card && card.querySelector ? card.querySelector('.img-wrap img') : null;
+    pdSrcCard = card || null;
+    pg.scrollTop = 0;
+    if(!img0 || !motionOn() || !pg.animate || pdBusy){ pg.classList.add('open'); return; }
+    const from = img0.getBoundingClientRect();
+    if(from.width < 10 || from.bottom < 0 || from.top > innerHeight){ pg.classList.add('open'); return; }
+    pdBusy = true;
+    [].forEach.call(pg.children, (el, i)=> el.style.setProperty('--k', i));
+    pg.classList.remove('pd-rise'); void pg.offsetWidth;
+    pg.classList.add('pd-measure', 'open');
+    const to = car.getBoundingClientRect();
+    const ghost = pdGhost(img0.currentSrc || img0.src, from);
+    car.style.visibility = 'hidden';
+    pg.classList.add('pd-rise');
+    const pageAnim = pg.animate([{ opacity:0, transform:'translateY(22px)' }, { opacity:1, transform:'none' }], { duration:380, easing:EASE_OUT, fill:'both' });
+    const gAnim = ghost.animate(rectFrames(from, to), { duration:540, easing:EASE_OUT, fill:'forwards' });
+    let done = false;
+    const finish = ()=>{
+      if(done) return; done = true;
+      car.style.visibility = ''; ghost.remove(); pageAnim.cancel(); pg.classList.remove('pd-measure'); pdBusy = false;
+      setTimeout(()=> pg.classList.remove('pd-rise'), 1300);
+    };
+    gAnim.onfinish = finish; setTimeout(finish, 900);
+  }
+
+  function pdCloseAnimated(){
+    const pg = productDetailPage;
+    if(!pg.classList.contains('open') || pdBusy) return;
+    const card = pdSrcCard; pdSrcCard = null;
+    const imgEl = card && card.isConnected ? card.querySelector('.img-wrap img') : null;
+    const car = byId('pdCarousel');
+    const active = byId('pdTrack') && byId('pdTrack').children[pdActiveIdx];
+    const to = imgEl ? imgEl.getBoundingClientRect() : null;
+    const from = car.getBoundingClientRect();
+    if(!to || !active || !motionOn() || !pg.animate || pg.scrollTop > 8 || to.bottom < 70 || to.top > innerHeight - 70){ pg.classList.remove('open'); return; }
+    pdBusy = true;
+    const ghost = pdGhost(active.currentSrc || active.src, from);
+    car.style.visibility = 'hidden';
+    pg.classList.add('pd-measure');
+    const pageAnim = pg.animate([{ opacity:1 }, { opacity:0 }], { duration:300, easing:'ease-out', fill:'forwards' });
+    const gAnim = ghost.animate(rectFrames(from, to), { duration:440, easing:EASE_OUT, fill:'forwards' });
+    let done = false;
+    const finish = ()=>{
+      if(done) return; done = true;
+      pg.classList.remove('open'); void pg.offsetWidth;
+      car.style.visibility = ''; ghost.remove(); pageAnim.cancel(); pg.classList.remove('pd-measure', 'pd-rise'); pdBusy = false;
+    };
+    gAnim.onfinish = finish; setTimeout(finish, 800);
+  }
+
+  // ---- cart bump (top bar) ----
+  function bumpCart(){
+    const b = byId('cartBtn'), c = byId('cartCount');
+    if(b && b.animate) b.animate([{ transform:'scale(1)' }, { transform:'scale(1.24) rotate(-9deg)' }, { transform:'scale(.95) rotate(4deg)' }, { transform:'scale(1)' }], { duration:540, easing:'cubic-bezier(.3,1.4,.5,1)' });
+    if(c && c.animate) c.animate([{ transform:'scale(1)' }, { transform:'scale(1.8)' }, { transform:'scale(1)' }], { duration:440, easing:'cubic-bezier(.3,1.6,.5,1)' });
+  }
+  const cartQty = ()=> cartItems.reduce((s, p)=> s + p.qty, 0);
+  // renderCart now, but let the badge count up when the runner reaches it
+  function renderCartSoft(defer){
+    const badge = byId('cartCount'), old = badge.textContent;
+    renderCart();
+    if(!defer) return;
+    badge.textContent = old;
+    setTimeout(()=>{ badge.textContent = String(cartQty()); bumpCart(); }, 1150);
+  }
+  function popAdd(btn){
+    if(btn && btn.animate && motionOn()) btn.animate([{ transform:'scale(.78)' }, { transform:'scale(1.18)' }, { transform:'scale(1)' }], { duration:360, easing:'cubic-bezier(.3,1.5,.5,1)' });
+  }
+
+  // ---- the cart that rolls in, scoops the product and drives off ----
+  let runnerBusy = false;
+  const CART_SVG = '<svg class="cr-svg" viewBox="0 0 100 78" width="100" height="78" aria-hidden="true">' +
+    '<g class="cr-ink"><path d="M3 6H17L27 52H84"/><path d="M21 16H93L85 44H29Z"/><path d="M45 16L47 44M62 16L63 44M78 16L75 44M25 30H90"/></g>' +
+    '<g class="wh"><circle cx="35" cy="65" r="7.5"/><path d="M35 59.5V70.5M29.5 65H40.5"/></g>' +
+    '<g class="wh"><circle cx="77" cy="65" r="7.5"/><path d="M77 59.5V70.5M71.5 65H82.5"/></g></svg>';
+
+  function cartFly(srcEl, laneEl){
+    if(!motionOn() || runnerBusy || !document.body.animate || !srcEl) return false;
+    const img = srcEl.tagName === 'IMG' ? srcEl : srcEl.querySelector('.img-wrap img, img');
+    if(!img) return false;
+    const r = img.getBoundingClientRect();
+    if(r.width < 10 || r.bottom < 0 || r.top > innerHeight) return false;
+    runnerBusy = true;
+    const W = innerWidth, H = innerHeight, CW = 100, CH = 78;
+    const lane = clamp3(laneEl ? laneEl.getBoundingClientRect().top - 6 : r.bottom + 8, 170, H - 100);
+    const cy = lane - CH;
+    const cx = clamp3(r.left + r.width / 2 - CW / 2, 8, W - CW - 8);
+    const gw = 38, s = gw / r.width, gh = r.height * s;
+    const bx = cx + 57, by = cy + 27;                       // basket centre
+    const endX = bx - gw / 2, endY = by - gh / 2 + 2;
+    const layer = document.createElement('div'); layer.className = 'cr-layer';
+    const ghost = document.createElement('img'); ghost.className = 'cr-ghost'; ghost.alt = ''; ghost.src = img.currentSrc || img.src;
+    ghost.style.cssText = `width:${r.width}px;height:${r.height}px;`;
+    const cart = document.createElement('div'); cart.className = 'cr-cart'; cart.innerHTML = CART_SVG;
+    layer.appendChild(ghost); layer.appendChild(cart); document.body.appendChild(layer);
+    const T = (x, y, sx, sy)=> `translate(${x}px,${y}px) scale(${sx == null ? 1 : sx},${sy == null ? (sx == null ? 1 : sx) : sy})`;
+    const OUT_X = W + 40 - cx, LIFT = -10;
+    ghost.style.transform = T(r.left, r.top, 1); cart.style.transform = T(-CW - 20, cy, 1);
+    const A = (el, frames, o)=> el.animate(frames, Object.assign({ fill:'forwards' }, o));
+    A(cart, [{ transform:T(-CW - 20, cy, 1) }, { transform:T(cx, cy, 1) }], { duration:340, easing:'cubic-bezier(.16,.9,.3,1)' });
+    A(ghost, [
+      { transform:T(r.left, r.top, 1), offset:0 },
+      { transform:T((r.left + endX) / 2, Math.min(r.top, endY) - 46, (1 + s) / 2 * .9), offset:.5 },
+      { transform:T(endX, endY, s), offset:1 }
+    ], { delay:280, duration:380, easing:'cubic-bezier(.4,0,.3,1)' });
+    A(cart, [
+      { transform:T(cx, cy, 1), offset:0 }, { transform:T(cx, cy + 3, 1.03, .97), offset:.1 }, { transform:T(cx, cy, 1), offset:.22 },
+      { transform:T(cx - 12, cy, 1), offset:.3 }, { transform:T(cx + OUT_X, cy + LIFT, 1), offset:1 }
+    ], { delay:660, duration:600, easing:'cubic-bezier(.5,0,.9,.55)' });
+    A(ghost, [
+      { transform:T(endX, endY, s), offset:0 }, { transform:T(endX, endY + 3, s), offset:.1 }, { transform:T(endX, endY, s), offset:.22 },
+      { transform:T(endX - 12, endY, s), offset:.3 }, { transform:T(endX + OUT_X, endY + LIFT, s), offset:1 }
+    ], { delay:660, duration:600, easing:'cubic-bezier(.5,0,.9,.55)' });
+    setTimeout(()=>{ layer.remove(); runnerBusy = false; }, 1340);
+    return true;
   }
 
 </script>
