@@ -694,123 +694,6 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   :root[data-motion="reduced"] #themeCord.swing, :root[data-motion="reduced"] #themeCord.ping .cord-ring{ animation:none; }
   :root[data-motion="reduced"] .paid-ring{ display:none; }
 
-  /* ================= AUTH SCENE ================= */
-  #loginModal{
-    position:fixed; inset:0; z-index:400; background:var(--auth-bg); overflow:hidden;
-    display:flex; flex-direction:column; visibility:hidden; opacity:0; pointer-events:none;
-    transition:opacity .3s ease, visibility 0s linear .3s;
-  }
-  #loginModal.show{ visibility:visible; opacity:1; pointer-events:auto; transition:opacity .3s ease, visibility 0s; }
-  .silk{ position:absolute; border-radius:50%; filter:blur(46px); opacity:var(--silk-op); pointer-events:none; will-change:transform; }
-  .silk.a{ width:92vmax; height:34vmax; left:-30vmax; top:-8vmax; background:linear-gradient(100deg,var(--silk-a),var(--silk-b)); transform:rotate(-14deg); animation:silkA 16s ease-in-out infinite alternate; }
-  .silk.b{ width:80vmax; height:30vmax; right:-34vmax; top:16vh; background:linear-gradient(80deg,var(--silk-c),var(--silk-a)); transform:rotate(18deg); animation:silkB 19s ease-in-out infinite alternate; }
-  .silk.c{ width:70vmax; height:26vmax; left:-22vmax; top:42vh; background:linear-gradient(120deg,var(--silk-b),var(--silk-c)); transform:rotate(-8deg); opacity:calc(var(--silk-op) * .7); animation:silkC 22s ease-in-out infinite alternate; }
-  @keyframes silkA{ to{ transform:translate(14vmax,6vmax) rotate(-4deg); } }
-  @keyframes silkB{ to{ transform:translate(-12vmax,-4vmax) rotate(28deg); } }
-  @keyframes silkC{ to{ transform:translate(10vmax,-6vmax) rotate(2deg); } }
-
-  .auth-top{ position:relative; z-index:2; flex:none; display:flex; align-items:center; justify-content:space-between; padding:max(18px, env(safe-area-inset-top)) 22px 0; }
-  .auth-brand-row{ display:flex; align-items:center; gap:10px; font-family:'Archivo'; font-weight:700; letter-spacing:.02em; font-size:15px; color:var(--ink); }
-  .auth-brand-row img{ width:30px; height:30px; border-radius:8px; }
-  .auth-close{ width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:var(--fill-2); border:1px solid var(--line); cursor:pointer; margin-right:56px; }
-  .auth-close svg{ stroke:var(--ink); }
-  .auth-hero{ position:relative; z-index:1; flex:1; min-height:0; width:100%; max-width:520px; margin:0 auto; padding:0 24px 24px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; }
-  .auth-hero h1{ font-family:'Archivo'; font-weight:300; font-size:clamp(36px,10vw,56px); line-height:1.02; letter-spacing:-.02em; color:var(--ink); }
-  .auth-hero p{ margin-top:10px; color:var(--ink-soft); font-size:14.5px; line-height:1.55; max-width:360px; }
-
-  .auth-sheet{
-    position:relative; z-index:2; flex:none; width:100%; max-width:520px; margin:auto auto 0; max-height:86vh;
-    display:flex; flex-direction:column; overflow:hidden; background:var(--sheet-bg);
-    border:1px solid var(--line); border-bottom:none; border-radius:28px 28px 0 0; box-shadow:var(--sheet-shadow);
-  }
-  .auth-strip{ height:6px; flex:none; background:linear-gradient(90deg,var(--silk-b),var(--accent),var(--silk-c),var(--accent),var(--silk-b)); background-size:300% 100%; animation:stripMove 7s linear infinite; }
-  @keyframes stripMove{ to{ background-position:-300% 0; } }
-  .auth-inner{ padding:20px 24px max(22px, env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
-  #loginModal.show .auth-sheet{ animation:sheetIn .6s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes sheetIn{ from{ transform:translateY(46px); opacity:0; } to{ transform:none; opacity:1; } }
-  @media (max-height:720px){ .auth-hero p{ display:none; } .auth-hero h1{ font-size:34px; } .auth-hero{ padding-bottom:16px; } }
-  @media (max-height:600px){ .auth-hero{ display:none; } }
-  @media (min-width:700px){ .auth-sheet{ border-radius:28px; border-bottom:1px solid var(--line); margin-bottom:6vh; } }
-
-  .auth-topline{ display:flex; align-items:center; justify-content:space-between; min-height:16px; margin-bottom:6px; font-size:12px; color:var(--muted); font-weight:600; }
-  .auth-steps{ display:flex; gap:5px; }
-  .auth-steps i{ width:22px; height:4px; border-radius:3px; background:var(--line-2); }
-  .auth-steps i.on{ background:var(--accent-text); }
-  .auth-inner h2{ font-family:'Archivo'; font-size:22px; font-weight:700; color:var(--ink); margin:2px 0 4px; }
-  .auth-intro{ font-size:13.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; word-break:break-word; }
-  .auth-inner .field{ margin-bottom:12px; }
-  .auth-inner label{ display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-bottom:6px; }
-  .auth-inner .control{ position:relative; }
-  .auth-inner .control > svg{ position:absolute; left:14px; top:50%; transform:translateY(-50%); stroke:var(--muted); pointer-events:none; }
-  .auth-inner .control input{
-    width:100%; height:48px; background:var(--fill-1); border:1px solid var(--line-2); border-radius:13px;
-    padding:0 14px 0 42px; color:var(--ink); font-size:16px; font-family:'Archivo'; outline:none;
-    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
-  }
-  .auth-inner .control input::placeholder{ color:var(--muted); opacity:.8; }
-  .auth-inner .control input:focus{ border-color:var(--accent-text); box-shadow:0 0 0 3px var(--accent-wash); background:var(--surface); }
-  .auth-inner .field.bad .control input{ border-color:var(--danger); }
-  .auth-inner .control.has-eye input{ padding-right:66px; }
-  .eye{ position:absolute; right:6px; top:50%; transform:translateY(-50%); height:36px; padding:0 10px; border:none; background:none; color:var(--accent-text); font-size:12.5px; font-weight:700; cursor:pointer; font-family:'Archivo'; border-radius:9px; }
-  .ferr{ display:none; color:var(--danger); font-size:12px; margin-top:5px; }
-  .field.bad .ferr{ display:block; }
-  .auth-strength{ display:none; margin:-2px 0 12px; }
-  .auth-strength.on{ display:block; }
-  .auth-strength .bars{ display:flex; gap:5px; }
-  .auth-strength .bars i{ flex:1; height:4px; border-radius:3px; background:var(--line-2); transition:background .25s ease; }
-  .auth-strength .bars i.s1{ background:var(--danger); } .auth-strength .bars i.s2{ background:#f5a524; }
-  .auth-strength .bars i.s3{ background:#9ccc1b; } .auth-strength .bars i.s4{ background:var(--accent-text); }
-  .auth-strength small{ display:block; margin-top:5px; font-size:11.5px; color:var(--muted); min-height:14px; }
-  .code-wrap{ display:none; margin:2px 0 10px; }
-  .code-wrap.on{ display:block; }
-  .code-boxes{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
-  .code-boxes input{ width:100%; min-width:0; height:54px; padding:0; text-align:center; font-size:22px; font-weight:700; font-family:'Archivo'; background:var(--fill-1); border:1px solid var(--line-2); border-radius:12px; color:var(--ink); outline:none; }
-  .code-boxes input:focus{ border-color:var(--accent-text); box-shadow:0 0 0 3px var(--accent-wash); background:var(--surface); }
-  .code-boxes input.filled{ border-color:var(--accent-line); }
-  .resend-info{ margin-top:12px; font-size:12.5px; color:var(--muted); }
-  .resend-info a{ color:var(--accent-text); font-weight:700; cursor:pointer; }
-  .auth-msg{ display:none; font-size:12.5px; line-height:1.45; padding:10px 12px; border-radius:11px; margin-bottom:12px; }
-  .auth-msg.show{ display:block; }
-  .auth-msg.err{ color:var(--danger); background:color-mix(in srgb, var(--danger) 10%, transparent); border:1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-  .auth-msg.ok{ color:var(--accent-text); background:var(--accent-wash); border:1px solid var(--accent-line); }
-  .forgot-row{ text-align:right; margin:-4px 0 12px; }
-  .forgot-row a, .auth-switch a{ color:var(--accent-text); font-weight:700; cursor:pointer; text-decoration:none; font-size:12.5px; }
-  .auth-switch a{ font-size:13px; }
-  .auth-inner a:focus-visible, .auth-inner button:focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; border-radius:6px; }
-  .auth-primary{
-    width:100%; height:52px; border:none; border-radius:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
-    font-family:'Archivo'; font-weight:700; font-size:15px; color:var(--accent-ink);
-    background:linear-gradient(100deg,#d9ff6e,var(--accent) 45%,#a6e022); box-shadow:var(--btn-shadow);
-    transition:transform .15s ease, opacity .2s ease;
-  }
-  .auth-primary:hover{ transform:translateY(-1px); }
-  .auth-primary:active{ transform:scale(.985); }
-  .auth-primary .arrow{ transition:transform .2s ease; }
-  .auth-primary:hover .arrow{ transform:translateX(3px); }
-  .auth-primary .spin{ display:none; width:18px; height:18px; border:2.5px solid rgba(13,13,13,.25); border-top-color:#0d0d0d; border-radius:50%; animation:spin .7s linear infinite; }
-  .auth-primary.busy{ pointer-events:none; opacity:.85; }
-  .auth-primary.busy .spin{ display:block; }
-  .auth-primary.busy .arrow{ display:none; }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-  .auth-or{ display:flex; align-items:center; gap:10px; margin:16px 0 12px; font-size:12px; color:var(--muted); }
-  .auth-or::before, .auth-or::after{ content:""; flex:1; height:1px; background:var(--line-2); }
-  .auth-google{
-    width:100%; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; gap:10px;
-    background:var(--surface); color:var(--ink); border:1px solid var(--line-2); font-weight:600; font-size:14px; font-family:'Archivo'; cursor:pointer;
-    transition:background .2s ease, transform .15s ease;
-  }
-  .auth-google:hover{ background:var(--fill-1); transform:translateY(-1px); }
-  .auth-switch{ text-align:center; margin-top:16px; font-size:13px; color:var(--muted); }
-  .auth-skip{ display:block; margin:10px auto 0; background:none; border:none; color:var(--muted); font-size:12.5px; font-weight:600; cursor:pointer; padding:8px; font-family:'Archivo'; text-decoration:underline; text-underline-offset:3px; }
-  .auth-foot{ text-align:center; margin-top:8px; font-size:11px; color:var(--muted); }
-  .auth-inner.shake{ animation:authShake .42s cubic-bezier(.36,.07,.19,.97); }
-  @keyframes authShake{ 10%,90%{ transform:translateX(-1px); } 20%,80%{ transform:translateX(3px); } 30%,50%,70%{ transform:translateX(-5px); } 40%,60%{ transform:translateX(5px); } }
-  .auth-inner.swap-out{ opacity:0; transform:translateY(6px); transition:opacity .12s ease, transform .12s ease; }
-  .auth-inner.swap-in{ transition:opacity .2s ease, transform .2s ease; }
-  @media (prefers-reduced-motion: reduce){
-    .silk, .auth-strip{ animation:none; } #loginModal.show .auth-sheet{ animation:none; } .auth-inner.shake{ animation:none; }
-  }
-
   /* ================= RECEIPT ================= */
   #receiptOverlay{
     position:fixed; inset:0; z-index:430; display:flex; flex-direction:column; align-items:center;
@@ -1033,7 +916,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
 
   /* ---- liquid glass dock ---- */
   #bottombar{
-    bottom:calc(14px + env(safe-area-inset-bottom)); padding:6px; gap:2px; border:0; border-radius:999px;
+    bottom:max(6px, calc(env(safe-area-inset-bottom) - 12px)); padding:6px; gap:2px; border:0; border-radius:999px;
     background:none; backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none;
   }
   #bottombar .dock-glass{
@@ -1145,86 +1028,184 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   html.js3d .card.r3d.in{ opacity:1; transform:none; transition:opacity .7s ease var(--d,0s), transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s); }
   :root[data-motion="reduced"].js3d .card.r3d{ opacity:1; transform:none; }
 
-  /* ================= LOGIN: reference choreography + 3D ================= */
-  #loginModal{ --auth-ink:#fff; background:radial-gradient(120% 70% at 78% 0%, #1c1f12 0%, transparent 55%), var(--auth-bg); perspective:1200px; }
-  #loginModal > .silk{ display:none; }
-  .silk-rig{ position:absolute; inset:0; pointer-events:none; overflow:hidden; translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -8px); }
-  .ribbon{ position:absolute; pointer-events:none; filter:blur(1px); border-radius:50%; transform:rotate(-13deg); will-change:transform; }
-  .ribbon.r1{ width:120%; height:190px; left:-12%; top:21vh; background:linear-gradient(90deg, transparent, #c6ff3d 18%, #e8ffa0 45%, #7ddb2f 75%, transparent); opacity:.42; animation:drift 12s ease-in-out infinite alternate; }
-  .ribbon.r2{ width:120%; height:125px; left:-8%; top:27vh; background:linear-gradient(90deg, transparent, #a6e022, #e3ff8a, transparent); opacity:.5; animation:drift 15s ease-in-out infinite alternate-reverse; }
-  .ribbon.r3{ width:100%; height:70px; left:0; top:33vh; background:linear-gradient(90deg, transparent, #c6ff3d, #f4ffc0, transparent); opacity:.4; animation:drift 10s ease-in-out infinite alternate; }
-  @keyframes drift{ to{ transform:translate3d(2%,22px,0) rotate(-8deg); } }
-  #loginModal.show .ribbon{ animation-name:drift, ribbonIn; animation-duration:12s, 1.4s; animation-timing-function:ease-in-out, cubic-bezier(.16,1,.3,1); animation-iteration-count:infinite, 1; animation-direction:alternate, normal; animation-fill-mode:none, backwards; animation-delay:0s, 0s; }
-  #loginModal.show .ribbon.r2{ animation-duration:15s, 1.4s; animation-delay:0s, .12s; animation-direction:alternate-reverse, normal; }
-  #loginModal.show .ribbon.r3{ animation-duration:10s, 1.4s; animation-delay:0s, .24s; }
-  @keyframes ribbonIn{ from{ opacity:0; transform:translate3d(-14%,70px,0) rotate(-26deg) scaleX(.6); } }
+  /* ================= AUTH — wave header, underline fields, code screen ================= */
+  :root{ --chk:#fff; --pt0:#dcff82; --pt1:#b4f536; --pt2:#78c91c; --pt3:#46901a; --pt4:#24560f; --pt5:#0f2a08; }
+  :root[data-theme="dark"]{ --chk:#0a0a0a; --pt0:#f2ffc4; --pt1:#d2ff58; --pt2:#a4ec2e; --pt3:#74c322; --pt4:#4f9a18; --pt5:#357410; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes auShake{ 10%,90%{ transform:translateX(-1px); } 20%,80%{ transform:translateX(3px); } 30%,50%,70%{ transform:translateX(-6px); } 40%,60%{ transform:translateX(6px); } }
+  @keyframes auSheen{ from{ left:-40%; } to{ left:140%; } }
 
-  .auth-top{ padding:max(18px, calc(env(safe-area-inset-top) + 10px)) 22px 0; }
-  .auth-brand-row{ color:var(--auth-ink); font-family:'Archivo'; font-stretch:125%; font-weight:800; letter-spacing:.04em; }
-  .auth-brand-row .brand-accent{ color:inherit; font-weight:300; }
-  .coin{ width:32px; height:32px; display:block; perspective:300px; }
-  .coin img{ width:32px; height:32px; border-radius:50%; object-fit:cover; background:#000; box-shadow:0 0 0 1px rgba(255,255,255,.18); display:block; }
-  #loginModal.show .coin img{ animation:coinFlip 1.1s cubic-bezier(.3,1.2,.4,1) .15s both; }
-  @keyframes coinFlip{ from{ transform:rotateY(-540deg) scale(.4); opacity:0; } to{ transform:none; opacity:1; } }
-  .auth-close{ background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:50%; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
-  .auth-close svg{ stroke:#fff; }
-  .auth-hero{ translate:calc(var(--px,0) * 7px) calc(var(--py,0) * 4px); }
-  .auth-hero h1{ color:#fff; font-weight:800; font-stretch:125%; letter-spacing:-.045em; line-height:.98; font-size:clamp(34px,10.6vw,54px); }
-  .auth-hero h1 .w{ display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; margin-right:.22em; }
-  .auth-hero h1 .w > span{ display:inline-block; transform:translateY(112%); }
-  #loginModal.show .auth-hero h1 .w > span{ animation:wordUp .8s cubic-bezier(.16,1,.3,1) calc(.28s + var(--i) * .09s) both; }
-  @keyframes wordUp{ from{ transform:translateY(112%) rotate(5deg); } to{ transform:none; } }
-  .auth-hero p{ color:rgba(255,255,255,.72); }
-  .auth-hero.nop p{ display:none; }
-  .auth-hero.squeezed{ visibility:hidden; }
-  #loginModal.show .auth-hero p{ animation:wIn .9s cubic-bezier(.2,.8,.2,1) .62s both; }
-
-  .sheet-rig{ position:relative; z-index:2; flex:none; width:100%; max-width:520px; margin:auto auto 0; transform:perspective(1100px) rotateX(calc(var(--py,0) * -1.6deg)) rotateY(calc(var(--px,0) * 2.2deg)); transform-origin:50% 100%; }
-  .auth-sheet{ margin:0; max-width:none; transform-origin:50% 100%; }
-  #loginModal.show .auth-sheet{ animation:sheetIn .95s cubic-bezier(.16,1,.3,1) .1s both; }
-  @keyframes sheetIn{ from{ transform:perspective(1100px) translateY(80px) rotateX(24deg) scale(.96); opacity:0; } to{ transform:none; opacity:1; } }
-  .auth-strip{ background:linear-gradient(90deg,#7ddb2f,#c6ff3d,#e8ffa0,#c6ff3d,#7ddb2f); background-size:300% 100%; height:7px; }
-  @media (min-width:700px){ .sheet-rig{ margin-bottom:6vh; } .auth-sheet{ margin-bottom:0; } }
-
-  .auth-inner .control input{ border-radius:3px; height:52px; }
-  .auth-inner .control input:focus{ border-color:var(--ink); box-shadow:0 0 0 3px var(--accent-wash); }
-  .code-boxes input{ border-radius:3px; }
-  .code-boxes input:focus{ border-color:var(--ink); box-shadow:0 0 0 3px var(--accent-wash); }
-  .code-boxes input.filled{ border-color:var(--ink); animation:boxPop .28s cubic-bezier(.3,1.7,.5,1); }
-  @keyframes boxPop{ 50%{ transform:scale(1.12); } }
-  .auth-inner h2{ font-size:26px; font-weight:800; font-stretch:118%; letter-spacing:-.035em; }
-  .auth-steps i.on{ background:var(--ink); }
-  .eye, .forgot-row a, .auth-switch a, .resend-info a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
-  .auth-msg.ok{ color:var(--ink); background:var(--accent-wash); border:1px solid var(--accent-line); }
-  .auth-primary{
-    height:56px; border-radius:3px; background:var(--accent); color:var(--accent-ink); box-shadow:var(--btn-shadow);
-    font-weight:600; font-size:15px; transform:translateY(0); position:relative; overflow:hidden;
-    transition:transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+  #loginModal{
+    --au-base:#0a0b07;
+    position:fixed; inset:0; z-index:400; background:var(--au-base); color:var(--ink); overflow:hidden;
+    display:flex; flex-direction:column; visibility:hidden; opacity:0; pointer-events:none;
+    font-family:'Archivo',system-ui,sans-serif;
+    transition:opacity .3s ease, visibility 0s linear .3s, background-color .45s ease;
   }
-  .auth-primary:hover{ transform:none; }
-  .auth-primary:active{ transform:translateY(5px); box-shadow:0 1px 0 #000, 0 4px 8px rgba(0,0,0,.2); }
-  .auth-primary .arrow{ stroke:var(--accent-ink); }
-  .auth-primary::after{ content:""; position:absolute; top:0; bottom:0; left:-40%; width:28%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform:skewX(-18deg); opacity:0; }
-  #loginModal.show .auth-primary::after{ animation:sheen 1.2s ease 1.1s 1 both; }
-  @keyframes sheen{ 0%{ left:-40%; opacity:1; } 100%{ left:140%; opacity:1; } }
-  .auth-primary .spin{ border-color:rgba(128,128,128,.35); border-top-color:var(--accent-ink); }
-  .auth-google{ border-radius:3px; height:50px; }
-  .auth-google:hover{ transform:none; background:var(--fill-1); }
-  .auth-inner.swap-out{ opacity:0; transform:translateY(8px); transition:opacity .13s ease, transform .13s ease; }
+  #loginModal.show{ visibility:visible; opacity:1; pointer-events:auto; transition:opacity .3s ease, visibility 0s, background-color .45s ease; }
+  #loginModal[data-view="verify"], #loginModal[data-bg="light"]{ background:var(--sheet-bg); }
+  #loginModal[data-view="verify"] .au-sheet, #loginModal[data-view="verify"] .au-hero{ visibility:hidden; }
+  #loginModal *{ -webkit-tap-highlight-color:transparent; }
 
-  /* success: dive through the sheet */
-  #loginModal.leaving{ opacity:0; transition:opacity .42s ease .08s, visibility 0s linear .5s; }
-  #loginModal.leaving .sheet-rig{ transition:transform .5s cubic-bezier(.55,0,.9,.5); transform:perspective(1100px) translateY(-30px) scale(1.14) rotateX(-6deg); }
-  #loginModal.leaving .auth-hero{ transition:opacity .25s ease, transform .4s ease; opacity:0; transform:translateY(-20px); }
-  #loginModal.leaving .silk-rig{ transition:transform .5s ease; transform:scale(1.25); }
+  /* ---- art ---- */
+  .au-art{ position:absolute; left:0; right:0; top:0; height:min(76dvh,640px); overflow:hidden; pointer-events:none; transform-origin:0 0; translate:calc(var(--px,0) * -8px) calc(var(--py,0) * -5px); }
+  .au-svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .au-svg.au-s-signup{ visibility:hidden; }
 
-  :root[data-motion="reduced"] .ribbon{ transform:rotate(-13deg); }
-  :root[data-motion="reduced"] #loginModal.show .ribbon{ animation:drift 24s ease-in-out infinite alternate; }
-  :root[data-motion="reduced"] .silk-rig, :root[data-motion="reduced"] .auth-hero, :root[data-motion="reduced"] .sheet-rig{ translate:none; transform:none; }
-  :root[data-motion="reduced"] #loginModal.show .auth-sheet{ animation:sheetFade .4s ease both; }
-  :root[data-motion="reduced"] #loginModal.show .auth-hero h1 .w > span{ animation:none; transform:none; }
-  :root[data-motion="reduced"] #loginModal.show .coin img, :root[data-motion="reduced"] #loginModal.show .auth-hero p, :root[data-motion="reduced"] #loginModal.show .auth-primary::after{ animation:none; }
-  @keyframes sheetFade{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
+  /* ---- top row ---- */
+  .au-top{ position:relative; z-index:6; flex:none; display:flex; align-items:center; justify-content:space-between; padding:max(18px, calc(env(safe-area-inset-top) + 10px)) 22px 0; min-height:calc(56px + env(safe-area-inset-top)); }
+  .au-brand{ display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-stretch:125%; letter-spacing:.04em; font-size:15px; transition:opacity .25s ease; }
+  .au-brand .brand-accent{ font-weight:300; color:inherit; }
+  .coin{ width:30px; height:30px; display:block; }
+  .coin img{ width:30px; height:30px; border-radius:50%; object-fit:cover; background:#000; box-shadow:0 0 0 1px rgba(255,255,255,.2); display:block; }
+  .auth-close{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; margin-right:56px; background:rgba(10,11,7,.42); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:background .25s ease, border-color .25s ease; }
+  .auth-close svg{ stroke:#fff; transition:stroke .25s ease; }
+  #loginModal[data-bg="light"] .auth-close{ background:var(--fill-2); border-color:var(--line); }
+  #loginModal[data-bg="light"] .auth-close svg{ stroke:var(--ink); }
+  .au-back{ position:absolute; left:14px; top:max(14px, calc(env(safe-area-inset-top) + 6px)); display:flex; align-items:center; gap:5px; height:36px; padding:0 14px 0 9px; border:none; border-radius:18px; cursor:pointer; background:rgba(10,11,7,.46); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); color:#fff; font:600 13px/1 'Archivo',sans-serif; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); opacity:0; pointer-events:none; transition:opacity .25s ease, background .25s ease, color .25s ease; }
+  #loginModal[data-mode="signup"] .au-back, #loginModal[data-mode="code"] .au-back, #loginModal[data-mode="recover"] .au-back{ opacity:1; pointer-events:auto; }
+  #loginModal[data-mode="signup"] .au-brand, #loginModal[data-mode="code"] .au-brand, #loginModal[data-mode="recover"] .au-brand{ opacity:0; }
+  #loginModal[data-bg="light"] .au-back{ background:var(--fill-2); color:var(--ink); box-shadow:none; }
+
+  /* ---- title ---- */
+  .au-hero{ position:relative; z-index:3; flex:1; min-height:0; padding:0 26px 40px; display:flex; flex-direction:column; justify-content:flex-end; color:#fff; pointer-events:none; }
+  .au-hero::before{ content:""; position:absolute; left:0; right:0; bottom:0; height:min(100%,230px); z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(10,11,7,0) 0%, rgba(10,11,7,.5) 38%, rgba(10,11,7,.88) 100%); }
+  .au-hero h1{ font-weight:300; font-size:clamp(34px,10.4vw,46px); line-height:1.05; letter-spacing:-.025em; text-shadow:0 2px 18px rgba(0,0,0,.35); }
+  .au-hero h1 .ln{ display:block; }
+  .au-hero h1 .ln > span{ display:inline-block; padding:.04em .08em .1em 0; }
+  .au-hero p{ margin-top:10px; font-size:14px; line-height:1.5; color:rgba(255,255,255,.74); max-width:300px; }
+  .au-hero.nop p{ display:none; }
+  .au-hero.squeezed{ visibility:hidden; }
+
+  /* ---- sheet ---- */
+  .au-sheet{ position:relative; z-index:4; flex:none; width:100%; max-width:520px; margin:0 auto; background:var(--sheet-bg); transition:background-color .3s ease; }
+  .au-cap{ position:absolute; left:0; top:-35px; width:100%; height:36px; fill:var(--sheet-bg); display:block; pointer-events:none; transition:fill .3s ease; }
+  .au-body{ display:flex; flex-direction:column; overflow:hidden auto; max-height:calc(100dvh - 196px); overscroll-behavior:contain; }
+  .au-body.growing{ overflow:hidden; justify-content:flex-end; }
+  .au-body.growing .auth-inner{ margin-top:0; }
+  .auth-inner{ margin-top:auto; padding:2px 26px max(16px, env(safe-area-inset-bottom)); }
+  #loginModal.leaving{ opacity:0; transition:opacity .45s ease .05s, visibility 0s linear .5s; }
+  #loginModal.leaving .au-sheet{ transform:translateY(36px); transition:transform .45s cubic-bezier(.4,0,.8,.4); }
+
+  /* ---- underline fields ---- */
+  .field{ position:relative; margin:0; }
+  .control{ position:relative; height:58px; }
+  .control input{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; padding:22px 40px 8px 38px; border:none; border-radius:0; background:transparent; color:var(--ink); font-size:16px; font-family:'Archivo',sans-serif; outline:none; -webkit-appearance:none; appearance:none; }
+  .control label{ position:absolute; left:38px; bottom:15px; font-size:16px; line-height:1.2; color:var(--muted); pointer-events:none; transform-origin:0 100%; transition:transform .24s cubic-bezier(.2,.8,.2,1), color .2s ease; white-space:nowrap; }
+  .control input:focus ~ label, .control input:not(:placeholder-shown) ~ label{ transform:translateY(-19px) scale(.74); color:var(--ink-soft); }
+  .control::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1.5px; background:var(--line-2); }
+  .control .ul{ position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); transform:scaleX(0); transform-origin:0 50%; transition:transform .4s cubic-bezier(.2,.8,.2,1); z-index:1; }
+  .control:focus-within .ul{ transform:scaleX(1); }
+  .control .ico{ position:absolute; left:0; bottom:13px; width:25px; height:25px; border-radius:8px; background:var(--hl); display:grid; place-items:center; pointer-events:none; }
+  .control .ico svg{ width:14px; height:14px; stroke:#000; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .control .eye{ position:absolute; right:-6px; bottom:9px; width:40px; height:38px; border:none; background:none; color:var(--muted); display:grid; place-items:center; cursor:pointer; border-radius:12px; z-index:2; }
+  .control .eye svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; grid-area:1/1; }
+  .control .eye .e-on{ display:none; } .control .eye[aria-pressed="true"] .e-on{ display:block; } .control .eye[aria-pressed="true"] .e-off{ display:none; }
+  .control .eye[aria-pressed="true"]{ color:var(--ink); }
+  .field.bad .control::after{ background:var(--danger); }
+  .field.bad .control .ul{ background:var(--danger); transform:scaleX(1); }
+  .field.bad .control label{ color:var(--danger); }
+  .ferr{ display:none; color:var(--danger); font-size:12px; line-height:1.35; padding:5px 0 2px 38px; }
+  .field.bad .ferr{ display:block; }
+  .auth-strength{ display:none; padding:6px 0 2px 38px; }
+  .auth-strength.on.has{ display:block; }
+  .auth-strength .bars{ display:flex; gap:5px; }
+  .auth-strength .bars i{ flex:1; height:3px; border-radius:3px; background:var(--line-2); transition:background .25s ease; }
+  .auth-strength .bars i.s1{ background:var(--danger); } .auth-strength .bars i.s2{ background:#f5a524; } .auth-strength .bars i.s3{ background:#9ccc1b; } .auth-strength .bars i.s4{ background:var(--ink); }
+  .auth-strength small{ display:block; margin-top:4px; font-size:11.5px; color:var(--muted); }
+  .forgot-row{ text-align:right; padding:8px 0 14px; min-height:22px; }
+  .forgot-row a, .auth-switch a, .resend-info a{ color:var(--ink); font-weight:700; cursor:pointer; text-decoration:none; font-size:13px; }
+  .forgot-row a{ display:inline-block; padding:4px 10px; margin-right:-10px; border-radius:14px; transition:background .2s ease; }
+  .forgot-row a.busy{ background:var(--fill-2); color:var(--ink-soft); pointer-events:none; }
+  #loginModal a:focus-visible, #loginModal button:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:8px; }
+  .auth-msg{ display:none; font-size:12.5px; line-height:1.45; padding:10px 12px; border-radius:12px; margin:8px 0 4px; text-align:left; }
+  .auth-msg.show{ display:block; }
+  .auth-msg.err{ color:var(--danger); background:color-mix(in srgb, var(--danger) 10%, transparent); border:1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
+  .auth-msg.ok{ color:var(--ink); background:var(--accent-wash); border:1px solid var(--accent-line); }
+
+  /* ---- buttons ---- */
+  .auth-primary{ width:100%; height:54px; border:none; border-radius:16px; cursor:pointer; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; font:700 15px/1 'Archivo',sans-serif; letter-spacing:.01em; color:var(--accent-ink); background:var(--accent); box-shadow:0 12px 24px -10px rgba(0,0,0,.5); transition:transform .15s ease, opacity .2s ease; }
+  .auth-primary:active{ transform:scale(.985); }
+  .auth-primary .arrow{ stroke:var(--accent-ink); transition:transform .2s ease; }
+  .auth-primary::after{ content:""; position:absolute; top:0; bottom:0; left:-40%; width:26%; background:linear-gradient(100deg,transparent,rgba(198,255,61,.55),transparent); transform:skewX(-18deg); opacity:0; pointer-events:none; }
+  #loginModal.show .auth-primary.sheen::after{ opacity:1; animation:auSheen 1.1s ease 1 both; }
+  .auth-primary .spin{ display:none; width:18px; height:18px; border:2.5px solid rgba(128,128,128,.4); border-top-color:var(--accent-ink); border-radius:50%; animation:spin .7s linear infinite; }
+  .auth-primary.busy{ pointer-events:none; opacity:.88; } .auth-primary.busy .spin{ display:block; } .auth-primary.busy .arrow{ display:none; }
+  .auth-or{ display:flex; align-items:center; gap:12px; margin:18px 0 14px; font-size:12px; color:var(--muted); }
+  .auth-or::before, .auth-or::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .au-social{ display:grid; grid-template-columns:repeat(5,1fr); gap:9px; }
+  .soc{ height:50px; border-radius:15px; border:1.5px solid var(--line-2); background:var(--surface); display:grid; place-items:center; cursor:pointer; color:var(--ink); transition:transform .15s ease, border-color .2s ease, background .2s ease; padding:0; }
+  .soc svg{ width:21px; height:21px; display:block; }
+  .soc:active{ transform:scale(.93); }
+  .soc:disabled{ opacity:.5; pointer-events:none; }
+  @media (hover:hover){ .soc:hover{ border-color:var(--ink); } }
+  .auth-switch{ text-align:center; margin-top:16px; font-size:13.5px; color:var(--muted); }
+  .auth-switch a{ margin-left:4px; font-weight:800; font-size:13.5px; }
+  .auth-skip{ display:block; margin:6px auto 0; background:none; border:none; color:var(--muted); font:600 12.5px/1 'Archivo',sans-serif; padding:8px 10px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .shake-x{ animation:auShake .45s cubic-bezier(.36,.07,.19,.97); }
+
+  /* ---- verify screen ---- */
+  .au-verify{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--ink); padding:calc(env(safe-area-inset-top) + 88px) 24px max(22px, env(safe-area-inset-bottom)); visibility:hidden; opacity:0; pointer-events:none; overflow:hidden auto; }
+  #loginModal[data-view="verify"] .au-verify{ visibility:visible; opacity:1; pointer-events:auto; }
+  .au-env{ width:84px; height:58px; flex:none; margin-bottom:24px; opacity:0; }
+  .au-env svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 10px 14px rgba(0,0,0,.28)); overflow:visible; }
+  .au-vhead{ max-width:320px; }
+  .au-vhead h1{ font-weight:300; font-size:27px; line-height:1.15; letter-spacing:-.02em; }
+  .au-vhead p{ margin-top:9px; font-size:13.5px; color:var(--muted); line-height:1.5; min-height:20px; word-break:break-word; }
+  .au-vhead p b{ color:var(--ink); font-weight:700; }
+  .au-verify[data-state="error"] #vSub, .au-verify[data-state="retry"] #vSub{ color:var(--danger); }
+  .au-verify.pre .au-vhead, .au-verify.pre .code-wrap, .au-verify.pre .resend-info, .au-verify.pre .au-vmsg{ opacity:0; }
+  .code-wrap{ margin-top:30px; width:100%; max-width:344px; }
+  .au-verify[data-kind="reset"] .code-wrap{ display:none; }
+  .code-boxes{ display:grid; grid-template-columns:repeat(6,1fr); gap:9px; }
+  .cb{ position:relative; height:58px; }
+  .cb input{ position:absolute; inset:0; width:100%; height:100%; padding:0; text-align:center; font:600 22px 'Archivo',sans-serif; color:transparent; caret-color:var(--ink); background:var(--surface); border:1.5px solid var(--line-2); border-radius:14px; outline:none; box-sizing:border-box; -webkit-appearance:none; appearance:none; transition:border-color .2s ease, box-shadow .2s ease, background .25s ease; }
+  .cb input:focus{ border-color:var(--ink); box-shadow:0 0 0 4px color-mix(in srgb, var(--hl) 62%, transparent); }
+  .cb input.filled{ border-color:var(--ink); }
+  .au-verify[data-state="error"] .cb input{ border-color:var(--danger); box-shadow:none; }
+  .cb .dg{ position:absolute; inset:1.5px; border-radius:12px; overflow:hidden; pointer-events:none; font:600 22px 'Archivo',sans-serif; color:var(--ink); }
+  .cb .dg .strip{ display:block; will-change:transform; }
+  .cb .dg .strip span{ display:block; height:55px; line-height:55px; text-align:center; }
+  .au-vmsg{ width:100%; max-width:344px; }
+  .resend-info{ margin-top:16px; font-size:12.5px; color:var(--muted); min-height:18px; }
+  .resend-info a{ font-size:12.5px; }
+  .au-vfoot{ width:100%; max-width:344px; margin-top:auto; padding-top:20px; opacity:0; transform:translateY(18px); pointer-events:none; }
+  .au-verify[data-state="success"] .au-vfoot, .au-verify[data-kind="reset"] .au-vfoot{ opacity:1; transform:none; pointer-events:auto; transition:opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .au-verify[data-state="checking"] .resend-info, .au-verify[data-state="success"] .resend-info{ opacity:0; pointer-events:none; }
+  .au-verify[data-state="checking"] .code-wrap{ visibility:hidden; }
+  .au-verify[data-state="success"] .code-wrap{ display:none; }
+
+  /* ---- loader: petals + badge ---- */
+  .au-loader{ position:fixed; inset:0; pointer-events:none; z-index:9; }
+  .au-loader .ring{ position:absolute; left:0; top:0; width:0; height:0; }
+  .au-loader .pt{ position:absolute; left:0; top:0; width:46px; height:58px; margin:-29px 0 0 -23px; border-radius:14px; will-change:transform; display:grid; place-items:center; font:600 22px 'Archivo',sans-serif; color:var(--ink); border:1.5px solid var(--line-2); box-sizing:border-box; background:var(--surface); }
+  .au-loader .bdg{ position:absolute; width:80px; height:80px; margin:-40px 0 0 -40px; will-change:transform; }
+  .au-loader .bdg svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .au-loader .bdg .chk{ fill:none; stroke:#fff; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ---- wide screens: card over the art ---- */
+  @media (min-width:700px){
+    .au-sheet{ max-width:440px; border-radius:28px; margin-bottom:6vh; overflow:visible; }
+    .au-cap{ display:none; }
+    .au-body{ border-radius:28px; }
+    .auth-inner{ padding-top:22px; }
+  }
+  @media (max-height:700px){
+    .au-hero{ padding-bottom:36px; } .au-hero h1{ font-size:34px; }
+    .control{ height:52px; } .control label{ bottom:12px; } .control .ico{ bottom:10px; }
+    .auth-primary{ height:50px; } .soc{ height:44px; } .auth-or{ margin:12px 0 10px; } .auth-switch{ margin-top:10px; }
+    .au-verify{ padding-top:calc(env(safe-area-inset-top) + 70px); } .code-wrap{ margin-top:22px; } .au-env{ margin-bottom:16px; }
+  }
+  :root[data-motion="reduced"] #loginModal, :root[data-motion="reduced"] .au-art{ translate:none; }
+  @media (prefers-reduced-motion: reduce){ .shake-x{ animation:none; } .auth-primary::after{ display:none; } }
+
+/* keep the theme cord out of the way on the full-screen verification view */
+body:has(#loginModal.show[data-view="verify"]) #themeCord,
+body:has(#loginModal.show[data-view="verify"]) .cord-hint{ opacity:0 !important; pointer-events:none !important; transition:opacity .25s; }
+
+/* breathing room between the last signup field and the button, no cord hint over the auth screens */
+#loginModal[data-mode="signup"] #authSubmit{ margin-top:18px; }
+body:has(#loginModal.show) .cord-hint{ display:none !important; }
 
   /* ===== App-start intro: hanger drops in, NXTSOUL hangs from it on threads ===== */
   #intro{ position:fixed; inset:0; z-index:2000; background:var(--paper); display:flex; align-items:center; justify-content:center;
@@ -1288,35 +1269,6 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   .hero.has-img p{ font-size:12.5px; line-height:1.4; margin-bottom:12px; max-width:34ch; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .hero.has-img button{ padding:9px 16px; font-size:12.5px; margin-bottom:16px; }
 
-  /* ---- compact auth sheet (sign-up was too tall) ---- */
-  .auth-sheet{ max-height:min(86vh, calc(100dvh - 84px)); }
-  .auth-inner{ padding:14px 22px max(16px, env(safe-area-inset-bottom)); }
-  .auth-topline{ margin-bottom:0; }
-  .auth-inner h2{ font-size:21px; margin:2px 0 2px; }
-  .auth-intro{ font-size:13px; line-height:1.4; margin-bottom:10px; }
-  .auth-inner .field{ margin-bottom:9px; }
-  .auth-inner label{ margin-bottom:4px; font-size:11.5px; }
-  .auth-inner .control input{ height:45px; }
-  .auth-strength{ margin:-3px 0 9px; }
-  .auth-strength.on:not(.has){ display:none; }
-  .auth-strength small{ margin-top:3px; min-height:0; }
-  .auth-primary{ height:52px; margin-top:2px; }
-  .auth-or{ margin:12px 0 10px; }
-  .auth-google{ height:45px; }
-  .auth-switch{ margin-top:12px; }
-  .auth-foot{ margin-top:6px; }
-  #loginModal[data-mode="signup"] .auth-intro, #loginModal[data-mode="signup"] .auth-foot{ display:none; }
-  #loginModal[data-mode="signup"] .auth-inner h2{ margin-bottom:8px; }
-  .auth-hero{ padding-bottom:18px; }
-  @media (max-height:760px){
-    .auth-inner .field{ margin-bottom:7px; }
-    .auth-inner .control input{ height:42px; }
-    .auth-primary{ height:48px; }
-    .auth-google{ height:42px; }
-    .auth-or{ margin:9px 0 8px; }
-    .auth-switch{ margin-top:9px; }
-  }
-
   /* ---- iPhone / app polish ---- */
   html{ overscroll-behavior-y:none; }
   .card, .nav-item, .icon-btn, .add-btn, button, .drawer a, #drawer a{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
@@ -1334,7 +1286,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   @keyframes pdRise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
 
   .cr-layer{ position:fixed; inset:0; z-index:1500; pointer-events:none; overflow:hidden; }
-  .cr-ghost{ position:absolute; left:0; top:0; transform-origin:0 0; object-fit:cover; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.28); will-change:transform; background:var(--img-bg); }
+  .cr-ghost{ position:absolute; left:0; top:0; transform-origin:50% 50%; object-fit:cover; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.28); will-change:transform; background:var(--img-bg); }
   .cr-cart{ position:absolute; left:0; top:0; width:100px; height:78px; transform-origin:50% 100%; will-change:transform; }
   .cr-svg{ display:block; overflow:visible; filter:drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 7px 7px rgba(0,0,0,.16)); }
   .cr-ink path{ fill:none; stroke:var(--ink); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
@@ -1353,6 +1305,68 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   .sk-card .sk-l{ height:10px; margin-top:12px; width:62%; }
   .sk-card .sk-l.s{ width:34%; }
   html[data-motion="reduced"] .sk::after{ animation:none; }
+
+  .cord-hint{ border-radius:10px; }
+
+  /* ===== iOS-style glass inside the app ===== */
+  :root{ --gl-bar:rgba(255,255,255,.62); --gl-chip:rgba(255,255,255,.55); --gl-hi:rgba(255,255,255,.9); --gl-lo:rgba(0,0,0,.07); }
+  :root[data-theme="dark"]{ --gl-bar:rgba(22,22,22,.6); --gl-chip:rgba(60,60,60,.42); --gl-hi:rgba(255,255,255,.24); --gl-lo:rgba(0,0,0,.4); }
+  .search-row .search-wrap, .card .img-wrap .add-btn, .fp-header, .pd-actions, #cartFooter, .hero.has-img button{
+    -webkit-backdrop-filter:blur(20px) saturate(1.8); backdrop-filter:blur(20px) saturate(1.8);
+  }
+  .search-row .search-wrap{ border-radius:18px; background:var(--gl-chip); border:0;
+    box-shadow:inset 0 1px 1px var(--gl-hi), inset 0 -1px 1px var(--gl-lo), inset 0 0 0 1px var(--gl-lo), 0 6px 18px rgba(0,0,0,.05); }
+  .search-row .search-wrap:focus-within{ background:var(--gl-bar); box-shadow:inset 0 1px 1px var(--gl-hi), inset 0 0 0 1.5px var(--ink), 0 8px 24px rgba(0,0,0,.10); }
+  .card .img-wrap .add-btn{ width:36px; height:36px; right:9px; bottom:9px; background:var(--gl-chip); border:0;
+    box-shadow:inset 0 1px 1px var(--gl-hi), inset 0 -1px 1px var(--gl-lo), 0 6px 16px rgba(0,0,0,.22); }
+  .card .img-wrap .add-btn:hover{ background:var(--gl-bar); }
+  .hero.has-img button{ background:rgba(255,255,255,.2); color:#fff; border:0; border-radius:999px;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.22), 0 6px 18px rgba(0,0,0,.25); }
+  /* nav bar that content scrolls under (cart, product, checkout pages) */
+  .fullpage .fp-header{ position:sticky; top:0; z-index:8; margin:-20px -20px 16px; padding:calc(14px + env(safe-area-inset-top)) 20px 12px;
+    background:var(--gl-bar); box-shadow:inset 0 -1px 0 var(--gl-lo); }
+  /* bottom action bars */
+  .fullpage .pd-actions{ position:sticky; bottom:0; z-index:7; margin:auto -20px -40px; padding:12px 20px calc(16px + env(safe-area-inset-bottom));
+    background:var(--gl-bar); box-shadow:inset 0 1px 0 var(--gl-hi), 0 -8px 24px rgba(0,0,0,.05); }
+  #cartDrawer #cartFooter{ position:sticky; bottom:0; z-index:7; margin:auto -20px -40px; padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+    background:var(--gl-bar); border-top:0; box-shadow:inset 0 1px 0 var(--gl-hi), 0 -8px 24px rgba(0,0,0,.05); }
+  .fp-back{ background:var(--gl-chip); box-shadow:inset 0 1px 1px var(--gl-hi), inset 0 0 0 1px var(--gl-lo); }
+
+/* =========================================================
+   PAPER BAG — buying animation (cart "Proceed to Buy", product page "Buy Now")
+   ========================================================= */
+.bg-layer{ position:fixed; inset:0; z-index:1600; overflow:hidden; touch-action:none; overscroll-behavior:contain; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+.bg-scrim{ position:absolute; inset:0; background:rgba(14,15,10,.5); -webkit-backdrop-filter:blur(7px) saturate(.9); backdrop-filter:blur(7px) saturate(.9); }
+:root[data-theme="dark"] .bg-scrim{ background:rgba(0,0,0,.64); }
+.bg-ghosts{ position:absolute; inset:0; pointer-events:none; }
+.bg-box{ position:absolute; left:50%; width:216px; height:248px; margin-left:-108px; transform-origin:50% 100%; will-change:transform; pointer-events:none; }
+
+/* the piece that hops out of the product and into the bag */
+.bg-ghost{ position:absolute; left:0; top:0; object-fit:cover; background:#d8d8d4; border-radius:3px; transform-origin:50% 50%; will-change:transform; backface-visibility:hidden; box-shadow:0 18px 32px rgba(0,0,0,.36), 0 0 0 1px rgba(255,255,255,.16); }
+
+/* inside of the bag (behind the pieces) */
+.bg-bk{ position:absolute; left:0; top:-96px; width:216px; height:344px; overflow:visible; }
+.bg-floor{ position:absolute; left:4%; right:4%; bottom:-12px; height:28px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,0)); filter:blur(3px); }
+
+/* the front of the bag (in front of the pieces) — matte bone paper */
+.bg-panel{ position:absolute; left:0; right:0; top:22px; bottom:0; border-radius:2px 2px 6px 6px; overflow:hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(0,0,0,.06) 4.5%, rgba(255,255,255,0) 11%, rgba(255,255,255,0) 89%, rgba(0,0,0,.06) 95.5%, rgba(0,0,0,.22) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 32%, rgba(0,0,0,.07) 100%),
+    #f1eee5;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 14px 26px -10px rgba(0,0,0,.55); }
+.bg-panel::before{ content:""; position:absolute; left:0; right:0; bottom:30px; height:1px; background:rgba(0,0,0,.07); box-shadow:0 1px 0 rgba(255,255,255,.65); }
+.bg-panel::after{ content:""; position:absolute; inset:0; opacity:.2; pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .26  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.bg-lip{ position:absolute; left:0; right:0; top:0; height:16px; background:linear-gradient(#fffefb, #ebe8de); border-radius:2px 2px 0 0; box-shadow:0 1px 0 rgba(0,0,0,.1), 0 9px 10px -7px rgba(0,0,0,.3); z-index:2; }
+.bg-fold{ position:absolute; top:0; bottom:0; width:1px; background:linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.04)); box-shadow:1px 0 0 rgba(255,255,255,.55); }
+.bg-fold.l{ left:11%; } .bg-fold.r{ right:11%; }
+.bg-seal{ position:absolute; left:50%; top:48px; width:58px; height:58px; margin-left:-29px; border-radius:50%; background:#0b0b0a; overflow:hidden; box-shadow:0 3px 8px -2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.1); }
+.bg-seal img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; background:#000; }
+.bg-word{ position:absolute; left:0; right:0; top:128px; text-align:center; font:300 17px/1 'Archivo',sans-serif; font-stretch:125%; letter-spacing:.32em; padding-left:.32em; color:#0b0b0a; white-space:nowrap; }
+.bg-word b{ font-weight:800; }
+.bg-tag{ position:absolute; left:50%; bottom:22px; width:34px; height:5px; margin-left:-17px; border-radius:3px; background:#c6ff3d; box-shadow:0 0 0 1px rgba(0,0,0,.08); }
+
 
 </style>
 
@@ -1391,86 +1405,111 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     </div>
   </div>
 
-  <div id="loginModal">
-    <div class="silk-rig" aria-hidden="true"><i class="ribbon r1"></i><i class="ribbon r2"></i><i class="ribbon r3"></i></div>
-    <div class="auth-top">
-      <div class="auth-brand-row"><span class="coin"><img id="authLogo" alt="" width="32" height="32"></span><span>NXT<span class="brand-accent">SOUL</span></span></div>
+  <div id="loginModal" data-mode="login" data-view="form">
+    <div class="au-art" id="auArt" aria-hidden="true"><svg class="au-svg au-s-login" viewBox="0 0 390 520" preserveAspectRatio="xMidYMin slice" focusable="false"><defs><linearGradient id="aL0" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#161f0b"/><stop offset="1" stop-color="#1d2a0c"/></linearGradient><linearGradient id="aL1" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#26390b"/><stop offset="1" stop-color="#34520c"/></linearGradient><linearGradient id="aL2" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#3f6a0d"/><stop offset="1" stop-color="#5e9f12"/></linearGradient><linearGradient id="aL3" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#7ddb2f"/><stop offset="1" stop-color="#b4f536"/></linearGradient><linearGradient id="aL4" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#e8ffa0"/></linearGradient><linearGradient id="aL5" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#f2ffc4"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="aL6" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#0f1508"/><stop offset="1" stop-color="#172209"/></linearGradient></defs><path class="bd" fill="url(#aL0)" d="M-40.0 15.7C-34.0 17.0 -15.9 21.1 -3.8 23.5C8.2 25.9 20.3 29.0 32.3 30.2C44.4 31.4 56.4 32.0 68.5 30.8C80.5 29.5 92.6 26.7 104.6 22.7C116.7 18.8 128.7 12.9 140.8 7.0C152.8 1.1 164.9 -6.3 176.9 -12.5C189.0 -18.8 201.0 -25.5 213.1 -30.4C225.1 -35.3 237.2 -39.4 249.2 -41.8C261.3 -44.1 273.3 -44.8 285.4 -44.5C297.4 -44.1 309.5 -41.8 321.5 -39.7C333.6 -37.6 345.6 -34.0 357.7 -31.7C369.7 -29.4 381.8 -26.6 393.8 -25.8C405.9 -25.0 424.0 -26.6 430.0 -26.8L430.0 120.0C424.0 121.0 405.9 125.1 393.8 125.8C381.8 126.4 369.7 125.4 357.7 124.0C345.6 122.7 333.6 119.9 321.5 117.9C309.5 115.8 297.4 113.1 285.4 112.0C273.3 110.8 261.3 110.0 249.2 111.0C237.2 111.9 225.1 114.2 213.1 117.6C201.0 121.0 189.0 126.1 176.9 131.4C164.9 136.8 152.8 143.5 140.8 149.4C128.7 155.2 116.7 161.7 104.6 166.6C92.6 171.4 80.5 175.8 68.5 178.5C56.4 181.2 44.4 182.5 32.3 182.7C20.3 182.9 8.2 181.4 -3.8 179.8C-15.9 178.2 -34.0 174.4 -40.0 173.3Z"/><path class="bd" fill="url(#aL1)" d="M-40.0 79.0C-34.0 80.8 -15.9 86.7 -3.8 89.5C8.2 92.3 20.3 95.1 32.3 95.7C44.4 96.2 56.4 95.4 68.5 92.8C80.5 90.1 92.6 85.3 104.6 79.7C116.7 74.1 128.7 66.3 140.8 59.3C152.8 52.2 164.9 43.9 176.9 37.4C189.0 30.9 201.0 24.5 213.1 20.3C225.1 16.2 237.2 13.5 249.2 12.7C261.3 11.8 273.3 13.1 285.4 15.1C297.4 17.0 309.5 21.1 321.5 24.3C333.6 27.6 345.6 32.0 357.7 34.5C369.7 37.0 381.8 39.2 393.8 39.2C405.9 39.2 424.0 35.1 430.0 34.3L430.0 98.3C424.0 100.0 405.9 106.6 393.8 108.4C381.8 110.2 369.7 110.1 357.7 109.2C345.6 108.2 333.6 105.3 321.5 102.7C309.5 100.1 297.4 96.2 285.4 93.8C273.3 91.3 261.3 88.8 249.2 88.2C237.2 87.7 225.1 88.3 213.1 90.6C201.0 92.9 189.0 97.2 176.9 102.2C164.9 107.2 152.8 114.3 140.8 120.8C128.7 127.3 116.7 135.0 104.6 141.2C92.6 147.3 80.5 153.5 68.5 157.7C56.4 161.8 44.4 164.7 32.3 166.0C20.3 167.2 8.2 166.5 -3.8 165.1C-15.9 163.7 -34.0 158.9 -40.0 157.7Z"/><path class="bd" fill="url(#aL2)" d="M-40.0 120.0C-34.0 121.9 -15.9 128.9 -3.8 131.3C8.2 133.7 20.3 135.4 32.3 134.4C44.4 133.5 56.4 130.3 68.5 125.7C80.5 121.0 92.6 113.5 104.6 106.3C116.7 99.0 128.7 89.6 140.8 82.1C152.8 74.6 164.9 66.5 176.9 61.1C189.0 55.8 201.0 51.6 213.1 49.9C225.1 48.2 237.2 49.0 249.2 50.8C261.3 52.6 273.3 57.1 285.4 60.9C297.4 64.6 309.5 70.1 321.5 73.3C333.6 76.6 345.6 79.8 357.7 80.3C369.7 80.7 381.8 79.5 393.8 76.2C405.9 72.8 424.0 63.0 430.0 60.3L430.0 112.8C424.0 116.0 405.9 127.0 393.8 131.9C381.8 136.7 369.7 140.4 357.7 141.9C345.6 143.4 333.6 142.7 321.5 141.0C309.5 139.4 297.4 135.4 285.4 132.2C273.3 129.0 261.3 124.3 249.2 121.7C237.2 119.1 225.1 116.6 213.1 116.6C201.0 116.5 189.0 118.1 176.9 121.5C164.9 124.9 152.8 130.7 140.8 136.9C128.7 143.1 116.7 151.5 104.6 158.6C92.6 165.7 80.5 173.9 68.5 179.7C56.4 185.6 44.4 190.8 32.3 193.6C20.3 196.5 8.2 197.4 -3.8 196.8C-15.9 196.3 -34.0 191.5 -40.0 190.4Z"/><path class="bd" fill="url(#aL3)" d="M-40.0 168.0C-34.0 169.7 -15.9 176.9 -3.8 178.3C8.2 179.7 20.3 179.4 32.3 176.5C44.4 173.6 56.4 167.6 68.5 160.8C80.5 154.0 92.6 144.2 104.6 135.8C116.7 127.5 128.7 117.5 140.8 110.6C152.8 103.7 164.9 97.4 176.9 94.2C189.0 91.1 201.0 90.5 213.1 91.7C225.1 92.9 237.2 97.3 249.2 101.4C261.3 105.5 273.3 112.0 285.4 116.2C297.4 120.3 309.5 125.0 321.5 126.3C333.6 127.7 345.6 127.3 357.7 124.4C369.7 121.4 381.8 115.4 393.8 108.6C405.9 101.7 424.0 87.7 430.0 83.5L430.0 130.2C424.0 134.3 405.9 147.2 393.8 154.5C381.8 161.9 369.7 169.6 357.7 174.3C345.6 179.1 333.6 182.2 321.5 183.1C309.5 183.9 297.4 182.0 285.4 179.4C273.3 176.8 261.3 171.6 249.2 167.7C237.2 163.9 225.1 158.7 213.1 156.2C201.0 153.8 189.0 152.0 176.9 153.0C164.9 154.0 152.8 157.4 140.8 162.3C128.7 167.2 116.7 175.1 104.6 182.5C92.6 189.9 80.5 199.4 68.5 206.8C56.4 214.1 44.4 221.8 32.3 226.5C20.3 231.2 8.2 234.3 -3.8 235.1C-15.9 235.9 -34.0 231.9 -40.0 231.3Z"/><path class="bd" fill="url(#aL4)" d="M-40.0 212.0C-34.0 212.9 -15.9 218.1 -3.8 217.7C8.2 217.4 20.3 214.5 32.3 209.8C44.4 205.0 56.4 197.0 68.5 189.2C80.5 181.4 92.6 171.1 104.6 162.9C116.7 154.8 128.7 146.1 140.8 140.6C152.8 135.1 164.9 131.1 176.9 129.9C189.0 128.6 201.0 130.4 213.1 133.2C225.1 135.9 237.2 141.7 249.2 146.2C261.3 150.7 273.3 156.9 285.4 160.1C297.4 163.4 309.5 166.1 321.5 165.7C333.6 165.3 345.6 162.4 357.7 157.6C369.7 152.8 381.8 144.8 393.8 137.0C405.9 129.1 424.0 115.1 430.0 110.7L430.0 143.1C424.0 147.0 405.9 158.9 393.8 166.6C381.8 174.3 369.7 183.2 357.7 189.4C345.6 195.5 333.6 200.8 321.5 203.4C309.5 206.0 297.4 206.1 285.4 204.8C273.3 203.5 261.3 199.3 249.2 195.7C237.2 192.1 225.1 186.4 213.1 183.1C201.0 179.7 189.0 176.1 176.9 175.5C164.9 174.8 152.8 175.9 140.8 179.3C128.7 182.6 116.7 188.7 104.6 195.3C92.6 201.9 80.5 211.2 68.5 218.9C56.4 226.6 44.4 235.5 32.3 241.6C20.3 247.7 8.2 252.9 -3.8 255.5C-15.9 258.0 -34.0 256.6 -40.0 256.8Z"/><path class="bd" fill="url(#aL5)" d="M-40.0 242.2C-34.0 242.3 -15.9 244.8 -3.8 242.6C8.2 240.3 20.3 235.0 32.3 228.7C44.4 222.4 56.4 212.9 68.5 204.8C80.5 196.7 92.6 186.8 104.6 180.0C116.7 173.2 128.7 166.9 140.8 163.9C152.8 160.9 164.9 160.5 176.9 161.8C189.0 163.2 201.0 167.8 213.1 171.8C225.1 175.9 237.2 182.2 249.2 185.9C261.3 189.6 273.3 193.5 285.4 194.1C297.4 194.6 309.5 193.0 321.5 189.1C333.6 185.2 345.6 178.0 357.7 170.7C369.7 163.4 381.8 153.2 393.8 145.2C405.9 137.2 424.0 126.4 430.0 122.7L430.0 151.0C424.0 153.8 405.9 161.0 393.8 167.7C381.8 174.3 369.7 183.6 357.7 191.1C345.6 198.5 333.6 206.9 321.5 212.3C309.5 217.7 297.4 221.9 285.4 223.5C273.3 225.1 261.3 224.0 249.2 222.0C237.2 219.9 225.1 215.0 213.1 211.4C201.0 207.7 189.0 202.5 176.9 200.0C164.9 197.6 152.8 195.7 140.8 196.7C128.7 197.6 116.7 201.0 104.6 205.9C92.6 210.7 80.5 218.6 68.5 225.9C56.4 233.2 44.4 242.6 32.3 249.6C20.3 256.6 8.2 263.7 -3.8 267.8C-15.9 271.9 -34.0 273.2 -40.0 274.3Z"/><path class="bd" fill="url(#aL6)" d="M-40.0 265.5C-34.0 264.9 -15.9 265.2 -3.8 261.8C8.2 258.4 20.3 252.0 32.3 245.3C44.4 238.6 56.4 229.1 68.5 221.5C80.5 213.9 92.6 205.1 104.6 199.5C116.7 193.8 128.7 189.3 140.8 187.5C152.8 185.7 164.9 186.7 176.9 188.7C189.0 190.7 201.0 195.7 213.1 199.5C225.1 203.3 237.2 208.9 249.2 211.6C261.3 214.3 273.3 216.5 285.4 215.8C297.4 215.0 309.5 211.9 321.5 207.1C333.6 202.3 345.6 194.4 357.7 187.0C369.7 179.6 381.8 169.9 393.8 162.7C405.9 155.5 424.0 146.8 430.0 143.6L430.0 323.9C424.0 326.1 405.9 331.2 393.8 336.9C381.8 342.6 369.7 351.0 357.7 358.1C345.6 365.2 333.6 373.7 321.5 379.6C309.5 385.5 297.4 390.8 285.4 393.5C273.3 396.2 261.3 396.6 249.2 395.6C237.2 394.7 225.1 391.0 213.1 387.9C201.0 384.8 189.0 379.8 176.9 377.1C164.9 374.4 152.8 371.6 140.8 371.7C128.7 371.7 116.7 373.6 104.6 377.3C92.6 381.1 80.5 387.6 68.5 394.1C56.4 400.6 44.4 409.4 32.3 416.4C20.3 423.4 8.2 431.0 -3.8 435.9C-15.9 440.8 -34.0 444.0 -40.0 445.6Z"/></svg><svg class="au-svg au-s-signup" viewBox="0 0 390 520" preserveAspectRatio="xMidYMin slice" focusable="false"><defs><linearGradient id="aS0" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#161f0b"/><stop offset="1" stop-color="#1d2a0c"/></linearGradient><linearGradient id="aS1" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#26390b"/><stop offset="1" stop-color="#34520c"/></linearGradient><linearGradient id="aS2" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#3f6a0d"/><stop offset="1" stop-color="#5e9f12"/></linearGradient><linearGradient id="aS3" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#7ddb2f"/><stop offset="1" stop-color="#b4f536"/></linearGradient><linearGradient id="aS4" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#e8ffa0"/></linearGradient><linearGradient id="aS5" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#f2ffc4"/><stop offset="1" stop-color="#ffffff"/></linearGradient><linearGradient id="aS6" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#0f1508"/><stop offset="1" stop-color="#172209"/></linearGradient></defs><path class="bd" fill="url(#aS0)" d="M-40.0 -238.0C-34.0 -233.6 -15.9 -219.4 -3.8 -211.8C8.2 -204.2 20.3 -197.7 32.3 -192.4C44.4 -187.0 56.4 -183.1 68.5 -179.6C80.5 -176.2 92.6 -174.1 104.6 -171.7C116.7 -169.3 128.7 -167.7 140.8 -165.2C152.8 -162.8 164.9 -160.4 176.9 -156.8C189.0 -153.1 201.0 -148.8 213.1 -143.2C225.1 -137.5 237.2 -130.7 249.2 -122.8C261.3 -114.8 273.3 -105.5 285.4 -95.7C297.4 -85.9 309.5 -74.7 321.5 -63.9C333.6 -53.0 345.6 -41.3 357.7 -30.5C369.7 -19.7 381.8 -8.8 393.8 0.8C405.9 10.3 424.0 22.5 430.0 26.9L430.0 194.7C424.0 191.1 405.9 181.4 393.8 173.2C381.8 165.1 369.7 155.7 357.7 146.0C345.6 136.2 333.6 125.4 321.5 114.9C309.5 104.4 297.4 93.2 285.4 83.0C273.3 72.7 261.3 62.5 249.2 53.5C237.2 44.5 225.1 36.1 213.1 29.0C201.0 21.9 189.0 15.8 176.9 10.7C164.9 5.6 152.8 1.8 140.8 -1.7C128.7 -5.2 116.7 -7.6 104.6 -10.4C92.6 -13.1 80.5 -15.2 68.5 -18.3C56.4 -21.3 44.4 -24.3 32.3 -28.6C20.3 -32.8 8.2 -37.7 -3.8 -43.9C-15.9 -50.0 -34.0 -61.9 -40.0 -65.5Z"/><path class="bd" fill="url(#aS1)" d="M-40.0 -153.4C-34.0 -149.6 -15.9 -136.4 -3.8 -130.2C8.2 -123.9 20.3 -119.4 32.3 -115.9C44.4 -112.3 56.4 -110.6 68.5 -108.8C80.5 -107.1 92.6 -106.7 104.6 -105.2C116.7 -103.8 128.7 -102.9 140.8 -100.2C152.8 -97.5 164.9 -94.4 176.9 -89.3C189.0 -84.3 201.0 -77.8 213.1 -69.9C225.1 -62.0 237.2 -52.2 249.2 -41.8C261.3 -31.4 273.3 -19.2 285.4 -7.4C297.4 4.3 309.5 17.2 321.5 28.8C333.6 40.4 345.6 52.1 357.7 62.1C369.7 72.0 381.8 81.1 393.8 88.4C405.9 95.7 424.0 102.9 430.0 105.8L430.0 169.7C424.0 167.6 405.9 162.5 393.8 156.9C381.8 151.4 369.7 144.4 357.7 136.3C345.6 128.1 333.6 118.3 321.5 108.0C309.5 97.7 297.4 85.9 285.4 74.6C273.3 63.3 261.3 51.0 249.2 40.1C237.2 29.2 225.1 18.2 213.1 8.9C201.0 -0.4 189.0 -8.8 176.9 -15.7C164.9 -22.5 152.8 -27.8 140.8 -32.2C128.7 -36.5 116.7 -39.1 104.6 -41.6C92.6 -44.1 80.5 -45.3 68.5 -47.2C56.4 -49.1 44.4 -50.3 32.3 -53.0C20.3 -55.8 8.2 -58.8 -3.8 -63.5C-15.9 -68.2 -34.0 -78.3 -40.0 -81.2Z"/><path class="bd" fill="url(#aS2)" d="M-40.0 -100.7C-34.0 -97.6 -15.9 -86.8 -3.8 -82.1C8.2 -77.5 20.3 -74.9 32.3 -72.8C44.4 -70.6 56.4 -70.3 68.5 -69.2C80.5 -68.1 92.6 -67.9 104.6 -66.0C116.7 -64.1 128.7 -61.9 140.8 -57.7C152.8 -53.4 164.9 -47.8 176.9 -40.4C189.0 -33.0 201.0 -23.6 213.1 -13.4C225.1 -3.1 237.2 9.2 249.2 21.1C261.3 33.1 273.3 46.4 285.4 58.2C297.4 70.1 309.5 82.2 321.5 92.3C333.6 102.4 345.6 111.5 357.7 118.6C369.7 125.7 381.8 131.0 393.8 135.1C405.9 139.1 424.0 141.5 430.0 142.8L430.0 196.5C424.0 195.5 405.9 193.6 393.8 190.6C381.8 187.7 369.7 184.2 357.7 178.8C345.6 173.5 333.6 166.6 321.5 158.4C309.5 150.2 297.4 140.1 285.4 129.6C273.3 119.1 261.3 106.9 249.2 95.3C237.2 83.7 225.1 71.2 213.1 60.2C201.0 49.3 189.0 38.4 176.9 29.5C164.9 20.5 152.8 12.7 140.8 6.5C128.7 0.4 116.7 -4.0 104.6 -7.5C92.6 -11.0 80.5 -12.7 68.5 -14.6C56.4 -16.5 44.4 -17.1 32.3 -19.0C20.3 -20.9 8.2 -22.4 -3.8 -25.8C-15.9 -29.1 -34.0 -37.0 -40.0 -39.2Z"/><path class="bd" fill="url(#aS3)" d="M-40.0 -50.1C-34.0 -47.8 -15.9 -39.8 -3.8 -36.5C8.2 -33.3 20.3 -32.2 32.3 -30.8C44.4 -29.4 56.4 -29.4 68.5 -28.1C80.5 -26.8 92.6 -25.8 104.6 -22.9C116.7 -19.9 128.7 -16.1 140.8 -10.3C152.8 -4.4 164.9 3.2 176.9 12.1C189.0 21.1 201.0 32.2 213.1 43.5C225.1 54.8 237.2 67.9 249.2 80.0C261.3 92.2 273.3 105.1 285.4 116.3C297.4 127.4 309.5 138.1 321.5 146.8C333.6 155.4 345.6 162.6 357.7 168.1C369.7 173.6 381.8 177.0 393.8 179.7C405.9 182.4 424.0 183.6 430.0 184.4L430.0 232.4C424.0 231.6 405.9 230.0 393.8 227.9C381.8 225.7 369.7 223.6 357.7 219.6C345.6 215.6 333.6 210.6 321.5 203.8C309.5 197.1 297.4 188.6 285.4 179.2C273.3 169.7 261.3 158.4 249.2 147.1C237.2 135.9 225.1 123.3 213.1 111.8C201.0 100.3 189.0 88.4 176.9 78.3C164.9 68.1 152.8 58.6 140.8 51.0C128.7 43.4 116.7 37.2 104.6 32.4C92.6 27.6 80.5 24.7 68.5 22.2C56.4 19.6 44.4 18.7 32.3 17.0C20.3 15.3 8.2 14.5 -3.8 12.1C-15.9 9.7 -34.0 4.1 -40.0 2.5Z"/><path class="bd" fill="url(#aS4)" d="M-40.0 -9.7C-34.0 -8.1 -15.9 -2.4 -3.8 -0.2C8.2 2.1 20.3 2.4 32.3 3.6C44.4 4.9 56.4 5.2 68.5 7.5C80.5 9.7 92.6 12.3 104.6 17.2C116.7 22.0 128.7 28.4 140.8 36.4C152.8 44.5 164.9 54.7 176.9 65.5C189.0 76.2 201.0 89.0 213.1 101.0C225.1 113.0 237.2 126.1 249.2 137.3C261.3 148.5 273.3 159.6 285.4 168.5C297.4 177.3 309.5 184.7 321.5 190.4C333.6 196.0 345.6 199.5 357.7 202.3C369.7 205.1 381.8 205.8 393.8 207.1C405.9 208.5 424.0 209.8 430.0 210.3L430.0 246.4C424.0 245.3 405.9 241.8 393.8 239.9C381.8 238.0 369.7 237.3 357.7 235.1C345.6 232.9 333.6 230.7 321.5 226.5C309.5 222.4 297.4 217.1 285.4 210.1C273.3 203.1 261.3 194.2 249.2 184.5C237.2 174.9 225.1 163.2 213.1 151.9C201.0 140.7 189.0 128.1 176.9 116.9C164.9 105.7 152.8 94.3 140.8 84.9C128.7 75.5 116.7 67.0 104.6 60.3C92.6 53.7 80.5 48.8 68.5 44.9C56.4 41.0 44.4 39.1 32.3 37.0C20.3 34.9 8.2 34.2 -3.8 32.3C-15.9 30.3 -34.0 26.4 -40.0 25.2Z"/><path class="bd" fill="url(#aS5)" d="M-40.0 13.2C-34.0 14.3 -15.9 18.1 -3.8 19.8C8.2 21.5 20.3 21.6 32.3 23.3C44.4 25.0 56.4 26.5 68.5 30.2C80.5 33.9 92.6 38.7 104.6 45.6C116.7 52.4 128.7 61.3 140.8 71.2C152.8 81.1 164.9 93.3 176.9 104.9C189.0 116.6 201.0 129.7 213.1 141.1C225.1 152.6 237.2 164.1 249.2 173.4C261.3 182.7 273.3 190.7 285.4 196.8C297.4 202.9 309.5 206.9 321.5 210.0C333.6 213.1 345.6 214.0 357.7 215.5C369.7 217.1 381.8 217.2 393.8 219.2C405.9 221.2 424.0 226.0 430.0 227.4L430.0 257.3C424.0 255.0 405.9 247.1 393.8 243.7C381.8 240.4 369.7 238.9 357.7 236.9C345.6 234.9 333.6 234.1 321.5 231.6C309.5 229.1 297.4 226.6 285.4 222.0C273.3 217.4 261.3 211.6 249.2 204.1C237.2 196.6 225.1 187.1 213.1 177.0C201.0 167.0 189.0 155.0 176.9 143.7C164.9 132.4 152.8 120.1 140.8 109.4C128.7 98.8 116.7 88.3 104.6 79.9C92.6 71.5 80.5 64.5 68.5 59.0C56.4 53.5 44.4 50.0 32.3 47.0C20.3 44.0 8.2 42.9 -3.8 40.9C-15.9 39.0 -34.0 36.2 -40.0 35.2Z"/><path class="bd" fill="url(#aS6)" d="M-40.0 33.7C-34.0 34.6 -15.9 37.3 -3.8 38.7C8.2 40.2 20.3 40.4 32.3 42.6C44.4 44.8 56.4 47.1 68.5 51.7C80.5 56.3 92.6 62.4 104.6 70.3C116.7 78.2 128.7 88.3 140.8 98.9C152.8 109.5 164.9 122.3 176.9 134.1C189.0 145.9 201.0 158.8 213.1 169.7C225.1 180.6 237.2 191.3 249.2 199.6C261.3 208.0 273.3 214.7 285.4 219.8C297.4 224.9 309.5 227.7 321.5 230.1C333.6 232.5 345.6 232.9 357.7 234.4C369.7 235.8 381.8 236.3 393.8 238.8C405.9 241.3 424.0 247.7 430.0 249.5L430.0 471.2C424.0 468.4 405.9 459.0 393.8 454.9C381.8 450.7 369.7 448.7 357.7 446.4C345.6 444.1 333.6 443.4 321.5 441.2C309.5 439.1 297.4 437.3 285.4 433.5C273.3 429.7 261.3 425.0 249.2 418.5C237.2 411.9 225.1 403.5 213.1 394.1C201.0 384.8 189.0 373.4 176.9 362.3C164.9 351.2 152.8 338.7 140.8 327.7C128.7 316.6 116.7 305.3 104.6 296.1C92.6 286.9 80.5 278.7 68.5 272.3C56.4 265.9 44.4 261.4 32.3 257.7C20.3 254.1 8.2 252.4 -3.8 250.3C-15.9 248.2 -34.0 246.0 -40.0 245.1Z"/></svg></div>
+    <div class="au-top">
+      <div class="au-brand" id="auBrand"><span class="coin"><img id="authLogo" alt="" width="30" height="30"></span><span class="au-word">NXT<span class="brand-accent">SOUL</span></span></div>
+      <button type="button" class="au-back" id="auBack" aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back</span></button>
       <div class="auth-close" id="closeLogin" role="button" tabindex="0" aria-label="Close">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </div>
     </div>
-    <div class="auth-hero">
+    <div class="au-hero" id="auHero">
       <h1 id="authHeroTitle">Welcome back.</h1>
-      <p id="authHeroSub">Pick up where you left off. Your cart and orders are waiting.</p>
+      <p id="authHeroSub">Pick up where you left off.</p>
     </div>
-    <div class="sheet-rig" id="sheetRig">
-    <div class="auth-sheet" id="authSheet">
-      <div class="auth-strip"></div>
-      <div class="auth-inner" id="authInner">
-        <div class="auth-topline"><span id="authEyebrow"></span><span class="auth-steps" id="authStep"><i></i><i></i></span></div>
-        <h2 id="authTitle">Log in</h2>
-        <p class="auth-intro" id="authIntro"></p>
-        <form id="authForm" novalidate>
-          <div class="field" id="fieldName">
-            <label for="authName">Full name</label>
-            <div class="control">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+    <div class="au-sheet" id="authSheet">
+      <svg class="au-cap" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V17C58 37 128 36 198 21S330 -1 390 12V40Z"/></svg>
+      <div class="au-body" id="authBody">
+        <div class="auth-inner" id="authInner">
+          <form id="authForm" novalidate>
+            <div class="field" id="fieldName">
+              <div class="control">
+                <input id="authName" type="text" autocomplete="name" placeholder=" ">
+                <label for="authName">Full name</label>
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><i class="ul"></i>
+              </div>
+              <div class="ferr" id="errName"></div>
             </div>
-            <div class="ferr" id="errName"></div>
-          </div>
-          <div class="field" id="fieldEmail">
-            <label for="authEmail">Email</label>
-            <div class="control">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
-              <input id="authEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com">
+            <div class="field" id="fieldEmail">
+              <div class="control">
+                <input id="authEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder=" ">
+                <label for="authEmail">Email</label>
+                <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span><i class="ul"></i>
+              </div>
+              <div class="ferr" id="errEmail"></div>
             </div>
-            <div class="ferr" id="errEmail"></div>
-          </div>
-          <div class="field" id="fieldPass">
-            <label for="authPass">Password</label>
-            <div class="control has-eye">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
-              <button type="button" class="eye" data-eye="authPass" aria-pressed="false">Show</button>
+            <div class="field" id="fieldPass">
+              <div class="control has-eye">
+                <input id="authPass" type="password" autocomplete="current-password" placeholder=" ">
+                <label for="authPass">Password</label>
+                <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><i class="ul"></i>
+                <button type="button" class="eye" data-eye="authPass" aria-pressed="false" aria-label="Show password"><svg class="e-on" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24"><path d="M3 10c2.4 3.4 5.4 5 9 5s6.6-1.6 9-5"/><path d="M6 13.6l-1.8 2.4M12 15.2V18M18 13.6l1.8 2.4"/></svg></button>
+              </div>
+              <div class="ferr" id="errPass"></div>
             </div>
-            <div class="ferr" id="errPass"></div>
-          </div>
-          <div class="auth-strength" id="authStrength"><div class="bars"><i></i><i></i><i></i><i></i></div><small id="authStrengthLabel"></small></div>
-          <div class="field" id="fieldConfirm">
-            <label for="authConfirm">Confirm password</label>
-            <div class="control has-eye">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <input id="authConfirm" type="password" autocomplete="new-password" placeholder="Type it again">
-              <button type="button" class="eye" data-eye="authConfirm" aria-pressed="false">Show</button>
+            <div class="auth-strength" id="authStrength"><div class="bars"><i></i><i></i><i></i><i></i></div><small id="authStrengthLabel"></small></div>
+            <div class="field" id="fieldConfirm">
+              <div class="control has-eye">
+                <input id="authConfirm" type="password" autocomplete="new-password" placeholder=" ">
+                <label for="authConfirm">Confirm password</label>
+                <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><i class="ul"></i>
+                <button type="button" class="eye" data-eye="authConfirm" aria-pressed="false" aria-label="Show password"><svg class="e-on" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e-off" viewBox="0 0 24 24"><path d="M3 10c2.4 3.4 5.4 5 9 5s6.6-1.6 9-5"/><path d="M6 13.6l-1.8 2.4M12 15.2V18M18 13.6l1.8 2.4"/></svg></button>
+              </div>
+              <div class="ferr" id="errConfirm"></div>
             </div>
-            <div class="ferr" id="errConfirm"></div>
+            <div class="auth-msg err" id="authError" role="alert"></div>
+            <div class="auth-msg ok" id="authInfo" role="status"></div>
+            <div class="forgot-row" id="forgotRow"><a id="forgotPasswordBtn" role="button" tabindex="0">Forgot password?</a></div>
+            <button type="submit" class="auth-primary" id="authSubmit">
+              <span class="lbl">Log in</span>
+              <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <span class="spin"></span>
+            </button>
+          </form>
+          <div id="authOr">
+            <div class="auth-or"><span>or continue with</span></div>
+            <div class="au-social" id="auSocial">
+              <button type="button" class="soc" id="googleSignInBtn" data-p="google" aria-label="Continue with Google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.91l-3.88-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.27v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg></button>
+              <button type="button" class="soc" data-p="facebook" aria-label="Continue with Facebook"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
+              <button type="button" class="soc" data-p="apple" aria-label="Continue with Apple"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></button>
+              <button type="button" class="soc" data-p="microsoft" aria-label="Continue with Microsoft"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.5v9.5H2z"/><path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00A4EF" d="M2 12.5h9.5V22H2z"/><path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z"/></svg></button>
+              <button type="button" class="soc" data-p="x" aria-label="Continue with X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button>
+            </div>
           </div>
-          <div class="code-wrap" id="codeWrap">
-            <div class="code-boxes" id="codeBoxes"></div>
-            <div class="resend-info" id="resendInfo"></div>
-          </div>
-          <div class="auth-msg err" id="authError" role="alert"></div>
-          <div class="auth-msg ok" id="authInfo" role="status"></div>
-          <div class="forgot-row" id="forgotRow"><a id="forgotPasswordBtn" role="button" tabindex="0">Forgot password?</a></div>
-          <button type="submit" class="auth-primary" id="authSubmit">
-            <span class="lbl">Log in</span>
-            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            <span class="spin"></span>
-          </button>
-        </form>
-        <div id="authOr">
-          <div class="auth-or"><span>or</span></div>
-          <button type="button" id="googleSignInBtn" class="auth-google">
-            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.91l-3.88-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.27v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
-            Continue with Google
-          </button>
+          <p class="auth-switch" id="authSwitchText"></p>
+          <div id="skipLoginWrap" style="display:none;"><button class="auth-skip" id="skipLoginBtn" type="button">Skip for now</button></div>
         </div>
-        <p class="auth-switch" id="authSwitchText"></p>
-        <div id="skipLoginWrap" style="display:none;"><button class="auth-skip" id="skipLoginBtn" type="button">Skip for now</button></div>
-        <div class="auth-foot">Secure sign-in · NXTSOUL</div>
       </div>
     </div>
+    <div class="au-verify" id="auVerify" data-state="entry" data-kind="code">
+      <div class="au-env" id="auEnv" aria-hidden="true">
+        <svg viewBox="0 0 84 58">
+          <defs>
+            <linearGradient id="envG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a0c"/><stop offset=".5" stop-color="#4f8a12"/><stop offset="1" stop-color="#c6ff3d"/></linearGradient>
+            <clipPath id="envClip"><circle cx="42" cy="33" r="8.5"/></clipPath>
+          </defs>
+          <rect x="1" y="3" width="82" height="52" rx="9" fill="url(#envG)"/>
+          <path d="M3 9 L42 35 L81 9" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 52 L31 29 M81 52 L53 29" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="42" cy="33" r="10" fill="#0b0b0b"/>
+          <image id="envMark" x="33.5" y="24.5" width="17" height="17" clip-path="url(#envClip)"/>
+        </svg>
+      </div>
+      <div class="au-vhead">
+        <h1 id="vTitle">Check your email</h1>
+        <p id="vSub"></p>
+      </div>
+      <div class="code-wrap" id="codeWrap"><div class="code-boxes" id="codeBoxes"></div></div>
+      <div class="au-vmsg">
+        <div class="auth-msg err" id="vError" role="alert"></div>
+        <div class="auth-msg ok" id="vInfo" role="status"></div>
+      </div>
+      <div class="resend-info" id="resendInfo"></div>
+      <div class="au-vfoot">
+        <button type="button" class="auth-primary" id="vBtn"><span class="lbl">Continue</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+      <div class="au-loader" id="auLoader" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -2319,7 +2358,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
     cartItems.push({ name:detailProduct.name, price:unit, seed:detailProduct.seed, size:detailSize, qty:detailQty, imageUrl:detailProduct.imageUrl||'' });
     const fly = cartFly(byId('pdTrack').children[pdActiveIdx], byId('pdAddCart'));
     renderCartSoft(fly);
-    if(fly){ setTimeout(()=> productDetailPage.classList.remove('open'), 700); setTimeout(()=> cartDrawer.classList.add('open'), 1280); }
+    if(fly){ setTimeout(()=> productDetailPage.classList.remove('open'), FLY.leaveAt - 150); setTimeout(()=> cartDrawer.classList.add('open'), FLY.leaveAt + 420); }
     else { productDetailPage.classList.remove('open'); cartDrawer.classList.add('open'); }
   };
   document.getElementById('pdBuyNow').onclick = ()=>{
@@ -2484,6 +2523,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   // called after a successful login or signup, from either context
   function afterAuthSuccess(){
     if(!loginModal.classList.contains('show') || loginModal.classList.contains('leaving')) return; // already handled
+    if(authHold){ authHeld = true; return; } // the "verified" animation is still playing
     const go = ()=>{
       loginModal.classList.remove('show'); loginModal.classList.remove('leaving');
       if(loginContext === 'initial'){
@@ -2568,7 +2608,7 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   const demoAccounts = [{ name:"Demo User", email:"demo@nxtsoul.com", password:"demo123" }];
 
   // =========================================================
-  // AUTH — login / signup (email code) / reset  (new UI)
+  // AUTH — login / signup (email code) / reset  (wave-header UI)
   // =========================================================
   const byId = id => document.getElementById(id);
   const escHtml = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2579,42 +2619,50 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   // 2) Email Services > Add a service (connect Gmail or use their default) > copy the Service ID.
   // 3) Email Templates > Create template with a {{code}} and {{to_email}} variable > copy the Template ID.
   // 4) Account > General > copy your Public Key.
-const EMAILJS_PUBLIC_KEY = "mdaEYbeCzs3gt1AA1";
-const EMAILJS_SERVICE_ID = "service_lq3kyqk";
-const EMAILJS_TEMPLATE_ID = "template_932fliw";
+  const EMAILJS_PUBLIC_KEY = "your-public-key";
+  const EMAILJS_SERVICE_ID = "your-service-id";
+  const EMAILJS_TEMPLATE_ID = "your-template-id";
   if(typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'your-public-key'){
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
+  // Social buttons under the form. Set one to false to hide it.
+  // Each provider also has to be switched on in Firebase > Authentication > Sign-in method.
+  const SOCIAL = { google:true, facebook:true, apple:true, microsoft:true, x:true };
+  const SOCIAL_NAME = { google:'Google', facebook:'Facebook', apple:'Apple', microsoft:'Microsoft', x:'X' };
 
   let pendingSignup = null; // { name, email, pass, code, expiresAt }
+  let resetEmail = '';
   const generateCode = () => String(Math.floor(100000 + Math.random()*900000));
 
   const authEl = { form:byId('authForm'), name:byId('authName'), email:byId('authEmail'), pass:byId('authPass'),
-    confirm:byId('authConfirm'), submit:byId('authSubmit'), inner:byId('authInner'), sheet:byId('authSheet') };
-  let authMode = 'login', authBusy = false, resendLeft = 0, resendTimer = null;
+    confirm:byId('authConfirm'), submit:byId('authSubmit'), inner:byId('authInner'), sheet:byId('authSheet'), body:byId('authBody') };
+  let authMode = 'login', authBusy = false, resendLeft = 0, resendTimer = null, authHold = false, authHeld = false, navBusy = false, authFinished = false;
   byId('authLogo').src = byId('tagMark').src;
+  (function(){ const m = byId('envMark'), s = byId('tagMark').src; m.setAttribute('href', s); m.setAttributeNS('http://www.w3.org/1999/xlink', 'href', s); })();
+  Array.from(document.querySelectorAll('#auSocial .soc')).forEach(b=>{ if(SOCIAL[b.dataset.p] === false) b.remove(); });
+  byId('auSocial').style.gridTemplateColumns = `repeat(${Math.max(1, byId('auSocial').children.length)},1fr)`;
 
   const AUTH_COPY = {
-    login:   { hero:'Welcome back.', sub:'Pick up where you left off. Your cart and orders are waiting.', title:'Log in', intro:'Use the email and password you signed up with.', cta:'Log in' },
-    signup:  { hero:'Join the crew.', sub:'Make an account to track orders and check out faster.', title:'Create your account', intro:"We'll email you a 6-digit code to confirm it's you.", cta:'Send code' },
-    code:    { hero:'One step away.', sub:'Enter the code to finish creating your account.', title:'Check your email', intro:'', cta:'Verify and create account' },
-    recover: { hero:'No stress.', sub:"We'll email you a link to set a new password.", title:'Reset your password', intro:"Enter your email and we'll send you a reset link.", cta:'Send reset link' }
+    login:  { lines:['Welcome back.'], sub:'Pick up where you left off.', cta:'Log in' },
+    signup: { lines:['Join','the crew.'], sub:'Track orders and check out faster.', cta:'Create account' }
   };
 
   function setBusy(b){
     authBusy = b;
     authEl.submit.classList.toggle('busy', b);
     authEl.submit.disabled = b;
-    byId('googleSignInBtn').disabled = b;
+    Array.from(document.querySelectorAll('#auSocial .soc')).forEach(x=>{ x.disabled = b; });
   }
+  const inVerify = () => authMode === 'code' || authMode === 'recover';
   function formMsg(kind, text){
-    const el = byId(kind==='err' ? 'authError' : 'authInfo');
+    const el = byId((inVerify() ? 'v' : 'auth') + (kind==='err' ? (inVerify() ? 'Error' : 'Error') : (inVerify() ? 'Info' : 'Info')));
     el.textContent = text || '';
     el.classList.toggle('show', !!text);
   }
   function shake(){
     if(reduceMotionQ.matches) return;
-    authEl.inner.classList.remove('shake'); void authEl.inner.offsetWidth; authEl.inner.classList.add('shake');
+    const t = inVerify() ? byId('codeWrap') : authEl.inner;
+    t.classList.remove('shake-x'); void t.offsetWidth; t.classList.add('shake-x');
   }
   function formErr(text){ formMsg('ok',''); formMsg('err', text); shake(); }
   function fieldErr(k, msg){
@@ -2626,37 +2674,59 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       byId('field'+k).classList.remove('bad'); byId('err'+k).textContent='';
       const inp = byId('field'+k).querySelector('input'); if(inp) inp.removeAttribute('aria-invalid');
     });
-    formMsg('err',''); formMsg('ok','');
+    ['authError','authInfo','vError','vInfo'].forEach(id=>{ const e = byId(id); e.textContent=''; e.classList.remove('show'); });
   }
 
-  // ---- code boxes ----
+  // ---- code boxes (digits roll in like an odometer) ----
   const codeBoxes = byId('codeBoxes');
   for(let i=0;i<6;i++){
+    const w = document.createElement('div'); w.className = 'cb';
     const b = document.createElement('input');
     b.type='text'; b.inputMode='numeric'; b.pattern='[0-9]*'; b.maxLength = i===0 ? 6 : 1;
     b.autocomplete = i===0 ? 'one-time-code' : 'off'; b.setAttribute('aria-label','Digit '+(i+1));
-    codeBoxes.appendChild(b);
+    const d = document.createElement('span'); d.className = 'dg';
+    w.appendChild(b); w.appendChild(d); codeBoxes.appendChild(w);
   }
-  const boxes = Array.from(codeBoxes.children);
+  const boxes = Array.from(codeBoxes.querySelectorAll('input'));
+  const digitEls = Array.from(codeBoxes.querySelectorAll('.dg'));
   const codeValue = () => boxes.map(b=>b.value).join('');
-  const clearCode = () => boxes.forEach(b=>{ b.value=''; b.classList.remove('filled'); });
+  function setDigit(i, ch, anim){
+    const b = boxes[i], d = digitEls[i];
+    b.value = ch; b.classList.toggle('filled', !!ch);
+    if(!ch){ d.innerHTML = ''; return; }
+    if(!anim || reduceMotionQ.matches || !d.animate){ d.innerHTML = `<span class="strip"><span>${ch}</span></span>`; return; }
+    const n = +ch, seq = [];
+    for(let k=4;k>=1;k--) seq.push((n + 10 - k) % 10);
+    seq.push(n);
+    d.innerHTML = `<span class="strip">${seq.map(x=>`<span>${x}</span>`).join('')}</span>`;
+    const strip = d.firstElementChild, h = d.clientHeight || 55;
+    strip.style.transform = `translateY(${-(seq.length-1)*h}px)`;
+    const a = strip.animate([{ transform:'translateY(0px)' }, { transform:`translateY(${-(seq.length-1)*h}px)` }], { duration:360, easing:'cubic-bezier(.2,.9,.25,1)' });
+    a.onfinish = ()=>{ if(b.value === ch) d.innerHTML = `<span class="strip"><span>${ch}</span></span>`; };
+  }
+  const clearCode = () => boxes.forEach((b,i)=>setDigit(i,'',false));
   function fillCode(digits, from){
     let j = from;
-    for(const ch of digits.slice(0, 6-from)){ boxes[j].value = ch; boxes[j].classList.add('filled'); j++; }
+    for(const ch of digits.slice(0, 6-from)){ const k = j; setTimeout(()=>setDigit(k, ch, true), (k-from)*45); j++; }
     boxes[Math.min(j,5)].focus();
-    maybeAutoSubmit();
+    onDigitTyped();
+    setTimeout(maybeAutoSubmit, (j-from)*45 + 380);
   }
-  function maybeAutoSubmit(){ if(authMode==='code' && codeValue().length===6 && !authBusy){ handleSubmit(); } }
+  function maybeAutoSubmit(){ if(authMode==='code' && codeValue().length===6 && !authBusy){ doVerify(); } }
+  function onDigitTyped(){
+    const V = byId('auVerify');
+    if(V.dataset.state === 'error' || V.dataset.state === 'retry'){ V.dataset.state = 'entry'; formMsg('err',''); auRestoreCodeHead(); }
+  }
   boxes.forEach((b,i)=>{
     b.addEventListener('input', ()=>{
       const v = b.value.replace(/\D/g,'');
       if(v.length > 1){ b.value=''; fillCode(v, i); return; }
-      b.value = v; b.classList.toggle('filled', !!v);
-      if(v && i<5) boxes[i+1].focus();
-      maybeAutoSubmit();
+      setDigit(i, v, true);
+      if(v){ onDigitTyped(); if(i<5) boxes[i+1].focus(); }
+      setTimeout(maybeAutoSubmit, 380);
     });
     b.addEventListener('keydown', e=>{
-      if(e.key==='Backspace' && !b.value && i>0){ boxes[i-1].value=''; boxes[i-1].classList.remove('filled'); boxes[i-1].focus(); e.preventDefault(); }
+      if(e.key==='Backspace' && !b.value && i>0){ setDigit(i-1,'',false); boxes[i-1].focus(); e.preventDefault(); }
       else if(e.key==='ArrowLeft' && i>0){ boxes[i-1].focus(); e.preventDefault(); }
       else if(e.key==='ArrowRight' && i<5){ boxes[i+1].focus(); e.preventDefault(); }
     });
@@ -2669,8 +2739,9 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
 
   // ---- resend timer ----
   function renderResend(){
-    byId('resendInfo').innerHTML = resendLeft>0 ? `Resend code in ${resendLeft}s`
-      : `Didn't get it? <a id="resendCodeBtn" role="button" tabindex="0">Resend code</a>`;
+    const w = authMode==='recover' ? 'link' : 'code';
+    byId('resendInfo').innerHTML = resendLeft>0 ? `Resend ${w} in ${resendLeft}s`
+      : `Didn't get it? <a id="resendCodeBtn" role="button" tabindex="0">Resend ${w}</a>`;
   }
   function startResend(sec){
     clearInterval(resendTimer); resendLeft = sec; renderResend();
@@ -2683,94 +2754,67 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: pendingSignup.email, code: code, to_name: pendingSignup.name });
   }
   byId('resendInfo').addEventListener('click', e=>{
-    if(e.target.id !== 'resendCodeBtn' || !pendingSignup || authBusy) return;
+    if(e.target.id !== 'resendCodeBtn' || authBusy) return;
     formMsg('err','');
+    if(authMode==='recover'){
+      if(!firebaseReady || !resetEmail) return;
+      auth.sendPasswordResetEmail(resetEmail).then(()=>{ formMsg('ok','New link sent. Check your inbox and spam folder.'); startResend(30); })
+        .catch(()=>formErr('Could not resend the link. Try again in a moment.'));
+      return;
+    }
+    if(!pendingSignup) return;
     sendPendingCode().then(()=>{ clearCode(); boxes[0].focus(); formMsg('ok','New code sent. Check your inbox.'); startResend(30); })
       .catch(()=>formErr('Could not resend the code. Try again in a moment.'));
   });
 
-  // ---- hero words + staggered entrance ----
-  function setHero(title, sub){
+  // ---- title + form state ----
+  function setHeroLines(lines, sub){
     const h = byId('authHeroTitle');
-    h.setAttribute('aria-label', title);
-    h.innerHTML = title.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${escHtml(w)}</span></span>`).join(' ');
+    h.setAttribute('aria-label', lines.join(' '));
+    h.innerHTML = lines.map(l=>`<span class="ln" aria-hidden="true"><span>${escHtml(l)}</span></span>`).join('');
     byId('authHeroSub').textContent = sub;
   }
-  function staggerIn(base){
-    if(reduceMotionQ.matches || !authEl.inner.animate) return;
-    const sel = '.auth-topline, #authTitle, #authIntro, .field, .auth-strength.on, .code-wrap.on, .auth-msg.show, .forgot-row, .auth-primary, #authOr, .auth-switch, .auth-foot';
-    let i = 0;
-    authEl.inner.querySelectorAll(sel).forEach(el=>{
-      if(!el.offsetParent) return;
-      el.animate([
-        { opacity:0, transform:'perspective(700px) translateY(18px) rotateX(-16deg)' },
-        { opacity:1, transform:'none' }
-      ], { duration:560, delay:base + i*55, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards' });
-      i++;
-    });
-  }
-
-  // hide hero text instead of clipping it when the sheet leaves no room
-  function fitHero(){
-    const h = loginModal.querySelector('.auth-hero'); if(!h || !loginModal.classList.contains('show')) return;
-    h.classList.remove('nop', 'squeezed');
-    const over = ()=> h.firstElementChild.getBoundingClientRect().top < h.getBoundingClientRect().top - 1;
-    if(over()){
-      h.classList.add('nop');
-      if(over()) h.classList.add('squeezed');
-    }
-  }
-  window.addEventListener('resize', ()=>requestAnimationFrame(fitHero));
-
-  // ---- modes ----
-  function applyMode(mode){
-    authMode = mode; const c = AUTH_COPY[mode]; loginModal.dataset.mode = mode;
-    setHero(c.hero, c.sub);
-    byId('authTitle').textContent = c.title;
-    byId('authIntro').textContent = mode==='code' ? `We sent a 6-digit code to ${pendingSignup ? pendingSignup.email : 'your email'}.` : c.intro;
+  function applyForm(mode){
+    const c = AUTH_COPY[mode];
     authEl.submit.querySelector('.lbl').textContent = c.cta;
     const show = (id,on)=>{ byId(id).style.display = on ? '' : 'none'; };
-    show('fieldName', mode==='signup'); show('fieldEmail', mode!=='code');
-    show('fieldPass', mode==='login' || mode==='signup'); show('fieldConfirm', mode==='signup');
-    show('forgotRow', mode==='login'); show('authOr', mode==='login' || mode==='signup');
+    show('fieldName', mode==='signup'); show('fieldConfirm', mode==='signup'); show('forgotRow', mode==='login');
     byId('authStrength').classList.toggle('on', mode==='signup');
-    byId('codeWrap').classList.toggle('on', mode==='code');
     authEl.pass.autocomplete = mode==='signup' ? 'new-password' : 'current-password';
-    const stepped = (mode==='signup' || mode==='code');
-    byId('authEyebrow').textContent = stepped ? `Step ${mode==='code'?2:1} of 2` : '';
-    byId('authStep').style.display = stepped ? '' : 'none';
-    byId('authStep').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on', i < (mode==='code'?2:1)));
-    byId('authSwitchText').innerHTML =
-      mode==='login'  ? `New here? <a role="button" tabindex="0" data-go="signup">Create an account</a>` :
-      mode==='signup' ? `Already have an account? <a role="button" tabindex="0" data-go="login">Log in</a>` :
-      mode==='code'   ? `Wrong email? <a role="button" tabindex="0" data-go="signup">Go back</a>` :
-                        `<a role="button" tabindex="0" data-go="login">Back to log in</a>`;
+    byId('authSwitchText').innerHTML = mode==='login'
+      ? `New here? <a role="button" tabindex="0" data-go="signup">Sign up</a>`
+      : `Already have an account? <a role="button" tabindex="0" data-go="login">Log in</a>`;
     clearErrors();
-    requestAnimationFrame(fitHero);
   }
+  // hide hero text instead of clipping it when the sheet leaves no room
+  function fitHero(){
+    const h = byId('auHero'); if(!h || !loginModal.classList.contains('show') || loginModal.dataset.view === 'verify') return;
+    h.classList.remove('nop', 'squeezed');
+    const floor = byId('auHero').parentElement.querySelector('.au-top').getBoundingClientRect().bottom - 4;
+    const over = ()=> h.firstElementChild.getBoundingClientRect().top < floor;
+    if(over()){ h.classList.add('nop'); if(over()) h.classList.add('squeezed'); }
+  }
+  window.addEventListener('resize', ()=>requestAnimationFrame(fitHero));
   function focusFirst(force){
+    if(authMode==='code' || authMode==='recover') return;
     if(!force && !window.matchMedia('(pointer:fine)').matches) return;
-    const t = authMode==='signup' ? authEl.name : authMode==='code' ? boxes[0] : authEl.email;
+    const t = authMode==='signup' ? authEl.name : authEl.email;
     setTimeout(()=>{ try{ t.focus(); }catch(e){} }, 60);
   }
   function setAuthMode(mode, opts){
     opts = opts || {};
-    if(mode === authMode && !opts.force) return;
-    if(opts.instant || reduceMotionQ.matches || !loginModal.classList.contains('show')){ applyMode(mode); return; }
-    const h0 = authEl.sheet.offsetHeight;
-    authEl.inner.classList.add('swap-out');
-    setTimeout(()=>{
-      applyMode(mode);
-      authEl.inner.classList.remove('swap-out');
-      const h1 = authEl.sheet.offsetHeight;
-      if(h0 !== h1 && authEl.sheet.animate){ authEl.sheet.animate([{height:h0+'px'},{height:h1+'px'}], {duration:360, easing:'cubic-bezier(.2,.8,.2,1)'}); }
-      staggerIn(0);
-      focusFirst(true);
-    }, 130);
+    if(navBusy || (mode === authMode && !opts.force)) return Promise.resolve();
+    const from = authMode;
+    const instant = !!opts.instant || reduceMotionQ.matches || !loginModal.classList.contains('show');
+    const fv = from==='code' || from==='recover', tv = mode==='code' || mode==='recover';
+    navBusy = true;
+    const job = (!fv && !tv) ? auFormToForm(from, mode, instant) : (!fv && tv) ? auToVerify(mode, instant) : (fv && !tv) ? auFromVerify(mode, instant) : Promise.resolve();
+    return job.catch(e=>console.warn('auth transition', e)).then(()=>{ navBusy = false; requestAnimationFrame(fitHero); });
   }
   byId('authSwitchText').addEventListener('click', e=>{ const a = e.target.closest('[data-go]'); if(a) setAuthMode(a.dataset.go); });
-  byId('forgotPasswordBtn').addEventListener('click', ()=>{ const keep = authEl.email.value; setAuthMode('recover'); authEl.email.value = keep; });
-  authEl.sheet.addEventListener('keydown', e=>{
+  byId('auBack').addEventListener('click', ()=>{ if(authMode==='signup') setAuthMode('login'); else if(authMode==='code') setAuthMode('signup'); else if(authMode==='recover') setAuthMode('login'); });
+  byId('vBtn').addEventListener('click', ()=>{ if(authMode==='recover') setAuthMode('login'); else if(byId('auVerify').dataset.state==='success') finishAuth(); });
+  loginModal.addEventListener('keydown', e=>{
     if((e.key==='Enter' || e.key===' ') && e.target.matches && e.target.matches('a[role="button"]')){ e.preventDefault(); e.target.click(); }
   });
 
@@ -2778,9 +2822,8 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   authEl.sheet.addEventListener('click', e=>{
     const eye = e.target.closest('.eye'); if(!eye) return;
     const inp = byId(eye.dataset.eye); const show = inp.type === 'password';
-    inp.type = show ? 'text' : 'password'; eye.textContent = show ? 'Hide' : 'Show'; eye.setAttribute('aria-pressed', String(show));
+    inp.type = show ? 'text' : 'password'; eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   });
-
   // password strength
   function updateStrength(){
     const p = authEl.pass.value; let s = 0;
@@ -2822,11 +2865,6 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       if(confirm !== pass){ fieldErr('Confirm',"Passwords don't match."); bad = true; }
       if(bad){ shake(); return; }
       return doSignup(name, email, pass);
-    }
-    if(authMode==='code') return doVerify();
-    if(authMode==='recover'){
-      if(!emailOk){ fieldErr('Email', emailMsg); shake(); return; }
-      return doReset(email);
     }
   }
 
@@ -2871,48 +2909,82 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     }).catch(()=>proceed());
   }
   function doVerify(){
+    if(authBusy) return;
     const entered = codeValue();
     if(!pendingSignup){ formErr('Something went wrong. Start the sign-up again.'); return; }
     if(entered.length < 6){ formErr('Enter all 6 digits of the code.'); return; }
-    if(Date.now() > pendingSignup.expiresAt){ formErr('This code expired. Tap "Resend code" to get a new one.'); return; }
-    if(entered !== pendingSignup.code){ formErr("That code doesn't match. Check your email and try again."); clearCode(); boxes[0].focus(); return; }
+    if(Date.now() > pendingSignup.expiresAt){ auFail('This code expired. Tap "Resend code" to get a new one.'); return; }
+    setBusy(true); authHold = true;
+    const t0 = Date.now(), minShow = ()=> new Promise(r=>setTimeout(r, Math.max(0, 2100 - (Date.now() - t0))));
+    auChecking();
+    const failWith = msg => minShow().then(()=>{ setBusy(false); authHold = false; auFail(msg); });
+    if(entered !== pendingSignup.code){ failWith("That code isn't right."); return; }
     const { name, email, pass } = pendingSignup;
-    setBusy(true);
-    auth.createUserWithEmailAndPassword(email, pass)
+    let creating;
+    try{ creating = auth.createUserWithEmailAndPassword(email, pass); }
+    catch(e){ failWith("Couldn't create your account. Check your connection and try again."); return; }
+    creating
       .then(cred => cred.user.updateProfile({ displayName: name }).then(()=>
         db.collection('users').doc(cred.user.uid).set({ name, email, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
       ))
+      .then(()=> minShow())
       .then(()=>{
         pendingSignup = null; setBusy(false);
         if(currentUser) currentUser.name = name;
         document.querySelector('.profile-info h3').textContent = name;
         document.querySelector('.profile-avatar').textContent = name.charAt(0).toUpperCase() || 'N';
-        afterAuthSuccess();
+        auSuccess();
       })
-      .catch(err=>{ setBusy(false); formErr(friendlyAuthError(err)); });
+      .catch(err=>{ failWith(friendlyAuthError(err)); });
   }
-  function doReset(email){
+  function finishAuth(){
+    if(authFinished) return; authFinished = true;
+    clearTimeout(finishAuth.t); authHold = false; authHeld = false;
+    afterAuthSuccess();
+  }
+  byId('forgotPasswordBtn').addEventListener('click', ()=>{
+    if(authBusy) return;
+    const a = byId('forgotPasswordBtn'), email = authEl.email.value.trim().toLowerCase();
+    clearErrors();
+    if(!EMAIL_RE.test(email)){
+      fieldErr('Email', email ? "That email doesn't look right. Check it for typos." : 'Type your email first, then tap Forgot password.');
+      shake(); try{ authEl.email.focus(); }catch(e){} return;
+    }
     if(!firebaseReady){ formErr('Password reset needs Firebase set up.'); return; }
-    setBusy(true);
+    const restore = ()=>{ a.classList.remove('busy'); a.textContent = 'Forgot password?'; };
+    a.classList.add('busy'); a.textContent = 'Sending link…'; setBusy(true);
     auth.sendPasswordResetEmail(email)
-      .then(()=>{ setBusy(false); formMsg('ok', `Reset link sent to ${email}. Check your inbox and spam folder.`); })
-      .catch(err=>{ setBusy(false); formErr(friendlyAuthError(err)); });
+      .then(()=>{ restore(); setBusy(false); resetEmail = email; setAuthMode('recover').then(()=>startResend(30)); })
+      .catch(err=>{ restore(); setBusy(false); formErr(friendlyAuthError(err)); });
+  });
+
+  // ---- social sign-in ----
+  function socialProvider(p){
+    if(p==='google') return new firebase.auth.GoogleAuthProvider();
+    if(p==='facebook') return new firebase.auth.FacebookAuthProvider();
+    if(p==='x') return new firebase.auth.TwitterAuthProvider();
+    const pr = new firebase.auth.OAuthProvider(p==='apple' ? 'apple.com' : 'microsoft.com');
+    if(p==='apple'){ pr.addScope('email'); pr.addScope('name'); }
+    return pr;
   }
-  function googleSignIn(){
-    if(!firebaseReady){ formErr('Google sign-in needs Firebase set up first. Paste your config into firebaseConfig in the code.'); return; }
-    const provider = new firebase.auth.GoogleAuthProvider();
+  function socialSignIn(p){
+    if(authBusy) return;
+    const nm = SOCIAL_NAME[p] || 'Social';
+    if(!firebaseReady){ formErr(`${nm} sign-in needs Firebase set up first. Paste your config into firebaseConfig in the code.`); return; }
+    let provider; try{ provider = socialProvider(p); }catch(e){ formErr(`${nm} sign-in isn't available right now.`); return; }
     setBusy(true);
     auth.signInWithPopup(provider)
       .then(result => {
         const user = result.user;
-        return db.collection('users').doc(user.uid).set({ name: user.displayName || '', email: user.email, photo: user.photoURL || '' }, { merge: true });
+        return db.collection('users').doc(user.uid).set({ name: user.displayName || '', email: user.email || '', photo: user.photoURL || '' }, { merge: true });
       })
       .then(()=>setBusy(false))
-      .catch(err => { setBusy(false); formErr(friendlyAuthError(err)); });
+      .catch(err => { setBusy(false); formErr(friendlyAuthError(err, nm)); });
   }
-  byId('googleSignInBtn').addEventListener('click', googleSignIn);
+  byId('auSocial').addEventListener('click', e=>{ const b = e.target.closest('.soc'); if(b) socialSignIn(b.dataset.p); });
 
-  function friendlyAuthError(err){
+  function friendlyAuthError(err, provider){
+    const pn = provider || 'Sign-in';
     const map = {
       'auth/email-already-in-use': "An account with this email already exists. Log in instead.",
       'auth/invalid-email': "That email address doesn't look right.",
@@ -2923,18 +2995,25 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       'auth/too-many-requests': "Too many attempts. Wait a few minutes or reset your password.",
       'auth/network-request-failed': "No connection. Check your internet and try again.",
       'auth/user-disabled': "This account has been disabled. Contact support.",
-      'auth/popup-closed-by-user': "Google sign-in was closed before finishing.",
-      'auth/cancelled-popup-request': "Google sign-in was closed before finishing.",
-      'auth/popup-blocked': "Your browser blocked the Google pop-up. Allow pop-ups and try again.",
+      'auth/popup-closed-by-user': pn + " was closed before finishing.",
+      'auth/cancelled-popup-request': pn + " was closed before finishing.",
+      'auth/popup-blocked': "Your browser blocked the pop-up. Allow pop-ups and try again.",
+      'auth/operation-not-allowed': pn + " login isn't switched on yet. Use email or Google for now.",
+      'auth/account-exists-with-different-credential': "An account with this email already exists. Log in the way you did before.",
+      'auth/unauthorized-domain': "This website isn't approved for sign-in yet. Add it under Firebase > Authentication > Settings > Authorized domains.",
       'auth/api-key-not-valid.-please-pass-a-valid-api-key.': "Firebase isn't configured yet. Paste your project keys into firebaseConfig."
     };
     return map[err && err.code] || (err && err.message) || "Something went wrong. Please try again.";
   }
 
   function resetAuthUI(){
-    authEl.form.reset(); clearInterval(resendTimer); pendingSignup = null; clearCode(); setBusy(false);
-    document.querySelectorAll('.eye').forEach(b=>{ byId(b.dataset.eye).type='password'; b.textContent='Show'; b.setAttribute('aria-pressed','false'); });
-    updateStrength(); applyMode('login');
+    authEl.form.reset(); clearInterval(resendTimer); clearTimeout(finishAuth.t); pendingSignup = null; resetEmail = ''; clearCode(); setBusy(false);
+    authHold = false; authHeld = false; authFinished = false; navBusy = false;
+    document.querySelectorAll('.eye').forEach(b=>{ byId(b.dataset.eye).type='password'; b.setAttribute('aria-pressed','false'); });
+    const a = byId('forgotPasswordBtn'); a.classList.remove('busy'); a.textContent = 'Forgot password?';
+    updateStrength(); auResetFx();
+    authMode = 'login'; loginModal.dataset.mode = 'login'; loginModal.dataset.view = 'form';
+    setHeroLines(AUTH_COPY.login.lines, AUTH_COPY.login.sub); applyForm('login');
   }
   function openAuth(ctx){
     loginContext = ctx;
@@ -2943,14 +3022,317 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     loginModal.classList.remove('leaving');
     loginModal.classList.add('show');
     requestAnimationFrame(fitHero);
-    staggerIn(420);
-    setTimeout(()=>focusFirst(false), 900);
+    auIntro();
+    setTimeout(()=>focusFirst(false), 1100);
   }
   document.addEventListener('keydown', e=>{
     if(e.key==='Escape' && loginModal.classList.contains('show')){ byId('closeLogin').click(); }
   });
   byId('closeLogin').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); byId('closeLogin').click(); } });
-  applyMode('login'); updateStrength();
+  setHeroLines(AUTH_COPY.login.lines, AUTH_COPY.login.sub); applyForm('login'); updateStrength();
+
+  // =========================================================
+  // AUTH — motion (wave sweep, envelope morph, odometer, petal loader)
+  // =========================================================
+  const AU_EASE = 'cubic-bezier(.16,1,.3,1)';
+  const wait = ms => new Promise(r=>setTimeout(r, ms));
+  const fin = a => a.finished.catch(()=>{});
+  const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let auRing = null;
+
+  function auSet(which){ return byId('auArt').querySelector('.au-s-' + which); }
+  function auShowSet(which){
+    auSet('login').style.visibility = which === 'login' ? 'visible' : 'hidden';
+    auSet('signup').style.visibility = which === 'signup' ? 'visible' : 'hidden';
+  }
+  function auResetFx(){
+    ['auArt','authSheet','authInner','authBody','auHero','auVerify','authHeroSub','vTitle','vSub'].forEach(id=>{
+      const e = byId(id); if(e && e.getAnimations) e.getAnimations().forEach(a=>a.cancel());
+    });
+    document.querySelectorAll('#auArt .bd, .au-hero h1 .ln > span, #authInner > *, #codeBoxes .cb').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+    const art = byId('auArt'); art.style.visibility = ''; art.style.translate = ''; art.style.opacity = '';
+    auShowSet('login');
+    byId('auEnv').style.opacity = '';
+    const V = byId('auVerify'); V.classList.remove('pre'); V.dataset.state = 'entry'; V.dataset.kind = 'code';
+    byId('auLoader').innerHTML = ''; auRing = null;
+    byId('codeWrap').style.visibility = '';
+    delete loginModal.dataset.bg;
+  }
+
+  // ---- title wipe: direction follows the navigation (+1 forward, -1 back) ----
+  const WIPE = {
+    in:  { '1':['inset(-.2em 100% -.2em 0%)','inset(-.2em 0% -.2em 0%)'], '-1':['inset(-.2em 0% -.2em 100%)','inset(-.2em 0% -.2em 0%)'] },
+    out: { '1':['inset(-.2em 0% -.2em 0%)','inset(-.2em 0% -.2em 100%)'], '-1':['inset(-.2em 0% -.2em 0%)','inset(-.2em 100% -.2em 0%)'] }
+  };
+  function heroWipe(kind, dir, delay){
+    const spans = Array.from(byId('authHeroTitle').querySelectorAll('.ln > span'));
+    const w = WIPE[kind][String(dir)], inn = kind === 'in';
+    return Promise.all(spans.map((s,i)=> fin(s.animate(
+      [{ clipPath:w[0], transform: inn ? `translateX(${-14*dir}px)` : 'none' }, { clipPath:w[1], transform: inn ? 'none' : `translateX(${14*dir}px)` }],
+      { duration: inn ? 640 : 320, delay:(delay||0) + i*90, easing: inn ? AU_EASE : 'cubic-bezier(.5,0,.75,0)', fill: inn ? 'backwards' : 'forwards' }))));
+  }
+  function swapText(id, html){
+    const el = byId(id);
+    if(reduceMotionQ.matches || !el.animate){ el.innerHTML = html; return Promise.resolve(); }
+    el.getAnimations().forEach(a=>a.cancel());
+    const a1 = el.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:'translateY(-6px)' }], { duration:130, fill:'forwards' });
+    return fin(a1).then(()=>{
+      el.innerHTML = html; a1.cancel();
+      const a2 = el.animate([{ opacity:0, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:280, easing:AU_EASE });
+      return fin(a2);
+    });
+  }
+
+  // ---- art: bands sweep in / swap ----
+  function auSweepIn(which, delay){
+    const st = auSet(which); st.style.visibility = 'visible';
+    return Promise.all(Array.from(st.querySelectorAll('.bd')).map((b,i)=> fin(b.animate(
+      [{ transform:'translate(40px,660px)' }, { transform:'none' }], { duration:1200, delay:(delay||0) + i*75, easing:AU_EASE, fill:'backwards' }))));
+  }
+  function auArtSwap(from, to){
+    const sf = auSet(from), st = auSet(to), fwd = to === 'signup';
+    sf.style.visibility = 'visible'; st.style.visibility = 'visible'; sf.style.zIndex = 1; st.style.zIndex = 2;
+    const outTo = fwd ? 'translate(-460px,-80px)' : 'translate(460px,80px)', inFrom = fwd ? 'translate(460px,-170px)' : 'translate(-460px,150px)';
+    const outs = Array.from(sf.querySelectorAll('.bd')).map((b,i)=> b.animate([{ transform:'none' }, { transform:outTo }], { duration:640, delay:i*35, easing:'cubic-bezier(.6,0,.4,1)', fill:'forwards' }));
+    const ins = Array.from(st.querySelectorAll('.bd')).map((b,i)=> b.animate([{ transform:inFrom }, { transform:'none' }], { duration:980, delay:130 + i*55, easing:AU_EASE, fill:'backwards' }));
+    return Promise.all(outs.concat(ins).map(fin)).then(()=>{
+      sf.style.visibility = 'hidden'; sf.style.zIndex = ''; st.style.zIndex = '';
+      outs.forEach(a=>a.cancel()); ins.forEach(a=>a.cancel());
+    });
+  }
+  function rowsIn(delay){
+    const rows = Array.from(authEl.inner.querySelectorAll('.field, .forgot-row, .auth-primary, #authOr, .auth-switch, #skipLoginWrap')).filter(el=>el.offsetParent !== null);
+    rows.forEach((el,i)=> el.animate([{ opacity:0, transform:'translateY(16px)' }, { opacity:1, transform:'none' }], { duration:560, delay:delay + i*55, easing:AU_EASE, fill:'backwards' }));
+    const btn = authEl.submit;
+    setTimeout(()=>{ btn.classList.add('sheen'); setTimeout(()=>btn.classList.remove('sheen'), 1500); }, delay + rows.length*55 + 250);
+  }
+  function auIntro(which){
+    which = which || 'login';
+    if(reduceMotionQ.matches){ auShowSet(which); return; }
+    auSweepIn(which, 0);
+    byId('auHero').getAnimations().forEach(a=>a.cancel());
+    heroWipe('in', 1, 420);
+    byId('authHeroSub').animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:700, delay:820, easing:AU_EASE, fill:'backwards' });
+    authEl.sheet.animate([{ transform:'translateY(90px)', opacity:0 }, { transform:'none', opacity:1 }], { duration:900, delay:380, easing:AU_EASE, fill:'backwards' });
+    document.querySelector('.au-top').animate([{ opacity:0 }, { opacity:1 }], { duration:600, delay:500, fill:'backwards' });
+    rowsIn(640);
+  }
+
+  // ---- login <-> sign up ----
+  async function auFormToForm(from, to, instant){
+    const dir = to === 'signup' ? 1 : -1, copy = AUTH_COPY[to];
+    if(instant){ authMode = to; loginModal.dataset.mode = to; applyForm(to); setHeroLines(copy.lines, copy.sub); auShowSet(to); return; }
+    const inner = authEl.inner, vis = el => el.offsetParent !== null, sub = byId('authHeroSub');
+    const leaving = Array.from(inner.querySelectorAll('#forgotRow, #fieldName, #fieldConfirm, #authStrength')).filter(vis);
+    const h0 = authEl.body.offsetHeight;
+    const outs = leaving.map(el=>el.animate([{ opacity:1 }, { opacity:0 }], { duration:140, fill:'forwards' }));
+    const subOut = sub.animate([{ opacity:1 }, { opacity:0 }], { duration:200, fill:'forwards' });
+    heroWipe('out', dir, 0);
+    auArtSwap(from, to);
+    await wait(170);
+    authMode = to; loginModal.dataset.mode = to;
+    applyForm(to); outs.forEach(a=>a.cancel()); subOut.cancel();
+    setHeroLines(copy.lines, copy.sub);
+    const h1 = authEl.body.offsetHeight;
+    const grow = authEl.body.animate([{ height:h0 + 'px' }, { height:h1 + 'px' }], { duration:520, easing:'cubic-bezier(.3,.9,.3,1)' });
+    authEl.body.classList.add('growing'); grow.onfinish = grow.oncancel = ()=> authEl.body.classList.remove('growing');
+    heroWipe('in', dir, 140);
+    byId('authHeroSub').animate([{ opacity:0, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:560, delay:480, easing:AU_EASE, fill:'backwards' });
+    Array.from(inner.querySelectorAll('#forgotRow, #fieldName, #fieldConfirm')).filter(vis).forEach((el,i)=>
+      el.animate([{ opacity:0, transform:'translateY(14px)' }, { opacity:1, transform:'none' }], { duration:520, delay:200 + i*70, easing:AU_EASE, fill:'backwards' }));
+    await wait(720);
+    focusFirst(false);
+  }
+
+  // ---- form -> "check your email" ----
+  function prepVerify(kind){
+    const V = byId('auVerify');
+    V.getAnimations().forEach(a=>a.cancel());
+    V.dataset.kind = kind; V.dataset.state = 'entry'; V.classList.add('pre');
+    clearCode(); clearErrors();
+    const em = kind === 'code' ? (pendingSignup && pendingSignup.email) : resetEmail;
+    byId('vTitle').textContent = 'Check your email';
+    byId('vSub').innerHTML = kind === 'code' ? `Enter the code sent to <b>${escHtml(em || 'your email')}</b>`
+      : `We sent a reset link to <b>${escHtml(em || 'your email')}</b>. Open it to set a new password.`;
+    byId('vBtn').querySelector('.lbl').textContent = kind === 'code' ? 'Continue' : 'Back to log in';
+    byId('auLoader').innerHTML = ''; byId('codeWrap').style.visibility = '';
+    renderResend();
+  }
+  function auRestoreCodeHead(){
+    const em = pendingSignup && pendingSignup.email;
+    swapText('vTitle', 'Check your email');
+    swapText('vSub', `Enter the code sent to <b>${escHtml(em || 'your email')}</b>`);
+  }
+  async function auToVerify(mode, instant){
+    const kind = mode === 'code' ? 'code' : 'reset';
+    authMode = mode; loginModal.dataset.mode = mode;
+    prepVerify(kind);
+    const V = byId('auVerify'), art = byId('auArt'), env = byId('auEnv');
+    if(instant){
+      loginModal.dataset.bg = 'light'; loginModal.dataset.view = 'verify'; env.style.opacity = 1; art.style.visibility = 'hidden'; V.classList.remove('pre');
+      return;
+    }
+    const E = env.getBoundingClientRect(), Wc = art.offsetWidth, Hc = art.offsetHeight;
+    const Hv = Math.min(Hc, authEl.sheet.getBoundingClientRect().top + 4);
+    const rw = Wc * 0.62, rh = rw * (E.height / E.width), rx = (Wc - rw) / 2, ry = Math.min(Hc * 0.12, Math.max(10, Hv - rh - 30));
+    const s = E.width / rw, tx = E.left + E.width/2 - (rx + rw/2)*s, ty = E.top + E.height/2 - (ry + rh/2)*s;
+    const poly = a => 'polygon(' + a.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',') + ')';
+    const full = [[0,0],[Wc/2,0],[Wc,0],[Wc,Hv/2],[Wc,Hv],[Wc/2,Hv],[0,Hv],[0,Hv/2]];
+    const flap = [[rx,ry+rh*.12],[rx+rw/2,ry-rh*.3],[rx+rw,ry+rh*.12],[rx+rw,ry+rh/2],[rx+rw,ry+rh],[rx+rw/2,ry+rh],[rx,ry+rh],[rx,ry+rh/2]];
+    const box  = [[rx,ry],[rx+rw/2,ry],[rx+rw,ry],[rx+rw,ry+rh/2],[rx+rw,ry+rh],[rx+rw/2,ry+rh],[rx,ry+rh],[rx,ry+rh/2]];
+    // 1. the page lets go
+    loginModal.dataset.bg = 'light';
+    byId('auHero').animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards' });
+    authEl.inner.animate([{ opacity:1 }, { opacity:0 }], { duration:180, fill:'forwards' });
+    document.querySelector('.au-top').animate([{ opacity:1 }, { opacity:1 }], { duration:10 });
+    authEl.sheet.animate([{ transform:'none' }, { transform:'translateY(108%)' }], { duration:560, delay:400, easing:'cubic-bezier(.5,0,.8,.4)', fill:'forwards' });
+    // 2. the waves fold into an envelope
+    art.style.translate = 'none';
+    const morph = art.animate([
+      { clipPath:poly(full), transform:'translate(0px,0px) scale(1)' },
+      { clipPath:poly(flap), transform:`translate(${(tx/2).toFixed(1)}px,${(ty/2).toFixed(1)}px) scale(${((1+s)/2).toFixed(3)})`, offset:.5 },
+      { clipPath:poly(box),  transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(3)})` }
+    ], { duration:900, delay:80, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards' });
+    await wait(560); loginModal.dataset.view = 'verify';
+    await wait(340);
+    env.animate([{ opacity:0, transform:'scale(1.07)' }, { opacity:1, transform:'none' }], { duration:200, fill:'forwards' });
+    art.animate([{ opacity:1 }, { opacity:0 }], { duration:200, fill:'forwards' });
+    await wait(180);
+    art.style.visibility = 'hidden';
+    // 3. the code screen arrives
+    V.classList.remove('pre');
+    const up = (el, d)=> el.animate([{ opacity:0, transform:'translateY(14px)' }, { opacity:1, transform:'none' }], { duration:560, delay:d, easing:AU_EASE, fill:'backwards' });
+    up(byId('vTitle').parentElement, 0);
+    if(kind === 'code'){
+      Array.from(codeBoxes.children).forEach((c,i)=> c.animate([
+        { opacity:0, transform:'translate(-34px,52px) rotate(-14deg) scale(.62)' }, { opacity:1, transform:'none' }
+      ], { duration:700, delay:120 + i*65, easing:'cubic-bezier(.2,1.2,.3,1)', fill:'backwards' }));
+      up(byId('resendInfo'), 520);
+      setTimeout(()=>{ if(authMode === 'code' && window.matchMedia('(pointer:fine)').matches) boxes[0].focus(); }, 900);
+    } else { up(byId('resendInfo'), 300); }
+    await wait(900);
+    return morph;
+  }
+  async function auFromVerify(mode, instant){
+    const V = byId('auVerify'), art = byId('auArt'), env = byId('auEnv');
+    clearInterval(resendTimer); auRing = null; byId('auLoader').innerHTML = '';
+    authMode = mode; loginModal.dataset.mode = mode;
+    applyForm(mode); setHeroLines(AUTH_COPY[mode].lines, AUTH_COPY[mode].sub);
+    if(!instant){ await fin(V.animate([{ opacity:1 }, { opacity:0 }], { duration:220, fill:'forwards' })); }
+    delete loginModal.dataset.bg; loginModal.dataset.view = 'form';
+    V.getAnimations().forEach(a=>a.cancel()); env.getAnimations().forEach(a=>a.cancel()); env.style.opacity = '';
+    art.getAnimations().forEach(a=>a.cancel()); art.style.visibility = 'visible'; art.style.translate = '';
+    [authEl.sheet, authEl.inner, byId('auHero'), authEl.body].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+    auShowSet(mode);
+    if(!instant){ auIntro(mode); await wait(900); }
+    focusFirst(false);
+  }
+
+  // ---- checking: boxes tint, curl into a ring of petals ----
+  const AU_N = 6;
+  function petalPose(i, phase, rects, g){
+    if(phase === 'row'){ const r = rects[i]; return { x:r.x + r.w/2 - g.cx, y:r.y + r.h/2 - g.cy, rot:0, sx:1, sy:1 }; }
+    if(phase === 'arc'){ const a = -150 + i*24, t = a*Math.PI/180; return { x:Math.cos(t)*86, y:Math.sin(t)*86 + 52, rot:a + 90, sx:.7, sy:.72 }; }
+    const a = -90 + i*60, t = a*Math.PI/180; return { x:Math.cos(t)*34, y:Math.sin(t)*34, rot:a + 106, sx:.5, sy:.6 };
+  }
+  const poseTf = p => `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot}deg) scale(${p.sx},${p.sy})`;
+  const boxRects = ()=> boxes.map(b=>{ const r = b.getBoundingClientRect(); return { x:r.left, y:r.top, w:r.width, h:r.height }; });
+  function auGeom(){
+    const title = byId('vTitle').getBoundingClientRect();
+    return { cx:window.innerWidth/2, cy:Math.max(title.bottom + 130, window.innerHeight * .53) };
+  }
+  function auChecking(){
+    const V = byId('auVerify'); V.dataset.state = 'checking';
+    try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
+    swapText('vTitle', 'Checking your code'); swapText('vSub', '');
+    const g = auGeom(), rects = boxRects(), L = byId('auLoader'); L.innerHTML = '';
+    const pos = document.createElement('div'); pos.className = 'ring'; pos.style.left = g.cx + 'px'; pos.style.top = g.cy + 'px';
+    const ring = document.createElement('div'); ring.className = 'ring'; pos.appendChild(ring); L.appendChild(pos);
+    const cols = [0,1,2,3,4,5].map(i=>cssVar('--pt' + i));
+    const pts = boxes.map((b,i)=>{ const p = document.createElement('i'); p.className = 'pt'; p.textContent = b.value; p.style.transform = poseTf(petalPose(i,'row',rects,g)); ring.appendChild(p); return p; });
+    const R = { pos, ring, pts, cols, g, spin:null, breathe:null };
+    auRing = R;
+    if(reduceMotionQ.matches){
+      pts.forEach((p,i)=>{ p.style.transform = poseTf(petalPose(i,'ring')); p.style.background = cols[i]; p.style.borderColor = cols[i]; p.style.color = 'transparent'; p.style.borderRadius = '26px'; });
+      R.ready = Promise.resolve(); return R;
+    }
+    R.ready = (async()=>{
+      await Promise.all(pts.map((p,i)=> fin(p.animate({ backgroundColor:cols[i], borderColor:cols[i], color:'rgba(0,0,0,0)' }, { duration:300, delay:i*55, fill:'forwards' }))));
+      await Promise.all(pts.map((p,i)=> fin(p.animate([
+        { transform:poseTf(petalPose(i,'row',rects,g)), borderRadius:'14px' },
+        { transform:poseTf(petalPose(i,'arc')), borderRadius:'20px', offset:.5 },
+        { transform:poseTf(petalPose(i,'ring')), borderRadius:'26px' }
+      ], { duration:900, delay:i*35, easing:'cubic-bezier(.45,0,.2,1)', fill:'forwards' }))));
+      R.spin = ring.animate([{ transform:'rotate(0deg)' }, { transform:'rotate(360deg)' }], { duration:2200, iterations:Infinity });
+      R.breathe = ring.animate([{ scale:'1' }, { scale:'1.12' }, { scale:'1' }], { duration:1500, iterations:Infinity, easing:'ease-in-out' });
+    })();
+    return R;
+  }
+  async function auUnwind(){
+    const R = auRing, V = byId('auVerify'); if(!R) return;
+    if(reduceMotionQ.matches){ byId('auLoader').innerHTML = ''; auRing = null; V.dataset.state = 'error'; return; }
+    const ang = R.spin ? ((R.spin.currentTime || 0) % 2200) / 2200 * 360 : 0;
+    if(R.spin) R.spin.cancel(); if(R.breathe) R.breathe.cancel();
+    R.ring.animate([{ transform:`rotate(${ang}deg)` }, { transform:'rotate(360deg)' }], { duration:780, easing:'cubic-bezier(.3,.7,.3,1)', fill:'forwards' });
+    const rects = boxRects(), surf = cssVar('--surface'), ink = cssVar('--ink'), bad = cssVar('--danger');
+    await Promise.all(R.pts.map((p,i)=> fin(p.animate([
+      { transform:poseTf(petalPose(i,'ring')), borderRadius:'26px' },
+      { transform:poseTf(petalPose(i,'arc')), borderRadius:'20px', offset:.5 },
+      { transform:poseTf(petalPose(i,'row',rects,R.g)), borderRadius:'14px' }
+    ], { duration:840, delay:(5-i)*30, easing:'cubic-bezier(.45,0,.2,1)', fill:'forwards' }))));
+    await Promise.all(R.pts.map((p,i)=> fin(p.animate({ backgroundColor:surf, borderColor:bad, color:ink }, { duration:260, fill:'forwards' }))));
+    V.dataset.state = 'error';
+    byId('auLoader').innerHTML = ''; auRing = null;
+  }
+  async function auFail(msg, noClear){
+    const V = byId('auVerify');
+    if(auRing){ await auRing.ready; await auUnwind(); }
+    V.dataset.state = 'error';
+    swapText('vTitle', "Let's try again"); swapText('vSub', escHtml(msg));
+    shake();
+    if(noClear) return;
+    await wait(1100);
+    for(let i = 5; i >= 0; i--){
+      const d = digitEls[i], strip = d.firstElementChild, k = i;
+      if(strip && !reduceMotionQ.matches) strip.animate([{ transform:strip.style.transform || 'none', opacity:1 }, { transform:`${strip.style.transform || ''} translateY(40px)`, opacity:0 }], { duration:170, delay:(5-i)*70, fill:'forwards' });
+      setTimeout(()=>setDigit(k, '', false), reduceMotionQ.matches ? 0 : 190 + (5-i)*70);
+    }
+    await wait(reduceMotionQ.matches ? 40 : 190 + 6*70 + 40);
+    if(V.dataset.state === 'error') V.dataset.state = 'retry';
+    if(authMode === 'code'){ try{ boxes[0].focus(); }catch(e){} }
+  }
+  function auBadgeSvg(){
+    let c = '<circle cx="40" cy="40" r="23"/>';
+    for(let i = 0; i < 6; i++){ const t = (i*60 - 90) * Math.PI/180; c += `<circle cx="${(40 + Math.cos(t)*21).toFixed(1)}" cy="${(40 + Math.sin(t)*21).toFixed(1)}" r="15"/>`; }
+    return `<svg viewBox="0 0 80 80"><defs><linearGradient id="bdgG" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="70" y2="72"><stop offset="0" style="stop-color:var(--pt1)"/><stop offset="1" style="stop-color:var(--pt4)"/></linearGradient></defs><g fill="url(#bdgG)">${c}</g><path class="chk" d="M27.5 41 L36.5 50 L53 32" style="stroke:var(--chk)"/></svg>`;
+  }
+  async function auSuccess(){
+    const V = byId('auVerify');
+    if(auRing) await auRing.ready;
+    V.dataset.state = 'success';
+    swapText('vTitle', "You're verified"); swapText('vSub', 'Your email is confirmed.');
+    const R = auRing;
+    if(R){
+      const L = byId('auLoader'), b = document.createElement('div'); b.className = 'bdg'; b.style.left = R.g.cx + 'px'; b.style.top = R.g.cy + 'px'; b.innerHTML = auBadgeSvg();
+      const chk = b.querySelector('.chk'), len = chk.getTotalLength ? chk.getTotalLength() : 30;
+      if(reduceMotionQ.matches){ R.pos.style.opacity = 0; L.appendChild(b); }
+      else {
+        if(R.breathe) R.breathe.cancel();
+        await Promise.all(R.pts.map((p,i)=>{ const a = -90 + i*60, t = a*Math.PI/180; return fin(p.animate([
+          { transform:poseTf(petalPose(i,'ring')) },
+          { transform:poseTf({ x:Math.cos(t)*12, y:Math.sin(t)*12, rot:a + 106, sx:.8, sy:.86 }) }
+        ], { duration:560, easing:'cubic-bezier(.5,0,.2,1)', fill:'forwards' })); }));
+        chk.style.strokeDasharray = len; chk.style.strokeDashoffset = len;
+        L.appendChild(b);
+        b.animate([{ transform:'scale(.7)', opacity:0 }, { transform:'scale(1.08)', opacity:1, offset:.6 }, { transform:'scale(1)', opacity:1 }], { duration:520, easing:'cubic-bezier(.2,.9,.3,1)', fill:'forwards' });
+        R.pos.animate([{ opacity:1 }, { opacity:0 }], { duration:260, delay:140, fill:'forwards' });
+        await wait(300);
+        chk.animate([{ strokeDashoffset:len }, { strokeDashoffset:0 }], { duration:440, easing:'cubic-bezier(.5,0,.2,1)', fill:'forwards' });
+        await wait(500);
+      }
+    }
+    clearTimeout(finishAuth.t); finishAuth.t = setTimeout(finishAuth, 2000);
+  }
 
   // real-time auth state — keeps user logged in across page refreshes,
   // and keeps profile/UI in sync with whichever device/tab they're on
@@ -4254,18 +4636,23 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     renderCart();
     if(!defer) return;
     badge.textContent = old;
-    setTimeout(()=>{ badge.textContent = String(cartQty()); bumpCart(); }, 1150);
+    setTimeout(()=>{ badge.textContent = String(cartQty()); bumpCart(); }, FLY.badgeAt);
   }
   function popAdd(btn){
     if(btn && btn.animate && motionOn()) btn.animate([{ transform:'scale(.78)' }, { transform:'scale(1.18)' }, { transform:'scale(1)' }], { duration:360, easing:'cubic-bezier(.3,1.5,.5,1)' });
   }
 
-  // ---- the cart that rolls in, scoops the product and drives off ----
+  // ---- add to cart: the piece lifts off and hovers, a cart rolls in underneath, the piece drops in, the cart leaves ----
   let runnerBusy = false;
   const CART_SVG = '<svg class="cr-svg" viewBox="0 0 100 78" width="100" height="78" aria-hidden="true">' +
     '<g class="cr-ink"><path d="M3 6H17L27 52H84"/><path d="M21 16H93L85 44H29Z"/><path d="M45 16L47 44M62 16L63 44M78 16L75 44M25 30H90"/></g>' +
     '<g class="wh"><circle cx="35" cy="65" r="7.5"/><path d="M35 59.5V70.5M29.5 65H40.5"/></g>' +
     '<g class="wh"><circle cx="77" cy="65" r="7.5"/><path d="M77 59.5V70.5M71.5 65H82.5"/></g></svg>';
+  const FLY = { lift:600, hover:760, drop:560, bump:200, leave:760, cartIn:820, cartInAt:360 };
+  FLY.dropAt = FLY.lift + FLY.hover;                       // 1360
+  FLY.leaveAt = FLY.dropAt + FLY.drop + FLY.bump;          // 2120
+  FLY.total = FLY.leaveAt + FLY.leave;                     // 2880
+  FLY.badgeAt = FLY.leaveAt + 420;
 
   function cartFly(srcEl, laneEl){
     if(!motionOn() || runnerBusy || !document.body.animate || !srcEl) return false;
@@ -4275,38 +4662,212 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(r.width < 10 || r.bottom < 0 || r.top > innerHeight) return false;
     runnerBusy = true;
     const W = innerWidth, H = innerHeight, CW = 100, CH = 78;
-    const lane = clamp3(laneEl ? laneEl.getBoundingClientRect().top - 6 : r.bottom + 8, 170, H - 100);
+    const hw = 124, hh = hw * r.height / r.width;
+    const lane = clamp3(laneEl ? laneEl.getBoundingClientRect().top - 10 : r.bottom + 18, 72 + hh + 54 + CH, H - 104);
     const cy = lane - CH;
     const cx = clamp3(r.left + r.width / 2 - CW / 2, 8, W - CW - 8);
-    const gw = 38, s = gw / r.width, gh = r.height * s;
-    const bx = cx + 57, by = cy + 27;                       // basket centre
-    const endX = bx - gw / 2, endY = by - gh / 2 + 2;
+    const ccx = cx + CW / 2;
+    const hx = ccx, hy = cy - 54 - hh / 2;                       // where the piece hangs in the air
+    const sx = r.left + r.width / 2, sy = r.top + r.height / 2;   // where it started
+    const gs = 40 / r.width, bx = ccx, by = cy + 25;              // size / spot inside the basket
     const layer = document.createElement('div'); layer.className = 'cr-layer';
     const ghost = document.createElement('img'); ghost.className = 'cr-ghost'; ghost.alt = ''; ghost.src = img.currentSrc || img.src;
     ghost.style.cssText = `width:${r.width}px;height:${r.height}px;`;
     const cart = document.createElement('div'); cart.className = 'cr-cart'; cart.innerHTML = CART_SVG;
     layer.appendChild(ghost); layer.appendChild(cart); document.body.appendChild(layer);
-    const T = (x, y, sx, sy)=> `translate(${x}px,${y}px) scale(${sx == null ? 1 : sx},${sy == null ? (sx == null ? 1 : sx) : sy})`;
-    const OUT_X = W + 40 - cx, LIFT = -10;
-    ghost.style.transform = T(r.left, r.top, 1); cart.style.transform = T(-CW - 20, cy, 1);
+    const P = (x, y, sc, rot)=> `translate(${x - r.width / 2}px,${y - r.height / 2}px) rotate(${rot || 0}deg) scale(${sc})`;
+    const T = (x, y, sx2, sy2)=> `translate(${x}px,${y}px) scale(${sx2 == null ? 1 : sx2},${sy2 == null ? (sx2 == null ? 1 : sx2) : sy2})`;
     const A = (el, frames, o)=> el.animate(frames, Object.assign({ fill:'forwards' }, o));
-    A(cart, [{ transform:T(-CW - 20, cy, 1) }, { transform:T(cx, cy, 1) }], { duration:340, easing:'cubic-bezier(.16,.9,.3,1)' });
+    const hs = hw / r.width, OUT = W + 60 - cx;
+    ghost.style.transform = P(sx, sy, 1, 0); cart.style.transform = T(-CW - 30, cy, 1);
+    // the original photo dims while its twin floats above it
+    const prevOp = img.style.opacity, prevTr = img.style.transition;
+    img.style.transition = 'opacity .45s ease'; img.style.opacity = '.3';
+    setTimeout(()=>{ img.style.opacity = prevOp; setTimeout(()=>{ img.style.transition = prevTr; }, 500); }, FLY.leaveAt);
+    // 1. lift off the product
+    A(ghost, [{ transform:P(sx, sy, 1, 0) }, { transform:P(hx, hy, hs, -5) }], { duration:FLY.lift, easing:'cubic-bezier(.22,.9,.24,1)' });
+    // 2. hang in the air (slow bob)
     A(ghost, [
-      { transform:T(r.left, r.top, 1), offset:0 },
-      { transform:T((r.left + endX) / 2, Math.min(r.top, endY) - 46, (1 + s) / 2 * .9), offset:.5 },
-      { transform:T(endX, endY, s), offset:1 }
-    ], { delay:280, duration:380, easing:'cubic-bezier(.4,0,.3,1)' });
+      { transform:P(hx, hy, hs, -5), offset:0 }, { transform:P(hx + 2, hy - 7, hs, -2.5), offset:.5, easing:'ease-in-out' }, { transform:P(hx, hy, hs, -4), offset:1 }
+    ], { delay:FLY.lift, duration:FLY.hover, easing:'ease-in-out' });
+    // the cart rolls in underneath while it hangs there
+    A(cart, [{ transform:T(-CW - 30, cy, 1) }, { transform:T(cx, cy, 1) }], { delay:FLY.cartInAt, duration:FLY.cartIn, easing:'cubic-bezier(.16,.8,.28,1)' });
+    // 3. it drops into the basket, settles with a small plop
+    A(ghost, [
+      { transform:P(hx, hy, hs, -4), offset:0, easing:'cubic-bezier(.5,0,.86,.55)' },
+      { transform:P(bx, by + 7, gs * 1.04, 1), offset:.82, easing:'ease-out' },
+      { transform:P(bx, by, gs, 0), offset:1 }
+    ], { delay:FLY.dropAt, duration:FLY.drop });
     A(cart, [
-      { transform:T(cx, cy, 1), offset:0 }, { transform:T(cx, cy + 3, 1.03, .97), offset:.1 }, { transform:T(cx, cy, 1), offset:.22 },
-      { transform:T(cx - 12, cy, 1), offset:.3 }, { transform:T(cx + OUT_X, cy + LIFT, 1), offset:1 }
-    ], { delay:660, duration:600, easing:'cubic-bezier(.5,0,.9,.55)' });
-    A(ghost, [
-      { transform:T(endX, endY, s), offset:0 }, { transform:T(endX, endY + 3, s), offset:.1 }, { transform:T(endX, endY, s), offset:.22 },
-      { transform:T(endX - 12, endY, s), offset:.3 }, { transform:T(endX + OUT_X, endY + LIFT, s), offset:1 }
-    ], { delay:660, duration:600, easing:'cubic-bezier(.5,0,.9,.55)' });
-    setTimeout(()=>{ layer.remove(); runnerBusy = false; }, 1340);
+      { transform:T(cx, cy, 1), offset:0 }, { transform:T(cx, cy + 4, 1.035, .965), offset:.45 }, { transform:T(cx, cy, 1), offset:1 }
+    ], { delay:FLY.dropAt + FLY.drop - 70, duration:FLY.bump + 70, easing:'ease-out' });
+    // 4. cart pulls back a touch, then rolls away with the piece inside
+    const out = (x0, y0, k)=> [
+      { transform:k(x0, y0), offset:0 }, { transform:k(x0 - 14, y0), offset:.28, easing:'cubic-bezier(.5,0,.9,.55)' }, { transform:k(x0 + OUT, y0 - 10), offset:1 }
+    ];
+    A(cart, out(cx, cy, (x, y)=> T(x, y, 1)), { delay:FLY.leaveAt, duration:FLY.leave, easing:'ease-in-out' });
+    A(ghost, out(bx, by, (x, y)=> P(x, y, gs, 0)), { delay:FLY.leaveAt, duration:FLY.leave, easing:'ease-in-out' });
+    setTimeout(()=>{ layer.remove(); runnerBusy = false; }, FLY.total + 80);
     return true;
   }
+
+  // =========================================================
+  // PAPER BAG — buying: the piece lifts off, a NXTSOUL bag rises underneath, the piece drops in,
+  // the bag is carried away and checkout opens.  Entry points: cart "Proceed to Buy", page "Buy Now", card "Buy Now".
+  // =========================================================
+  let bgBusy = false, bgBypass = false;
+  const BG_T = { lift:600, stag:240, bagAt:180, bagIn:820, dropGap:250, drop:460, bump:240, hold:200, out:760 };
+  const BG_W = 216, BG_H = 248;
+
+  const BG_BACK =
+    '<svg class="bg-bk" viewBox="0 -96 216 344" width="216" height="344" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="bagG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff6a"/><stop offset=".5" stop-color="#a5e022"/><stop offset="1" stop-color="#4f8209"/></linearGradient>' +
+        '<linearGradient id="bagG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f02" stop-opacity=".5"/><stop offset="1" stop-color="#1c2f02" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<path d="M62 11 C60 -75 156 -75 154 11" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="6" stroke-linecap="round" transform="translate(1.5 3)"/>' +
+      '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#141414" stroke-width="4.4" stroke-linecap="round"/>' +
+      '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#7d7d78" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 3.5"/>' +
+      '<rect x="5" y="0" width="206" height="236" fill="url(#bagG1)"/>' +
+      '<rect x="5" y="0" width="206" height="12" fill="url(#bagG2)"/>' +
+      '<path d="M5 0 L32 0 L14 24 L0 24 Z" fill="#2a4505" opacity=".78"/>' +
+      '<path d="M211 0 L184 0 L202 24 L216 24 Z" fill="#2a4505" opacity=".78"/>' +
+      '<path d="M5 0 H211" stroke="#fffdf4" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="62" cy="10" r="4.6" fill="#141414"/><circle cx="154" cy="10" r="4.6" fill="#141414"/>' +
+      '<circle cx="62" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/><circle cx="154" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/>' +
+    '</svg><i class="bg-floor"></i>';
+
+  const BG_FRONT =
+    '<div class="bg-panel"><i class="bg-lip"></i><i class="bg-fold l"></i><i class="bg-fold r"></i>' +
+      '<span class="bg-seal"><img alt=""></span>' +
+      '<span class="bg-word"><b>NXT</b>SOUL</span><i class="bg-tag"></i>' +
+    '</div>';
+
+  function bgSrcRect(img){
+    const r = img.getBoundingClientRect();
+    const ok = r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    if(ok) return { left:r.left, top:r.top, width:r.width, height:r.height };
+    return { left:innerWidth / 2 - 55, top:innerHeight * .3, width:110, height:138 };
+  }
+
+  function bgRun(imgs, proceed){
+    bgBusy = true;
+    const T = BG_T, VW = innerWidth, VH = innerHeight, W = BG_W, H = BG_H, n = imgs.length;
+    const K = clamp3(Math.min(VW / 390, VH / 780), 1, 1.28);
+    const bot = Math.min(VH - 24, Math.round(VH * .74));         // where the bag stands
+    const top = bot - H * K;                                       // rim of the bag
+    const cx = VW / 2;
+    const Y0 = VH - (bot - H) + 40;                                 // far enough below the screen
+    const UP = -(bot + 92 * K);                                     // far enough above the screen
+    const BT = (y, rot, sx, sy)=> `translateY(${y}px) rotate(${rot}deg) scale(${K * sx},${K * sy})`;
+    const anims = [];
+    const A = (el, frames, o)=>{ const a = el.animate(frames, Object.assign({ fill:'forwards' }, o)); anims.push(a); return a; };
+
+    const layer = document.createElement('div'); layer.className = 'bg-layer'; layer.id = 'bagLayer';
+    const scrim = document.createElement('div'); scrim.className = 'bg-scrim'; scrim.style.opacity = '0';
+    const back = document.createElement('div'); back.className = 'bg-box bg-back'; back.innerHTML = BG_BACK;
+    const gh = document.createElement('div'); gh.className = 'bg-ghosts';
+    const front = document.createElement('div'); front.className = 'bg-box bg-front'; front.innerHTML = BG_FRONT;
+    const mk = byId('tagMark'); if(mk && mk.src) front.querySelector('.bg-seal img').src = mk.src;
+    back.style.top = front.style.top = (bot - H) + 'px';
+    back.style.transform = front.style.transform = BT(Y0, -5, 1, 1);
+    layer.appendChild(scrim); layer.appendChild(back); layer.appendChild(gh); layer.appendChild(front);
+    document.body.appendChild(layer);
+    const AB = (frames, o)=> [back, front].map(b => A(b, frames, o));
+
+    // timeline
+    const dropAt0 = Math.max(T.lift + 200, T.bagAt + T.bagIn - 150);
+    const dropAt = i => dropAt0 + i * T.dropGap;
+    const exitAt = dropAt(n - 1) + T.drop + T.hold;
+    const total = exitAt + T.out + 80;
+
+    // 0. the page dims
+    A(scrim, [{ opacity:0 }, { opacity:1 }], { duration:320, easing:'ease-out' });
+
+    // the bag rises into place underneath, overshoots a hair and settles
+    AB([
+      { transform:BT(Y0, -5, 1, 1), offset:0, easing:'cubic-bezier(.2,.75,.25,1)' },
+      { transform:BT(-18, 1.6, 1, 1), offset:.66, easing:'cubic-bezier(.4,0,.3,1)' },
+      { transform:BT(5, -.7, 1.02, .975), offset:.84, easing:'ease-out' },
+      { transform:BT(0, 0, 1, 1), offset:1 }
+    ], { delay:T.bagAt, duration:T.bagIn });
+
+    // 1. every piece lifts off its photo, hangs in the air above where the bag will stand, then drops in
+    const hw = 98 * K, bx = cx, by = top + 76 * K, gsc = .72;
+    imgs.forEach((img, i)=>{
+      const r = bgSrcRect(img);
+      const hh = hw * r.height / r.width;
+      const g = document.createElement('img'); g.className = 'bg-ghost'; g.alt = ''; g.src = img.currentSrc || img.src;
+      g.style.cssText = `width:${hw}px;height:${hh}px;`;
+      const spread = (i - (n - 1) / 2);
+      const hx = cx + spread * 50 * K, hy = top - 28 * K - hh / 2 - Math.abs(spread) * 6 * K, rot = spread * 8;
+      const sx = clamp3(r.left + r.width / 2, 0, VW), sy = clamp3(r.top + r.height / 2, 40, VH - 40), s0 = r.width / hw;
+      const P = (x, y, sc, ro)=> `translate(${x - hw / 2}px,${y - hh / 2}px) rotate(${ro}deg) scale(${sc})`;
+      g.style.transform = P(sx, sy, s0, 0);
+      gh.appendChild(g);
+      const t0 = i * T.stag, t1 = t0 + T.lift;
+      A(g, [{ transform:P(sx, sy, s0, 0) }, { transform:P(hx, hy, 1, rot) }], { delay:t0, duration:T.lift, easing:'cubic-bezier(.22,.9,.24,1)' });
+      A(g, [
+        { transform:P(hx, hy, 1, rot), offset:0, easing:'ease-in-out' },
+        { transform:P(hx + 2, hy - 8, 1, rot * .6), offset:.5, easing:'ease-in-out' },
+        { transform:P(hx, hy, 1, rot), offset:1 }
+      ], { delay:t1, duration:Math.max(60, dropAt(i) - t1) });
+      A(g, [
+        { transform:P(hx, hy, 1, rot), offset:0, easing:'cubic-bezier(.55,.05,.88,.45)' },
+        { transform:P(bx, by + 8, gsc * 1.03, 0), offset:.84, easing:'ease-out' },
+        { transform:P(bx, by, gsc, 0), offset:1 }
+      ], { delay:dropAt(i), duration:T.drop });
+      // once it is inside the bag it is hidden behind the front panel; drop it so it never lags behind the bag when it leaves
+      A(g, [{ opacity:1 }, { opacity:0 }], { delay:dropAt(i) + T.drop, duration:1 });
+      // the bag gives a little each time something lands in it
+      AB([
+        { transform:BT(0, 0, 1, 1), offset:0, easing:'ease-out' },
+        { transform:BT(3, i % 2 ? -.5 : .5, 1.028, .968), offset:.4, easing:'ease-in-out' },
+        { transform:BT(0, 0, 1, 1), offset:1 }
+      ], { delay:dropAt(i) + T.drop - 80, duration:T.bump + 80 });
+    });
+
+    // 3. it crouches, is picked up by the handle and carried away; checkout opens underneath
+    AB([
+      { transform:BT(0, 0, 1, 1), offset:0, easing:'ease-out' },
+      { transform:BT(9, 0, 1.03, .955), offset:.15, easing:'cubic-bezier(.5,0,.9,.4)' },
+      { transform:BT(UP, 4, 1, 1), offset:1 }
+    ], { delay:exitAt, duration:T.out });
+    A(scrim, [{ opacity:1 }, { opacity:0 }], { delay:exitAt + 140, duration:520, easing:'ease-in' });
+
+    let done = false, closed = false, skipped = false;
+    const doProceed = ()=>{ if(done) return; done = true; try{ proceed(); }catch(e){ console.error(e); } };
+    const finish = ()=>{ if(closed) return; closed = true; layer.remove(); bgBusy = false; doProceed(); };
+    setTimeout(()=>{ if(!skipped) doProceed(); }, exitAt + 60);
+    setTimeout(finish, total);
+
+    // tap anywhere to skip the show
+    layer.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+    layer.addEventListener('click', ()=>{
+      if(skipped || closed) return; skipped = true;
+      doProceed();
+      anims.forEach(a => { try{ a.pause(); }catch(e){} });
+      const f = layer.animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards', easing:'ease-in' });
+      f.onfinish = finish; setTimeout(finish, 420);
+    });
+    return true;
+  }
+
+  // run the show before the real handler: the button's own handler runs after the bag is full
+  document.addEventListener('click', function(e){
+    const t = e.target && e.target.closest ? e.target.closest('#checkoutBtn, #pdBuyNow, .buy-btn') : null;
+    if(!t || bgBypass) return;
+    if(bgBusy){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+    if(t.disabled || !isLoggedIn || !motionOn() || !document.body.animate) return;
+    let imgs = [];
+    if(t.id === 'checkoutBtn') imgs = Array.from(document.querySelectorAll('#cartItemsList .cart-item img'));
+    else if(t.id === 'pdBuyNow'){ const tr = byId('pdTrack'); if(tr) imgs = [tr.children[pdActiveIdx] || tr.children[0]]; }
+    else { const c = t.closest('.card'); const im = c && c.querySelector('.img-wrap img'); if(im) imgs = [im]; }
+    imgs = imgs.filter(Boolean).slice(0, 3);
+    if(!imgs.length) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    bgRun(imgs, ()=>{ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } });
+  }, true);
 
 </script>
 </body>
