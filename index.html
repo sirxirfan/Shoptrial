@@ -1261,23 +1261,14 @@ body:has(#loginModal.show) .cord-hint{ display:none !important; }
   #themeCord{ transition:opacity .25s ease; }
   body.scrolled:not(.scene-open) #themeCord{ opacity:0; pointer-events:none; }
 
-  /* ===== product open morph + add-to-cart runner ===== */
+  /* ===== product open morph ===== */
   .pd-ghost{ position:fixed; z-index:310; object-fit:cover; border-radius:3px; pointer-events:none; box-shadow:0 22px 44px rgba(0,0,0,.24); will-change:left,top,width,height; background:var(--img-bg); }
   .fullpage.pd-measure{ transition:none !important; }
   .fullpage.pd-rise > *:not(.fp-header):not(.pd-carousel){ animation:pdRise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(.18s + var(--k, 0) * 42ms); }
   .fullpage.pd-rise > .fp-header{ animation:pdRise .45s cubic-bezier(.2,.8,.2,1) .05s both; }
   @keyframes pdRise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
 
-  .cr-layer{ position:fixed; inset:0; z-index:1500; pointer-events:none; overflow:hidden; }
-  .cr-ghost{ position:absolute; left:0; top:0; transform-origin:50% 50%; object-fit:cover; border-radius:3px; box-shadow:0 12px 26px rgba(0,0,0,.28); will-change:transform; background:var(--img-bg); }
-  .cr-cart{ position:absolute; left:0; top:0; width:100px; height:78px; transform-origin:50% 100%; will-change:transform; }
-  .cr-svg{ display:block; overflow:visible; filter:drop-shadow(0 0 1.2px var(--paper)) drop-shadow(0 7px 7px rgba(0,0,0,.16)); }
-  .cr-ink path{ fill:none; stroke:var(--ink); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
-  .cr-svg .wh{ transform-box:fill-box; transform-origin:center; animation:crSpin .3s linear infinite; }
-  .cr-svg .wh circle{ fill:var(--hl); stroke:var(--ink); stroke-width:3; }
-  .cr-svg .wh path{ fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; }
-  @keyframes crSpin{ to{ transform:rotate(360deg); } }
-  html[data-motion="reduced"] .cr-layer, html[data-motion="reduced"] .pd-ghost{ display:none; }
+  html[data-motion="reduced"] .pd-ghost{ display:none; }
 
   /* skeleton cards */
   .sk{ position:relative; overflow:hidden; background:var(--fill-2); border-radius:3px; }
@@ -1316,32 +1307,39 @@ body:has(#loginModal.show) .cord-hint{ display:none !important; }
   .fp-back{ background:var(--gl-chip); box-shadow:inset 0 1px 1px var(--gl-hi), inset 0 0 0 1px var(--gl-lo); }
 
 /* =========================================================
-   PAPER BAG — buying animation (cart "Proceed to Buy", product page "Buy Now")
+   FX — a cart (add to cart) and a NXTSOUL paper bag (buy) share one show:
+   it rises from the bottom, the piece flies in, it leaves.  Only transform + opacity move; no filters, no backdrop blur.
    ========================================================= */
-.bg-layer{ position:fixed; inset:0; z-index:1600; overflow:hidden; touch-action:none; overscroll-behavior:contain; -webkit-tap-highlight-color:transparent; cursor:pointer; }
-.bg-scrim{ position:absolute; inset:0; background:rgba(14,15,10,.5); -webkit-backdrop-filter:blur(7px) saturate(.9); backdrop-filter:blur(7px) saturate(.9); }
-:root[data-theme="dark"] .bg-scrim{ background:rgba(0,0,0,.64); }
-.bg-ghosts{ position:absolute; inset:0; pointer-events:none; }
-.bg-box{ position:absolute; left:50%; width:216px; height:248px; margin-left:-108px; transform-origin:50% 100%; will-change:transform; pointer-events:none; }
+.fx-layer{ position:fixed; inset:0; overflow:hidden; pointer-events:none; -webkit-tap-highlight-color:transparent; }
+.cr-layer{ z-index:1500; }
+.bg-layer{ z-index:1600; pointer-events:auto; touch-action:none; overscroll-behavior:contain; cursor:pointer; }
+.fx-scrim{ position:absolute; inset:0; background:rgba(14,15,10,.4); opacity:0; will-change:opacity; }
+:root[data-theme="dark"] .fx-scrim{ background:rgba(0,0,0,.58); }
+.fx-v{ position:absolute; transform-origin:50% 100%; will-change:transform; pointer-events:none; color:#161613; }
+:root[data-theme="dark"] .fx-v{ color:#ecece6; }
+.fx-back, .fx-front{ position:absolute; inset:0; pointer-events:none; }
+svg.fx-a{ position:absolute; left:0; top:0; display:block; overflow:visible; }
+html[data-motion="reduced"] .fx-layer{ display:none; }
 
-/* the piece that hops out of the product and into the bag */
-.bg-ghost{ position:absolute; left:0; top:0; object-fit:cover; background:#d8d8d4; border-radius:3px; transform-origin:50% 50%; will-change:transform; backface-visibility:hidden; box-shadow:0 18px 32px rgba(0,0,0,.36), 0 0 0 1px rgba(255,255,255,.16); }
+/* the piece that hops out of the product and into the cart / bag */
+.fx-ghost{ position:absolute; left:0; top:0; display:block; max-width:none; object-fit:cover; background:#d8d8d4; border-radius:3px; transform-origin:50% 50%; will-change:transform; backface-visibility:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,.26), 0 0 0 1px rgba(255,255,255,.14); }
 
-/* inside of the bag (behind the pieces) */
-.bg-bk{ position:absolute; left:0; top:-96px; width:216px; height:344px; overflow:visible; }
-.bg-floor{ position:absolute; left:4%; right:4%; bottom:-12px; height:28px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,0)); filter:blur(3px); }
+/* cart wheels */
+.fx-wheel{ position:absolute; width:24px; height:24px; transform-origin:50% 50%; will-change:transform; }
+.fx-wheel svg{ display:block; }
 
+/* paper bag: floor shadow (a plain gradient, not a blur) */
+.fx-back .bg-floor{ position:absolute; left:2%; right:2%; bottom:-16px; height:32px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.46), rgba(0,0,0,0)); }
 /* the front of the bag (in front of the pieces) — matte bone paper */
-.bg-panel{ position:absolute; left:0; right:0; top:22px; bottom:0; border-radius:2px 2px 6px 6px; overflow:hidden;
+.bg-panel{ position:absolute; left:0; right:0; top:118px; bottom:0; border-radius:2px 2px 6px 6px; overflow:hidden;
   background:
     linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(0,0,0,.06) 4.5%, rgba(255,255,255,0) 11%, rgba(255,255,255,0) 89%, rgba(0,0,0,.06) 95.5%, rgba(0,0,0,.22) 100%),
     linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 32%, rgba(0,0,0,.07) 100%),
     #f1eee5;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 14px 26px -10px rgba(0,0,0,.55); }
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 12px 22px -10px rgba(0,0,0,.5); }
 .bg-panel::before{ content:""; position:absolute; left:0; right:0; bottom:30px; height:1px; background:rgba(0,0,0,.07); box-shadow:0 1px 0 rgba(255,255,255,.65); }
-.bg-panel::after{ content:""; position:absolute; inset:0; opacity:.2; pointer-events:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .26  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-.bg-lip{ position:absolute; left:0; right:0; top:0; height:16px; background:linear-gradient(#fffefb, #ebe8de); border-radius:2px 2px 0 0; box-shadow:0 1px 0 rgba(0,0,0,.1), 0 9px 10px -7px rgba(0,0,0,.3); z-index:2; }
+.bg-lip{ position:absolute; left:0; right:0; top:0; height:16px; background:linear-gradient(#fffefb, #ebe8de); border-radius:2px 2px 0 0; box-shadow:0 1px 0 rgba(0,0,0,.1), 0 8px 9px -7px rgba(0,0,0,.3); z-index:2; }
 .bg-fold{ position:absolute; top:0; bottom:0; width:1px; background:linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.04)); box-shadow:1px 0 0 rgba(255,255,255,.55); }
 .bg-fold.l{ left:11%; } .bg-fold.r{ right:11%; }
 .bg-seal{ position:absolute; left:50%; top:48px; width:58px; height:58px; margin-left:-29px; border-radius:50%; background:#0b0b0a; overflow:hidden; box-shadow:0 3px 8px -2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.1); }
@@ -1350,6 +1348,95 @@ body:has(#loginModal.show) .cord-hint{ display:none !important; }
 .bg-word b{ font-weight:800; }
 .bg-tag{ position:absolute; left:50%; bottom:22px; width:34px; height:5px; margin-left:-17px; border-radius:3px; background:#c6ff3d; box-shadow:0 0 0 1px rgba(0,0,0,.08); }
 
+/* =========================================================
+   DOCK — a glass pill (Home / Products / Orders / Profile) + a round glass search beside it.
+   Both are see-through: only the rim shows, with iOS-style blur + saturation behind it.
+   ========================================================= */
+:root{
+  --dk-h:60px;
+  --dk-fill:rgba(255,255,255,.14);
+  --dk-hair:rgba(0,0,0,.11);
+  --dk-r1:rgba(255,255,255,.95); --dk-r2:rgba(255,255,255,.4); --dk-r3:rgba(0,0,0,.08); --dk-r4:rgba(0,0,0,.28);
+  --dk-spec:rgba(255,255,255,.7);
+  --dk-lens:rgba(118,118,128,.17); --dk-lens-edge:rgba(255,255,255,.7);
+  --dk-shadow:0 10px 28px rgba(0,0,0,.13), 0 2px 6px rgba(0,0,0,.07);
+}
+:root[data-theme="dark"]{
+  --dk-fill:rgba(255,255,255,.055);
+  --dk-hair:rgba(0,0,0,.5);
+  --dk-r1:rgba(255,255,255,.6); --dk-r2:rgba(255,255,255,.17); --dk-r3:rgba(255,255,255,.06); --dk-r4:rgba(255,255,255,.3);
+  --dk-spec:rgba(255,255,255,.3);
+  --dk-lens:rgba(255,255,255,.14); --dk-lens-edge:rgba(255,255,255,.24);
+  --dk-shadow:0 12px 32px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+}
+
+.search-row{ display:none !important; margin:0 !important; }
+
+#dockRow{ position:fixed; left:0; right:0; margin:0 auto; width:min(calc(100% - 28px), 420px); height:var(--dk-h);
+  bottom:calc(var(--kb, 0px) + max(8px, calc(env(safe-area-inset-bottom) - 14px))); z-index:100; pointer-events:none;
+  transition:bottom .22s ease; }
+#dockRow.kb{ bottom:calc(var(--kb, 0px) + 8px); }
+#dockRow > *{ pointer-events:auto; }
+
+/* ---- the pill ---- */
+#bottombar{ position:absolute; left:0; right:calc(var(--dk-h) + 8px); top:0; bottom:auto; height:var(--dk-h); margin:0; transform:none;
+  display:flex; align-items:stretch; gap:0; padding:5px; border:0; border-radius:999px; background:none; box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none; isolation:isolate;
+  transition:opacity .26s ease, transform .42s cubic-bezier(.2,.9,.25,1); }
+#bottombar .nav-item{ flex:1 1 0; width:auto; min-width:0; padding:6px 0 5px; justify-content:center; }
+#bottombar .nav-label{ font-size:10.5px; }
+@media (max-width:340px){ #bottombar .nav-label{ font-size:9.5px; } }
+#bottombar #navLens{ top:4px; height:calc(100% - 8px); background:var(--dk-lens);
+  box-shadow:inset 0 0 0 1px var(--dk-lens-edge), inset 0 1.5px 1px rgba(255,255,255,.4), 0 2px 8px rgba(0,0,0,.08); }
+:root[data-theme="dark"] #bottombar #navLens{ box-shadow:inset 0 0 0 1px var(--dk-lens-edge), inset 0 1.5px 1px rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.3); }
+
+/* ---- the glass (pill, search circle, back circle) ---- */
+#bottombar .dock-glass, #dockSearch .ds-glass, #dockBack .ds-glass{
+  position:absolute; inset:0; border-radius:999px; z-index:0; pointer-events:none; opacity:1; mix-blend-mode:normal;
+  background:var(--dk-fill);
+  -webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.03); backdrop-filter:blur(18px) saturate(190%) brightness(1.03);
+  box-shadow:var(--dk-shadow), 0 0 0 .5px var(--dk-hair);
+}
+/* the rim: bright top-left, soft sides, darker bottom-right */
+#bottombar .dock-glass::before, #dockSearch .ds-glass::before, #dockBack .ds-glass::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1.3px; pointer-events:none; opacity:1; mix-blend-mode:normal;
+  background:linear-gradient(135deg, var(--dk-r1), var(--dk-r2) 30%, var(--dk-r3) 58%, var(--dk-r4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude;
+}
+/* the shine just inside the rim */
+#bottombar .dock-glass::after, #dockSearch .ds-glass::after, #dockBack .ds-glass::after{
+  content:""; position:absolute; inset:1.3px; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 1.5px 1.5px var(--dk-spec), inset 0 -1px 2px rgba(255,255,255,.12);
+}
+
+/* ---- the round search ---- */
+#dockSearch{ position:absolute; right:0; top:0; width:var(--dk-h); height:var(--dk-h); border-radius:999px; z-index:3; isolation:isolate;
+  transition:width .5s cubic-bezier(.2,.9,.25,1); -webkit-tap-highlight-color:transparent; }
+#dockSearch .search-wrap{ position:absolute; inset:0; z-index:1; width:auto; height:auto; min-width:0; max-width:none; margin:0;
+  display:flex; align-items:center; gap:11px; padding:0 14px 0 calc((var(--dk-h) - 22px) / 2);
+  background:none; border:0; border-radius:999px; box-shadow:none; overflow:hidden; -webkit-backdrop-filter:none; backdrop-filter:none; }
+#dockSearch .search-wrap:focus-within{ background:none; box-shadow:none; border:0; }
+#dockSearch .search-wrap > svg{ width:22px; height:22px; flex:none; opacity:.92; stroke:var(--ink); stroke-width:2; }
+#dockSearch .search-wrap input{ flex:1 1 auto; min-width:2px; width:auto; height:100%; padding:0; border:0; outline:0; background:none;
+  font:500 16px/1 'Archivo', sans-serif; color:var(--ink); opacity:0; transition:opacity .2s ease; -webkit-appearance:none; appearance:none; }
+#dockSearch .search-wrap input::placeholder{ color:var(--muted); }
+#dockSearch .search-x{ width:28px; height:28px; background:var(--fill-3); }
+#dockSearchBtn{ position:absolute; inset:0; z-index:2; border:0; padding:0; background:none; border-radius:999px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+
+/* ---- the back circle (only while searching) ---- */
+#dockBack{ position:absolute; left:0; top:0; width:var(--dk-h); height:var(--dk-h); z-index:3; border:0; padding:0; border-radius:999px; background:none;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transform:scale(.6); pointer-events:none; isolation:isolate;
+  transition:opacity .22s ease, transform .45s cubic-bezier(.3,1.4,.5,1); -webkit-tap-highlight-color:transparent; }
+#dockBack svg{ position:relative; z-index:1; width:22px; height:22px; fill:none; stroke:var(--ink); stroke-width:2.2; }
+
+/* ---- searching: the pill steps back, the round search opens into a field, the back circle appears ---- */
+#dockRow.searching #bottombar{ opacity:0; transform:scale(.9); pointer-events:none; }
+#dockRow.searching #dockSearch{ width:calc(100% - var(--dk-h) - 8px); }
+#dockRow.searching #dockSearch .search-wrap input{ opacity:1; transition-delay:.16s; }
+#dockRow.searching #dockSearchBtn{ display:none; }
+#dockRow.searching #dockBack{ opacity:1; transform:none; pointer-events:auto; transition-delay:.06s; }
+html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar, html[data-motion="reduced"] #dockBack{ transition-duration:.01s; transition-delay:0s; }
 
 </style>
 
@@ -4336,7 +4423,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
 
     // ---- refraction maps ----
     const NS = 'http://www.w3.org/2000/svg';
-    const canRefract = root.classList.contains('lg-svg') && window.CSS && CSS.supports && CSS.supports('backdrop-filter', 'url(#lgf-dock)');
+    const canRefract = false;     // the dock uses the same CSS glass on every browser (blur + saturation + rim)
     let defs = null;
     function ensureDefs(){
       if(defs) return defs;
@@ -4574,7 +4661,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   })();
 
   // =========================================================
-  // MOTION — product opens by morphing its photo, add-to-cart runner
+  // MOTION — product opens by morphing its photo, cart badge
   // =========================================================
   const EASE_OUT = 'cubic-bezier(.2,.8,.2,1)';
   let pdSrcCard = null, pdBusy = false;
@@ -4650,7 +4737,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(c && c.animate) c.animate([{ transform:'scale(1)' }, { transform:'scale(1.8)' }, { transform:'scale(1)' }], { duration:440, easing:'cubic-bezier(.3,1.6,.5,1)' });
   }
   const cartQty = ()=> cartItems.reduce((s, p)=> s + p.qty, 0);
-  // renderCart now, but let the badge count up when the runner reaches it
+  // renderCart now, but let the badge count up when the cart has left
   function renderCartSoft(defer){
     const badge = byId('cartCount'), old = badge.textContent;
     renderCart();
@@ -4662,232 +4749,290 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(btn && btn.animate && motionOn()) btn.animate([{ transform:'scale(.78)' }, { transform:'scale(1.18)' }, { transform:'scale(1)' }], { duration:360, easing:'cubic-bezier(.3,1.5,.5,1)' });
   }
 
-  // ---- add to cart: the piece lifts off and hovers, a cart rolls in underneath, the piece drops in, the cart leaves ----
-  let runnerBusy = false;
-  const CART_SVG = '<svg class="cr-svg" viewBox="0 0 100 78" width="100" height="78" aria-hidden="true">' +
-    '<g class="cr-ink"><path d="M3 6H17L27 52H84"/><path d="M21 16H93L85 44H29Z"/><path d="M45 16L47 44M62 16L63 44M78 16L75 44M25 30H90"/></g>' +
-    '<g class="wh"><circle cx="35" cy="65" r="7.5"/><path d="M35 59.5V70.5M29.5 65H40.5"/></g>' +
-    '<g class="wh"><circle cx="77" cy="65" r="7.5"/><path d="M77 59.5V70.5M71.5 65H82.5"/></g></svg>';
-  const FLY = { lift:600, hover:760, drop:560, bump:200, leave:760, cartIn:820, cartInAt:360 };
-  FLY.dropAt = FLY.lift + FLY.hover;                       // 1360
-  FLY.leaveAt = FLY.dropAt + FLY.drop + FLY.bump;          // 2120
-  FLY.total = FLY.leaveAt + FLY.leave;                     // 2880
-  FLY.badgeAt = FLY.leaveAt + 420;
+  // =========================================================
+  // FX — add-to-cart (a cart) and Buy (a NXTSOUL paper bag): one shared show.
+  // The vessel rises from the bottom, the product flies in, the vessel leaves.
+  // Only transform / opacity are animated, the art is plain SVG + CSS (no filters, no backdrop blur) and the
+  // photos are decoded BEFORE the show starts — that is what keeps it smooth on phones.
+  // =========================================================
+  let fxBusy = false, bgBypass = false;
+  const FX = { rise:780, fly0:640, fly:800, gap:230, hold:380, leave:720, dim:320 };
+  // add-to-cart callers use these to time the badge / page changes
+  const FLY = { leaveAt: FX.fly0 + FX.fly + FX.hold };
+  FLY.badgeAt = FLY.leaveAt + 360;
+  FLY.total = FLY.leaveAt + FX.leave + 100;
 
-  function cartFly(srcEl, laneEl){
-    if(!motionOn() || runnerBusy || !document.body.animate || !srcEl) return false;
-    const img = srcEl.tagName === 'IMG' ? srcEl : srcEl.querySelector('.img-wrap img, img');
-    if(!img) return false;
-    const r = img.getBoundingClientRect();
-    if(r.width < 10 || r.bottom < 0 || r.top > innerHeight) return false;
-    runnerBusy = true;
-    const W = innerWidth, H = innerHeight, CW = 100, CH = 78;
-    const hw = 124, hh = hw * r.height / r.width;
-    const lane = clamp3(laneEl ? laneEl.getBoundingClientRect().top - 10 : r.bottom + 18, 72 + hh + 54 + CH, H - 104);
-    const cy = lane - CH;
-    const cx = clamp3(r.left + r.width / 2 - CW / 2, 8, W - CW - 8);
-    const ccx = cx + CW / 2;
-    const hx = ccx, hy = cy - 54 - hh / 2;                       // where the piece hangs in the air
-    const sx = r.left + r.width / 2, sy = r.top + r.height / 2;   // where it started
-    const gs = 40 / r.width, bx = ccx, by = cy + 25;              // size / spot inside the basket
-    const layer = document.createElement('div'); layer.className = 'cr-layer';
-    const ghost = document.createElement('img'); ghost.className = 'cr-ghost'; ghost.alt = ''; ghost.src = img.currentSrc || img.src;
-    ghost.style.cssText = `width:${r.width}px;height:${r.height}px;`;
-    const cart = document.createElement('div'); cart.className = 'cr-cart'; cart.innerHTML = CART_SVG;
-    layer.appendChild(ghost); layer.appendChild(cart); document.body.appendChild(layer);
-    const P = (x, y, sc, rot)=> `translate(${x - r.width / 2}px,${y - r.height / 2}px) rotate(${rot || 0}deg) scale(${sc})`;
-    const T = (x, y, sx2, sy2)=> `translate(${x}px,${y}px) scale(${sx2 == null ? 1 : sx2},${sy2 == null ? (sx2 == null ? 1 : sx2) : sy2})`;
-    const A = (el, frames, o)=> el.animate(frames, Object.assign({ fill:'forwards' }, o));
-    const hs = hw / r.width, OUT = W + 60 - cx;
-    ghost.style.transform = P(sx, sy, 1, 0); cart.style.transform = T(-CW - 30, cy, 1);
-    // the original photo dims while its twin floats above it
-    const prevOp = img.style.opacity, prevTr = img.style.transition;
-    img.style.transition = 'opacity .45s ease'; img.style.opacity = '.3';
-    setTimeout(()=>{ img.style.opacity = prevOp; setTimeout(()=>{ img.style.transition = prevTr; }, 500); }, FLY.leaveAt);
-    // 1. lift off the product
-    A(ghost, [{ transform:P(sx, sy, 1, 0) }, { transform:P(hx, hy, hs, -5) }], { duration:FLY.lift, easing:'cubic-bezier(.22,.9,.24,1)' });
-    // 2. hang in the air (slow bob)
-    A(ghost, [
-      { transform:P(hx, hy, hs, -5), offset:0 }, { transform:P(hx + 2, hy - 7, hs, -2.5), offset:.5, easing:'ease-in-out' }, { transform:P(hx, hy, hs, -4), offset:1 }
-    ], { delay:FLY.lift, duration:FLY.hover, easing:'ease-in-out' });
-    // the cart rolls in underneath while it hangs there
-    A(cart, [{ transform:T(-CW - 30, cy, 1) }, { transform:T(cx, cy, 1) }], { delay:FLY.cartInAt, duration:FLY.cartIn, easing:'cubic-bezier(.16,.8,.28,1)' });
-    // 3. it drops into the basket, settles with a small plop
-    A(ghost, [
-      { transform:P(hx, hy, hs, -4), offset:0, easing:'cubic-bezier(.5,0,.86,.55)' },
-      { transform:P(bx, by + 7, gs * 1.04, 1), offset:.82, easing:'ease-out' },
-      { transform:P(bx, by, gs, 0), offset:1 }
-    ], { delay:FLY.dropAt, duration:FLY.drop });
-    A(cart, [
-      { transform:T(cx, cy, 1), offset:0 }, { transform:T(cx, cy + 4, 1.035, .965), offset:.45 }, { transform:T(cx, cy, 1), offset:1 }
-    ], { delay:FLY.dropAt + FLY.drop - 70, duration:FLY.bump + 70, easing:'ease-out' });
-    // 4. cart pulls back a touch, then rolls away with the piece inside
-    const out = (x0, y0, k)=> [
-      { transform:k(x0, y0), offset:0 }, { transform:k(x0 - 14, y0), offset:.28, easing:'cubic-bezier(.5,0,.9,.55)' }, { transform:k(x0 + OUT, y0 - 10), offset:1 }
-    ];
-    A(cart, out(cx, cy, (x, y)=> T(x, y, 1)), { delay:FLY.leaveAt, duration:FLY.leave, easing:'ease-in-out' });
-    A(ghost, out(bx, by, (x, y)=> P(x, y, gs, 0)), { delay:FLY.leaveAt, duration:FLY.leave, easing:'ease-in-out' });
-    setTimeout(()=>{ layer.remove(); runnerBusy = false; }, FLY.total + 80);
-    return true;
+  // ---- art -------------------------------------------------------------
+  const FX_INK = 'currentColor', FX_LIME = '#c6ff3d';      // the cart takes its colour from .fx-v (dark in light mode, light in dark mode)
+  function fxCartArt(){
+    const lerp = (a, b, t)=> a + (b - a) * t, f = v=> Math.round(v * 10) / 10;
+    const mesh = (ox, oy, stroke, sw, op)=>{
+      const TL = [28 + ox, 66 + oy], TR = [188 + ox, 66 + oy], BR = [170 + ox, 136 + oy], BL = [46 + ox, 136 + oy];
+      let d = '';
+      for(let i = 1; i < 8; i++){ const t = i / 8; d += 'M' + f(lerp(TL[0], TR[0], t)) + ' ' + TL[1] + 'L' + f(lerp(BL[0], BR[0], t)) + ' ' + BL[1]; }
+      for(let j = 1; j < 4; j++){ const t = j / 4, y = f(lerp(TL[1], BL[1], t)); d += 'M' + f(lerp(TL[0], BL[0], t)) + ' ' + y + 'L' + f(lerp(TR[0], BR[0], t)) + ' ' + y; }
+      return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" opacity="' + op + '" stroke-linecap="round"/>';
+    };
+    const ln = (d, c, w, op)=> '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : '') + '/>';
+    const back = '<svg class="fx-a" viewBox="0 0 240 190" width="240" height="190" aria-hidden="true">' +
+      '<defs><radialGradient id="fxCs"><stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse cx="122" cy="181" rx="104" ry="9" fill="url(#fxCs)"/>' +
+      '<path d="M44 52H204L186 122H62Z" fill="currentColor" opacity=".12"/><path d="M62 122H186L170 136H46Z" fill="currentColor" opacity=".2"/>' +
+      mesh(16, -14, 'currentColor', 1.3, .4) +
+      ln('M44 52H204', FX_INK, 4.2) + ln('M28 66L44 52M188 66L204 52', FX_INK, 3.4) + ln('M44 52L62 122M204 52L186 122', FX_INK, 2.4, .8) + '</svg>';
+    const front = '<svg class="fx-a" viewBox="0 0 240 190" width="240" height="190" aria-hidden="true">' +
+      mesh(0, 0, FX_INK, 1.7, .92) +
+      ln('M28 66L46 136M188 66L170 136', FX_INK, 3.2) + ln('M46 136H170', FX_INK, 3.8) +
+      ln('M28 66H188', FX_INK, 5) + ln('M35 66H181', FX_LIME, 1.6, .95) +
+      ln('M54 138L64 160M162 138L180 160M64 160H180', FX_INK, 3.2) +
+      ln('M28 66L12 28', FX_INK, 3.8) + ln('M1 28H31', FX_INK, 10) + ln('M1 28H31', FX_LIME, 6) + '</svg>';
+    const wheel = x=> '<div class="fx-wheel" style="left:' + (x - 12) + 'px;top:156px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11.2" fill="' + FX_INK + '"/><circle cx="12" cy="12" r="6.6" fill="' + FX_LIME + '"/><path d="M12 6.4V17.6M6.4 12H17.6M8 8L16 16M16 8L8 16" stroke="' + FX_INK + '" stroke-width="1.5" stroke-linecap="round"/></svg></div>';
+    return { back, front, extra: wheel(64) + wheel(180) };
   }
+  function fxBagArt(){
+    const back =
+      '<svg class="fx-a bg-bk" viewBox="0 -96 216 344" width="216" height="344" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="bagG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff6a"/><stop offset=".5" stop-color="#a5e022"/><stop offset="1" stop-color="#4f8209"/></linearGradient>' +
+          '<linearGradient id="bagG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f02" stop-opacity=".5"/><stop offset="1" stop-color="#1c2f02" stop-opacity="0"/></linearGradient>' +
+        '</defs>' +
+        '<path d="M62 11 C60 -75 156 -75 154 11" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="6" stroke-linecap="round" transform="translate(1.5 3)"/>' +
+        '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#141414" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#7d7d78" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 3.5"/>' +
+        '<rect x="5" y="0" width="206" height="236" fill="url(#bagG1)"/>' +
+        '<rect x="5" y="0" width="206" height="12" fill="url(#bagG2)"/>' +
+        '<path d="M5 0 L32 0 L14 24 L0 24 Z" fill="#2a4505" opacity=".78"/>' +
+        '<path d="M211 0 L184 0 L202 24 L216 24 Z" fill="#2a4505" opacity=".78"/>' +
+        '<path d="M5 0 H211" stroke="#fffdf4" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="62" cy="10" r="4.6" fill="#141414"/><circle cx="154" cy="10" r="4.6" fill="#141414"/>' +
+        '<circle cx="62" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/><circle cx="154" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/>' +
+      '</svg><i class="bg-floor"></i>';
+    const front =
+      '<div class="fx-a bg-panel"><i class="bg-lip"></i><i class="bg-fold l"></i><i class="bg-fold r"></i>' +
+        '<span class="bg-seal"><img alt=""></span>' +
+        '<span class="bg-word"><b>NXT</b>SOUL</span><i class="bg-tag"></i>' +
+      '</div>';
+    return { back, front, extra: '' };
+  }
+  // w,h: art box · mx,my: where things go in (rim centre) · fx,fy,fw: where the piece rests, ghostW: size of the piece in the air
+  const FXS = {
+    cart:{ w:240, h:190, mx:116, my:59, fx:116, fy:102, fw:56, gw:92, tilt:0, ground:.8 },
+    bag:{ w:216, h:344, mx:108, my:96, fx:108, fy:174, fw:70, gw:98, tilt:2, ground:.76 }
+  };
 
-  // =========================================================
-  // PAPER BAG — buying: the piece lifts off, a NXTSOUL bag rises underneath, the piece drops in,
-  // the bag is carried away and checkout opens.  Entry points: cart "Proceed to Buy", page "Buy Now", card "Buy Now".
-  // =========================================================
-  let bgBusy = false, bgBypass = false;
-  const BG_T = { lift:600, stag:240, bagAt:180, bagIn:820, dropGap:250, drop:460, bump:240, hold:200, out:760 };
-  const BG_W = 216, BG_H = 248;
-
-  const BG_BACK =
-    '<svg class="bg-bk" viewBox="0 -96 216 344" width="216" height="344" aria-hidden="true">' +
-      '<defs>' +
-        '<linearGradient id="bagG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcff6a"/><stop offset=".5" stop-color="#a5e022"/><stop offset="1" stop-color="#4f8209"/></linearGradient>' +
-        '<linearGradient id="bagG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f02" stop-opacity=".5"/><stop offset="1" stop-color="#1c2f02" stop-opacity="0"/></linearGradient>' +
-      '</defs>' +
-      '<path d="M62 11 C60 -75 156 -75 154 11" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="6" stroke-linecap="round" transform="translate(1.5 3)"/>' +
-      '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#141414" stroke-width="4.4" stroke-linecap="round"/>' +
-      '<path d="M62 9 C60 -77 156 -77 154 9" fill="none" stroke="#7d7d78" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 3.5"/>' +
-      '<rect x="5" y="0" width="206" height="236" fill="url(#bagG1)"/>' +
-      '<rect x="5" y="0" width="206" height="12" fill="url(#bagG2)"/>' +
-      '<path d="M5 0 L32 0 L14 24 L0 24 Z" fill="#2a4505" opacity=".78"/>' +
-      '<path d="M211 0 L184 0 L202 24 L216 24 Z" fill="#2a4505" opacity=".78"/>' +
-      '<path d="M5 0 H211" stroke="#fffdf4" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="62" cy="10" r="4.6" fill="#141414"/><circle cx="154" cy="10" r="4.6" fill="#141414"/>' +
-      '<circle cx="62" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/><circle cx="154" cy="10" r="4.6" fill="none" stroke="#fffdf4" stroke-width="1" opacity=".55"/>' +
-    '</svg><i class="bg-floor"></i>';
-
-  const BG_FRONT =
-    '<div class="bg-panel"><i class="bg-lip"></i><i class="bg-fold l"></i><i class="bg-fold r"></i>' +
-      '<span class="bg-seal"><img alt=""></span>' +
-      '<span class="bg-word"><b>NXT</b>SOUL</span><i class="bg-tag"></i>' +
-    '</div>';
-
-  function bgSrcRect(img){
+  function fxSrcRect(img){
     const r = img.getBoundingClientRect();
     const ok = r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
     if(ok) return { left:r.left, top:r.top, width:r.width, height:r.height };
     return { left:innerWidth / 2 - 55, top:innerHeight * .3, width:110, height:138 };
   }
+  const fxDecode = (src, ms)=> new Promise(res=>{
+    const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = src;
+    let done = false; const fin = ()=>{ if(!done){ done = true; res(im); } };
+    setTimeout(fin, ms || 700);
+    if(im.decode) im.decode().then(fin, fin); else if(im.complete) fin(); else { im.onload = fin; im.onerror = fin; }
+  });
 
-  function bgRun(imgs, proceed){
-    bgBusy = true;
-    const T = BG_T, VW = innerWidth, VH = innerHeight, W = BG_W, H = BG_H, n = imgs.length;
-    const K = clamp3(Math.min(VW / 390, VH / 780), 1, 1.28);
-    const bot = Math.min(VH - 24, Math.round(VH * .74));         // where the bag stands
-    const top = bot - H * K;                                       // rim of the bag
-    const cx = VW / 2;
-    const Y0 = VH - (bot - H) + 40;                                 // far enough below the screen
-    const UP = -(bot + 92 * K);                                     // far enough above the screen
-    const BT = (y, rot, sx, sy)=> `translateY(${y}px) rotate(${rot}deg) scale(${K * sx},${K * sy})`;
+  // kind: 'cart' | 'bag' · imgs: the product photos that fly in · hooks.leave(): called when the vessel starts leaving
+  function fxRun(kind, imgs, hooks){
+    if(fxBusy || !imgs.length) return false;
+    hooks = hooks || {};
+    fxBusy = true;
+    const S = FXS[kind], isBag = kind === 'bag', VW = innerWidth, VH = innerHeight, n = imgs.length;
+    const K = isBag ? clamp3(Math.min(VW / 390, VH / 780), 1, 1.28) : clamp3(VW * .6 / S.w, .8, 1.15);
+    const ground = Math.min(VH - 20, Math.round(VH * S.ground));
+    const cx = VW / 2, ox = cx - S.w * K / 2, oy = ground - S.h * K;       // visual top-left of the vessel at rest
+    const toLocal = (x, y)=> [ (x - ox) / K, (y - oy) / K ];
+    const BT = (x, y, rot, sx, sy)=> `translate(${x}px,${y}px) rotate(${rot}deg) scale(${K * sx},${K * sy})`;
+    const Yin = VH - oy + 30;                                              // fully below the screen
+    const flyAt = i => FX.fly0 + i * FX.gap, landAt = i => flyAt(i) + FX.fly;
+    const leaveAt = landAt(n - 1) + FX.hold, total = leaveAt + FX.leave + 100;
+
+    const art = isBag ? fxBagArt() : fxCartArt();
+    const layer = document.createElement('div'); layer.className = 'fx-layer ' + (isBag ? 'bg-layer' : 'cr-layer'); if(isBag) layer.id = 'bagLayer';
+    const scrim = document.createElement('div'); scrim.className = 'fx-scrim';
+    const v = document.createElement('div'); v.className = 'fx-v';
+    v.style.cssText = `left:${cx - S.w / 2}px;top:${ground - S.h}px;width:${S.w}px;height:${S.h}px;transform:${BT(0, Yin, 0, 1, 1)};`;
+    v.innerHTML = '<div class="fx-back">' + art.back + '</div><div class="fx-front">' + art.front + '</div>' + art.extra;
+    const backEl = v.firstChild, frontEl = v.children[1];
+    if(isBag){ const mk = byId('tagMark'); const si = v.querySelector('.bg-seal img'); if(mk && mk.src && si) si.src = mk.src; }
+    layer.appendChild(scrim); layer.appendChild(v); document.body.appendChild(layer);
+
+    let closed = false, skipped = false, proceeded = false, t0 = 0, riseAnim = null;
     const anims = [];
     const A = (el, frames, o)=>{ const a = el.animate(frames, Object.assign({ fill:'forwards' }, o)); anims.push(a); return a; };
+    const proceed = ()=>{ if(proceeded) return; proceeded = true; try{ hooks.leave && hooks.leave(); }catch(e){ console.error(e); } };
+    const finish = ()=>{ if(closed) return; closed = true; layer.remove(); fxBusy = false; proceed(); };
 
-    const layer = document.createElement('div'); layer.className = 'bg-layer'; layer.id = 'bagLayer';
-    const scrim = document.createElement('div'); scrim.className = 'bg-scrim'; scrim.style.opacity = '0';
-    const back = document.createElement('div'); back.className = 'bg-box bg-back'; back.innerHTML = BG_BACK;
-    const gh = document.createElement('div'); gh.className = 'bg-ghosts';
-    const front = document.createElement('div'); front.className = 'bg-box bg-front'; front.innerHTML = BG_FRONT;
-    const mk = byId('tagMark'); if(mk && mk.src) front.querySelector('.bg-seal img').src = mk.src;
-    back.style.top = front.style.top = (bot - H) + 'px';
-    back.style.transform = front.style.transform = BT(Y0, -5, 1, 1);
-    layer.appendChild(scrim); layer.appendChild(back); layer.appendChild(gh); layer.appendChild(front);
-    document.body.appendChild(layer);
-    const AB = (frames, o)=> [back, front].map(b => A(b, frames, o));
-
-    // timeline
-    const dropAt0 = Math.max(T.lift + 200, T.bagAt + T.bagIn - 150);
-    const dropAt = i => dropAt0 + i * T.dropGap;
-    const exitAt = dropAt(n - 1) + T.drop + T.hold;
-    const total = exitAt + T.out + 80;
-
-    // 0. the page dims
-    A(scrim, [{ opacity:0 }, { opacity:1 }], { duration:320, easing:'ease-out' });
-
-    // the bag rises into place underneath, overshoots a hair and settles
-    AB([
-      { transform:BT(Y0, -5, 1, 1), offset:0, easing:'cubic-bezier(.2,.75,.25,1)' },
-      { transform:BT(-18, 1.6, 1, 1), offset:.66, easing:'cubic-bezier(.4,0,.3,1)' },
-      { transform:BT(5, -.7, 1.02, .975), offset:.84, easing:'ease-out' },
-      { transform:BT(0, 0, 1, 1), offset:1 }
-    ], { delay:T.bagAt, duration:T.bagIn });
-
-    // 1. every piece lifts off its photo, hangs in the air above where the bag will stand, then drops in
-    const hw = 98 * K, bx = cx, by = top + 76 * K, gsc = .72;
-    imgs.forEach((img, i)=>{
-      const r = bgSrcRect(img);
-      const hh = hw * r.height / r.width;
-      const g = document.createElement('img'); g.className = 'bg-ghost'; g.alt = ''; g.src = img.currentSrc || img.src;
-      g.style.cssText = `width:${hw}px;height:${hh}px;`;
-      const spread = (i - (n - 1) / 2);
-      const hx = cx + spread * 50 * K, hy = top - 28 * K - hh / 2 - Math.abs(spread) * 6 * K, rot = spread * 8;
-      const sx = clamp3(r.left + r.width / 2, 0, VW), sy = clamp3(r.top + r.height / 2, 40, VH - 40), s0 = r.width / hw;
-      const P = (x, y, sc, ro)=> `translate(${x - hw / 2}px,${y - hh / 2}px) rotate(${ro}deg) scale(${sc})`;
-      g.style.transform = P(sx, sy, s0, 0);
-      gh.appendChild(g);
-      const t0 = i * T.stag, t1 = t0 + T.lift;
-      A(g, [{ transform:P(sx, sy, s0, 0) }, { transform:P(hx, hy, 1, rot) }], { delay:t0, duration:T.lift, easing:'cubic-bezier(.22,.9,.24,1)' });
-      A(g, [
-        { transform:P(hx, hy, 1, rot), offset:0, easing:'ease-in-out' },
-        { transform:P(hx + 2, hy - 8, 1, rot * .6), offset:.5, easing:'ease-in-out' },
-        { transform:P(hx, hy, 1, rot), offset:1 }
-      ], { delay:t1, duration:Math.max(60, dropAt(i) - t1) });
-      A(g, [
-        { transform:P(hx, hy, 1, rot), offset:0, easing:'cubic-bezier(.55,.05,.88,.45)' },
-        { transform:P(bx, by + 8, gsc * 1.03, 0), offset:.84, easing:'ease-out' },
-        { transform:P(bx, by, gsc, 0), offset:1 }
-      ], { delay:dropAt(i), duration:T.drop });
-      // once it is inside the bag it is hidden behind the front panel; drop it so it never lags behind the bag when it leaves
-      A(g, [{ opacity:1 }, { opacity:0 }], { delay:dropAt(i) + T.drop, duration:1 });
-      // the bag gives a little each time something lands in it
-      AB([
-        { transform:BT(0, 0, 1, 1), offset:0, easing:'ease-out' },
-        { transform:BT(3, i % 2 ? -.5 : .5, 1.028, .968), offset:.4, easing:'ease-in-out' },
-        { transform:BT(0, 0, 1, 1), offset:1 }
-      ], { delay:dropAt(i) + T.drop - 80, duration:T.bump + 80 });
+    // decode every photo first, then start the clock (two frames later so the layers are painted)
+    Promise.all(imgs.map(im => fxDecode(im.currentSrc || im.src))).then(ghosts=>{
+      if(closed) return;
+      requestAnimationFrame(()=> requestAnimationFrame(()=>{
+        if(closed) return;
+        t0 = performance.now();
+        // 0. the page dims
+        A(scrim, [{ opacity:0 }, { opacity:1 }], { duration:FX.dim, easing:'ease-out' });
+        // 1. the vessel rises from the bottom, overshoots a hair and settles
+        riseAnim = A(v, [
+          { transform:BT(0, Yin, -S.tilt, 1, 1), offset:0, easing:'cubic-bezier(.17,.84,.3,1)' },
+          { transform:BT(0, -16, S.tilt * .3, 1, 1), offset:.7, easing:'cubic-bezier(.4,0,.3,1)' },
+          { transform:BT(0, 4, 0, 1.02, .98), offset:.88, easing:'ease-out' },
+          { transform:BT(0, 0, 0, 1, 1), offset:1 }
+        ], { duration:FX.rise });
+        // 2. each product leaves its spot and drops in; the vessel gives a little every time
+        imgs.forEach((img, i)=>{
+          const startFlight = ()=>{
+            if(closed) return;
+            const r = fxSrcRect(img), g = ghosts[i];
+            const GW = S.gw, hh = GW * r.height / r.width;
+            g.className = 'fx-ghost'; g.style.cssText = `width:${GW}px;height:${hh}px;`;
+            const P = (x, y, sc, ro)=> `translate(${x - GW / 2}px,${y - hh / 2}px) rotate(${ro}deg) scale(${sc})`;
+            const [lx, ly] = toLocal(r.left + r.width / 2, r.top + r.height / 2);
+            const s0 = (r.width / K) / GW, sp = i - (n - 1) / 2, sE = S.fw / GW;
+            const ax = S.mx + sp * 24, ay = S.my - 30 - hh / 2, ex = S.fx + sp * 16, ey = S.fy + i * 2;
+            g.style.transform = P(lx, ly, s0, 0);
+            v.insertBefore(g, frontEl);
+            const a = g.animate([
+              { transform:P(lx, ly, s0, 0), offset:0, easing:'cubic-bezier(.34,0,.2,1)' },
+              { transform:P(ax, ay, 1, i % 2 ? 6 : -6), offset:.52, easing:'cubic-bezier(.5,.02,.92,.5)' },
+              { transform:P(ex, ey + 9, sE * 1.05, 2), offset:.9, easing:'cubic-bezier(.2,.7,.3,1)' },
+              { transform:P(ex, ey, sE, 0), offset:1 }
+            ], { duration:FX.fly, fill:'forwards' });
+            anims.push(a);
+            try{ if(riseAnim && riseAnim.startTime != null) a.startTime = riseAnim.startTime + flyAt(i); }catch(e){}
+            // the photo it came from dims while its twin is away
+            const pOp = img.style.opacity, pTr = img.style.transition;
+            img.style.transition = 'opacity .35s ease'; img.style.opacity = '.25';
+            setTimeout(()=>{ img.style.opacity = pOp; setTimeout(()=>{ img.style.transition = pTr; }, 420); }, FX.fly + 120);
+          };
+          setTimeout(startFlight, Math.max(0, flyAt(i) - (performance.now() - t0) - 20));
+          A(v, [
+            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'ease-out' },
+            { transform:BT(0, 3, i % 2 ? -.4 : .4, 1.03, .965), offset:.38, easing:'ease-in-out' },
+            { transform:BT(0, 0, 0, 1, 1), offset:1 }
+          ], { delay:landAt(i) - 70, duration:270 });
+        });
+        // 3. it leaves — the cart rolls off to the right, the bag is picked up by its handle
+        if(isBag){
+          const UP = -(ground + 100 * K);
+          A(v, [
+            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'ease-out' },
+            { transform:BT(0, 9, 0, 1.03, .955), offset:.15, easing:'cubic-bezier(.5,0,.9,.4)' },
+            { transform:BT(0, UP, 4, 1, 1), offset:1 }
+          ], { delay:leaveAt, duration:FX.leave });
+        } else {
+          const OUT = VW - ox + 50;
+          A(v, [
+            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'cubic-bezier(.4,0,.6,1)' },
+            { transform:BT(-14, 0, 0, 1, 1), offset:.2, easing:'cubic-bezier(.5,0,.9,.55)' },
+            { transform:BT(OUT, -6, 0, 1, 1), offset:1 }
+          ], { delay:leaveAt, duration:FX.leave });
+          v.querySelectorAll('.fx-wheel').forEach(w => A(w, [{ transform:'rotate(0deg)' }, { transform:'rotate(' + Math.round(OUT / 12 * 57.3) + 'deg)' }], { delay:leaveAt, duration:FX.leave, easing:'cubic-bezier(.4,0,.9,.6)' }));
+        }
+        A(scrim, [{ opacity:1 }, { opacity:0 }], { delay:leaveAt + 160, duration:440, easing:'ease-in' });
+        setTimeout(()=>{ if(!skipped) proceed(); }, leaveAt + 40);
+        setTimeout(finish, total);
+      }));
     });
 
-    // 3. it crouches, is picked up by the handle and carried away; checkout opens underneath
-    AB([
-      { transform:BT(0, 0, 1, 1), offset:0, easing:'ease-out' },
-      { transform:BT(9, 0, 1.03, .955), offset:.15, easing:'cubic-bezier(.5,0,.9,.4)' },
-      { transform:BT(UP, 4, 1, 1), offset:1 }
-    ], { delay:exitAt, duration:T.out });
-    A(scrim, [{ opacity:1 }, { opacity:0 }], { delay:exitAt + 140, duration:520, easing:'ease-in' });
-
-    let done = false, closed = false, skipped = false;
-    const doProceed = ()=>{ if(done) return; done = true; try{ proceed(); }catch(e){ console.error(e); } };
-    const finish = ()=>{ if(closed) return; closed = true; layer.remove(); bgBusy = false; doProceed(); };
-    setTimeout(()=>{ if(!skipped) doProceed(); }, exitAt + 60);
-    setTimeout(finish, total);
-
-    // tap anywhere to skip the show
-    layer.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
-    layer.addEventListener('click', ()=>{
-      if(skipped || closed) return; skipped = true;
-      doProceed();
-      anims.forEach(a => { try{ a.pause(); }catch(e){} });
-      const f = layer.animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards', easing:'ease-in' });
-      f.onfinish = finish; setTimeout(finish, 420);
-    });
+    // the bag blocks the page: tap anywhere to skip the show
+    if(isBag){
+      layer.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
+      layer.addEventListener('click', ()=>{
+        if(skipped || closed) return; skipped = true;
+        proceed();
+        anims.forEach(a => { try{ a.pause(); }catch(e){} });
+        const f = layer.animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards', easing:'ease-in' });
+        f.onfinish = finish; setTimeout(finish, 420);
+      });
+    }
+    setTimeout(()=>{ if(!closed && !t0) finish(); }, 2500);          // safety: never stay stuck if the clock never started
     return true;
   }
 
-  // run the show before the real handler: the button's own handler runs after the bag is full
+  // ---- add to cart: the cart rises, the piece flies in, the cart rolls away ----
+  function cartFly(srcEl){
+    if(!motionOn() || fxBusy || !document.body.animate || !srcEl) return false;
+    const img = srcEl.tagName === 'IMG' ? srcEl : srcEl.querySelector('.img-wrap img, img');
+    if(!img) return false;
+    const r = img.getBoundingClientRect();
+    if(r.width < 10 || r.bottom < 0 || r.top > innerHeight) return false;
+    try{ return fxRun('cart', [img]); }catch(e){ console.error(e); fxBusy = false; return false; }
+  }
+
+  // ---- Buy: the bag rises, the piece(s) fly in, the bag is carried away and checkout opens ----
+  // run the show before the real handler: the button's own handler runs when the bag is full
   document.addEventListener('click', function(e){
     const t = e.target && e.target.closest ? e.target.closest('#checkoutBtn, #pdBuyNow, .buy-btn') : null;
     if(!t || bgBypass) return;
-    if(bgBusy){ e.stopImmediatePropagation(); e.preventDefault(); return; }
-    if(t.disabled || !isLoggedIn || !motionOn() || !document.body.animate) return;
+    if(document.getElementById('bagLayer')){ e.stopImmediatePropagation(); e.preventDefault(); return; }   // double tap while the bag show runs
+    if(fxBusy || t.disabled || !isLoggedIn || !motionOn() || !document.body.animate) return;
     let imgs = [];
     if(t.id === 'checkoutBtn') imgs = Array.from(document.querySelectorAll('#cartItemsList .cart-item img'));
     else if(t.id === 'pdBuyNow'){ const tr = byId('pdTrack'); if(tr) imgs = [tr.children[pdActiveIdx] || tr.children[0]]; }
     else { const c = t.closest('.card'); const im = c && c.querySelector('.img-wrap img'); if(im) imgs = [im]; }
     imgs = imgs.filter(Boolean).slice(0, 3);
     if(!imgs.length) return;
-    e.stopImmediatePropagation(); e.preventDefault();
-    bgRun(imgs, ()=>{ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } });
+    let started = false;
+    try{ started = fxRun('bag', imgs, { leave(){ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } } }); }catch(err){ console.error(err); fxBusy = false; }
+    if(started){ e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
+
+  // =========================================================
+  // DOCK — one glass pill (Home / Products / Orders / Profile) + a round glass search that opens into a field
+  // =========================================================
+  (function(){
+    const pill = byId('bottombar'), wrap = document.querySelector('.search-wrap'), inp = byId('searchInput');
+    if(!pill || !wrap || !inp) return;
+    const row = document.createElement('div'); row.id = 'dockRow';
+    pill.parentNode.insertBefore(row, pill); row.appendChild(pill);
+
+    // the last tab is the profile
+    const prof = pill.querySelector('.nav-item[data-page="settings"]');
+    if(prof){
+      const l = prof.querySelector('.nav-label'); if(l) l.textContent = 'Profile';
+      const s = prof.querySelector('svg'); if(s) s.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>';
+    }
+
+    // the round search: the existing search field lives inside it (same ids, same handlers)
+    const ds = document.createElement('div'); ds.id = 'dockSearch';
+    ds.innerHTML = '<div class="ds-glass"></div>';
+    ds.appendChild(wrap);
+    const openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.id = 'dockSearchBtn'; openBtn.setAttribute('aria-label', 'Search products');
+    ds.appendChild(openBtn);
+    const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.id = 'dockBack'; backBtn.setAttribute('aria-label', 'Close search');
+    backBtn.innerHTML = '<div class="ds-glass"></div><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    row.appendChild(ds); row.appendChild(backBtn);
+
+    // keep the dock above the keyboard (iOS keeps the layout viewport and only shrinks the visual one)
+    const vv = window.visualViewport;
+    function syncKb(){
+      if(!row.classList.contains('searching')){ row.style.removeProperty('--kb'); row.classList.remove('kb'); return; }
+      const kb = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+      row.style.setProperty('--kb', kb + 'px'); row.classList.toggle('kb', kb > 60);
+    }
+    if(vv){ vv.addEventListener('resize', syncKb); vv.addEventListener('scroll', syncKb); }
+
+    let prevPage = 'home';
+    function openSearch(){
+      if(row.classList.contains('searching')) return;
+      prevPage = document.body.dataset.page || 'home';
+      row.classList.add('searching');
+      try{ inp.focus({ preventScroll:true }); }catch(e){ inp.focus(); }
+      syncKb();
+    }
+    function closeSearch(){
+      if(!row.classList.contains('searching')) return;
+      inp.blur();
+      row.classList.remove('searching'); syncKb();
+      if(inp.value){ inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles:true })); }     // shows every product again
+      if(prevPage && (document.body.dataset.page || 'home') !== prevPage) goPage(prevPage);       // back where it started
+    }
+    openBtn.addEventListener('click', openSearch);
+    backBtn.addEventListener('click', closeSearch);
+    inp.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeSearch(); });
+    window.openDockSearch = openSearch; window.closeDockSearch = closeSearch;
+  })();
 
 </script>
 </body>
