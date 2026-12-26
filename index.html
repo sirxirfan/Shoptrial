@@ -10,12 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NXTSOUL">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>(function(){var d=document.documentElement,t='light',mo='full';try{var s=localStorage.getItem('nxt_theme');if(s==='light'||s==='dark'){t=s;}var m=localStorage.getItem('nxt_motion');if(m==='full'||m==='reduced'){mo=m;}else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){mo='reduced';}}catch(e){}
 d.setAttribute('data-theme',t);d.setAttribute('data-motion',mo);d.className+=' intro-on';
+try{if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)){d.className+=' is-app';}}catch(e){}
 var ua=navigator.userAgent||'';if(/(Chrome|Chromium)\/\d+/.test(ua)&&!/CriOS|FxiOS|EdgiOS|Firefox/.test(ua)){d.className+=' lg-svg';}
 var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('content',t==='dark'?'#0a0a0a':'#ffffff');}})();</script>
 <title>NXTSOUL</title>
@@ -954,7 +955,8 @@ var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('c
   .page{ animation:none; }
   .page.active{ animation:pageIn .5s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes pageIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
-  .fullpage{ padding-top:calc(20px + env(safe-area-inset-top)); }
+  /* the sticky header (.fp-header) adds the status-bar inset itself, so the page must not add it a second time */
+  .fullpage{ padding-top:20px; }
   .fp-title{ font-size:20px; font-weight:800; }
   .fp-back{ background:var(--lg-bg); box-shadow:inset 0 1px 0 var(--lg-edge); }
   .install-btn{ border:1px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; padding:8px 16px; font-weight:600; font-size:13px; cursor:pointer; font-family:'Archivo'; }
@@ -1360,6 +1362,7 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
   --dk-spec:rgba(255,255,255,.7);
   --dk-lens:rgba(118,118,128,.17); --dk-lens-edge:rgba(255,255,255,.7);
   --dk-shadow:0 10px 28px rgba(0,0,0,.13), 0 2px 6px rgba(0,0,0,.07);
+  --st-fill:rgba(255,255,255,.5);
 }
 :root[data-theme="dark"]{
   --dk-fill:rgba(255,255,255,.055);
@@ -1368,6 +1371,7 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
   --dk-spec:rgba(255,255,255,.3);
   --dk-lens:rgba(255,255,255,.14); --dk-lens-edge:rgba(255,255,255,.24);
   --dk-shadow:0 12px 32px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+  --st-fill:rgba(30,30,32,.46);
 }
 
 .search-row{ display:none !important; margin:0 !important; }
@@ -1390,53 +1394,76 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
   box-shadow:inset 0 0 0 1px var(--dk-lens-edge), inset 0 1.5px 1px rgba(255,255,255,.4), 0 2px 8px rgba(0,0,0,.08); }
 :root[data-theme="dark"] #bottombar #navLens{ box-shadow:inset 0 0 0 1px var(--dk-lens-edge), inset 0 1.5px 1px rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.3); }
 
-/* ---- the glass (pill, search circle, back circle) ---- */
-#bottombar .dock-glass, #dockSearch .ds-glass, #dockBack .ds-glass{
+/* ---- the glass (pill, search circle, top search bar) ---- */
+#bottombar .dock-glass, #dockSearch .ds-glass, #searchTop .ds-glass{
   position:absolute; inset:0; border-radius:999px; z-index:0; pointer-events:none; opacity:1; mix-blend-mode:normal;
   background:var(--dk-fill);
   -webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.03); backdrop-filter:blur(18px) saturate(190%) brightness(1.03);
   box-shadow:var(--dk-shadow), 0 0 0 .5px var(--dk-hair);
 }
 /* the rim: bright top-left, soft sides, darker bottom-right */
-#bottombar .dock-glass::before, #dockSearch .ds-glass::before, #dockBack .ds-glass::before{
+#bottombar .dock-glass::before, #dockSearch .ds-glass::before, #searchTop .ds-glass::before{
   content:""; position:absolute; inset:0; border-radius:inherit; padding:1.3px; pointer-events:none; opacity:1; mix-blend-mode:normal;
   background:linear-gradient(135deg, var(--dk-r1), var(--dk-r2) 30%, var(--dk-r3) 58%, var(--dk-r4));
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude;
 }
 /* the shine just inside the rim */
-#bottombar .dock-glass::after, #dockSearch .ds-glass::after, #dockBack .ds-glass::after{
+#bottombar .dock-glass::after, #dockSearch .ds-glass::after, #searchTop .ds-glass::after{
   content:""; position:absolute; inset:1.3px; border-radius:inherit; pointer-events:none;
   box-shadow:inset 0 1.5px 1.5px var(--dk-spec), inset 0 -1px 2px rgba(255,255,255,.12);
 }
 
-/* ---- the round search ---- */
-#dockSearch{ position:absolute; right:0; top:0; width:var(--dk-h); height:var(--dk-h); border-radius:999px; z-index:3; isolation:isolate;
-  transition:width .5s cubic-bezier(.2,.9,.25,1); -webkit-tap-highlight-color:transparent; }
-#dockSearch .search-wrap{ position:absolute; inset:0; z-index:1; width:auto; height:auto; min-width:0; max-width:none; margin:0;
-  display:flex; align-items:center; gap:11px; padding:0 14px 0 calc((var(--dk-h) - 22px) / 2);
+/* ---- the round search button: stays at the bottom, magnifier <-> cross ---- */
+#dockSearch{ position:absolute; right:0; top:0; width:var(--dk-h); height:var(--dk-h); z-index:3; isolation:isolate; display:block;
+  padding:0; border:0; border-radius:999px; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1); }
+#dockSearch:active{ transform:scale(.93); }
+#dockSearch .ds-glass{ display:block; }
+#dockSearch .ds-i{ position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; z-index:1; pointer-events:none;
+  stroke:var(--ink); stroke-width:2.1; transition:opacity .2s ease, transform .42s cubic-bezier(.3,1.4,.5,1); }
+#dockSearch .ds-i.x{ opacity:0; transform:rotate(-80deg) scale(.5); }
+#dockRow.searching #dockSearch .ds-i.s{ opacity:0; transform:rotate(80deg) scale(.5); }
+#dockRow.searching #dockSearch .ds-i.x{ opacity:1; transform:none; }
+
+/* ---- the search bar: drops in from the TOP of the screen (below the notch / status bar) ---- */
+#searchTop{ position:fixed; left:0; right:0; margin:0 auto; z-index:110; height:52px; width:min(calc(100% - 28px), 560px);
+  top:calc(var(--vvt, 0px) + env(safe-area-inset-top) + 8px); border-radius:999px; isolation:isolate;
+  opacity:0; transform:translateY(calc(-100% - 36px)) scale(.97); pointer-events:none;
+  transition:opacity .22s ease, transform .5s cubic-bezier(.2,.9,.25,1); }
+#searchTop.open{ opacity:1; transform:none; pointer-events:auto; }
+#searchTop .ds-glass{ display:block; background:var(--st-fill); }
+#searchTop .search-wrap{ position:absolute; inset:0; z-index:1; width:auto; height:auto; min-width:0; max-width:none; margin:0;
+  display:flex; align-items:center; gap:11px; padding:0 12px 0 20px;
   background:none; border:0; border-radius:999px; box-shadow:none; overflow:hidden; -webkit-backdrop-filter:none; backdrop-filter:none; }
-#dockSearch .search-wrap:focus-within{ background:none; box-shadow:none; border:0; }
-#dockSearch .search-wrap > svg{ width:22px; height:22px; flex:none; opacity:.92; stroke:var(--ink); stroke-width:2; }
-#dockSearch .search-wrap input{ flex:1 1 auto; min-width:2px; width:auto; height:100%; padding:0; border:0; outline:0; background:none;
-  font:500 16px/1 'Archivo', sans-serif; color:var(--ink); opacity:0; transition:opacity .2s ease; -webkit-appearance:none; appearance:none; }
-#dockSearch .search-wrap input::placeholder{ color:var(--muted); }
-#dockSearch .search-x{ width:28px; height:28px; background:var(--fill-3); }
-#dockSearchBtn{ position:absolute; inset:0; z-index:2; border:0; padding:0; background:none; border-radius:999px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#searchTop .search-wrap:focus-within{ background:none; box-shadow:none; border:0; }
+#searchTop .search-wrap > svg{ width:20px; height:20px; flex:none; opacity:.85; stroke:var(--ink); stroke-width:2.1; }
+#searchTop .search-wrap input{ flex:1 1 auto; min-width:2px; width:auto; height:100%; padding:0; border:0; outline:0; background:none;
+  font:500 16px/1 'Archivo', sans-serif; color:var(--ink); -webkit-appearance:none; appearance:none; }
+#searchTop .search-wrap input::placeholder{ color:var(--muted); }
+#searchTop .search-x{ width:28px; height:28px; background:var(--fill-3); }
 
-/* ---- the back circle (only while searching) ---- */
-#dockBack{ position:absolute; left:0; top:0; width:var(--dk-h); height:var(--dk-h); z-index:3; border:0; padding:0; border-radius:999px; background:none;
-  display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transform:scale(.6); pointer-events:none; isolation:isolate;
-  transition:opacity .22s ease, transform .45s cubic-bezier(.3,1.4,.5,1); -webkit-tap-highlight-color:transparent; }
-#dockBack svg{ position:relative; z-index:1; width:22px; height:22px; fill:none; stroke:var(--ink); stroke-width:2.2; }
-
-/* ---- searching: the pill steps back, the round search opens into a field, the back circle appears ---- */
+/* ---- searching: the bar takes the header's place, the pill steps back, only the round button stays (as a cross) ---- */
+#topbar, #themeCord{ transition:opacity .25s ease, transform .4s cubic-bezier(.2,.9,.25,1); }
+body.is-searching #topbar{ opacity:0; transform:translateY(-14px); pointer-events:none; }
+body.is-searching #themeCord{ opacity:0 !important; pointer-events:none; }
 #dockRow.searching #bottombar{ opacity:0; transform:scale(.9); pointer-events:none; }
-#dockRow.searching #dockSearch{ width:calc(100% - var(--dk-h) - 8px); }
-#dockRow.searching #dockSearch .search-wrap input{ opacity:1; transition-delay:.16s; }
-#dockRow.searching #dockSearchBtn{ display:none; }
-#dockRow.searching #dockBack{ opacity:1; transform:none; pointer-events:auto; transition-delay:.06s; }
-html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar, html[data-motion="reduced"] #dockBack{ transition-duration:.01s; transition-delay:0s; }
+html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar, html[data-motion="reduced"] #searchTop,
+html[data-motion="reduced"] #dockSearch .ds-i, html[data-motion="reduced"] #topbar{ transition-duration:.01s; transition-delay:0s; }
+
+/* =========================================================
+   FULL SCREEN — the app runs edge to edge; nothing sits under the notch / status bar / home bar
+   ========================================================= */
+html{ background:var(--paper); }
+/* iOS draws the status bar symbols white when the page is drawn behind it, so a soft dark fade sits under them on light pages */
+html.is-app.has-inset::before{ content:""; position:fixed; left:0; right:0; top:0; height:calc(env(safe-area-inset-top) + 10px); z-index:99990; pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.40) calc(100% - 16px), rgba(0,0,0,0) 100%); }
+html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.28) calc(100% - 16px), rgba(0,0,0,0) 100%); }
+/* side menu */
+#drawer{ padding:calc(26px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom)); }
+/* photo viewer */
+.lightbox-close{ top:calc(16px + env(safe-area-inset-top)); right:max(20px, env(safe-area-inset-right)); }
+.lightbox-dots{ bottom:calc(18px + env(safe-area-inset-bottom)); }
 
 </style>
 
@@ -2090,14 +2117,31 @@ html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar,
   ];
   let products = [];
 
+  function cdnImg(u, w){
+    try{
+      if(typeof u !== 'string') return u;
+      const m = u.match(/^(https:\/\/res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(.+)$/);
+      if(!m) return u;
+      if(/^[a-z]{1,3}_[^\/,]+(,[a-z]{1,3}_[^\/,]+)*$/i.test(m[2].split('/')[0])) return u;   // already transformed
+      return m[1] + 'f_auto,q_auto,w_' + w + ',c_limit/' + m[2];
+    }catch(e){ return u; }
+  }
+  // if a resized photo ever fails to load (e.g. strict transformations on the account) fall back to the original file once
+  document.addEventListener('error', function(e){
+    const im = e.target;
+    if(!im || im.tagName !== 'IMG' || im.__cdnTried) return;
+    const u = im.getAttribute('src') || '';
+    if(!/\/image\/upload\/f_auto,q_auto,w_\d+,c_limit\//.test(u)) return;
+    im.__cdnTried = true; im.src = u.replace(/\/upload\/f_auto,q_auto,w_\d+,c_limit\//, '/upload/');
+  }, true);
   function productImg(p, w, h){
-    if(p.images && p.images.length) return p.images[0];
-    if(p.imageUrl) return p.imageUrl;
+    if(p.images && p.images.length) return cdnImg(p.images[0], Math.max(240, (w||400)*2));
+    if(p.imageUrl) return cdnImg(p.imageUrl, Math.max(240, (w||400)*2));
     return `https://picsum.photos/seed/${p.seed}/${w}/${h}`;
   }
   function productImages(p){
-    if(p.images && p.images.length) return p.images;
-    if(p.imageUrl) return [p.imageUrl];
+    if(p.images && p.images.length) return p.images.map(u=>cdnImg(u, 1200));
+    if(p.imageUrl) return [cdnImg(p.imageUrl, 1200)];
     return [`https://picsum.photos/seed/${p.seed}/500/625`];
   }
   function starRating(rating){
@@ -2224,7 +2268,7 @@ html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar,
     } else {
       list.innerHTML = cartItems.map((p,i)=>`
         <div class="cart-item">
-          <img src="${p.imageUrl ? p.imageUrl : 'https://picsum.photos/seed/'+p.seed+'/100/120'}" alt="${p.name}">
+          <img src="${p.imageUrl ? cdnImg(p.imageUrl, 240) : 'https://picsum.photos/seed/'+p.seed+'/100/120'}" alt="${p.name}">
           <div class="ci-info">
             <div class="ci-name">${p.name}</div>
             <div class="ci-price">Size ${p.size} · Qty ${p.qty} · ₹${p.price} each</div>
@@ -2428,7 +2472,7 @@ html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar,
     cartItems.push({ name:detailProduct.name, price:unit, seed:detailProduct.seed, size:detailSize, qty:detailQty, imageUrl:detailProduct.imageUrl||'' });
     const fly = cartFly(byId('pdTrack').children[pdActiveIdx], byId('pdAddCart'));
     renderCartSoft(fly);
-    if(fly){ setTimeout(()=> productDetailPage.classList.remove('open'), FLY.leaveAt - 150); setTimeout(()=> cartDrawer.classList.add('open'), FLY.leaveAt + 420); }
+    if(fly){ fxMark(FLY.leaveAt - 150, ()=> productDetailPage.classList.remove('open')); fxMark(FLY.leaveAt + 420, ()=> cartDrawer.classList.add('open')); }
     else { productDetailPage.classList.remove('open'); cartDrawer.classList.add('open'); }
   };
   document.getElementById('pdBuyNow').onclick = ()=>{
@@ -2656,7 +2700,7 @@ html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar,
       if(!doc.exists) return;
       const b = doc.data();
       if(b.imageUrl){
-        document.getElementById('heroBg').style.backgroundImage = `url('${b.imageUrl}')`;
+        (function(u){ const hb = document.getElementById('heroBg'), t = new Image(); hb.style.backgroundImage = `url('${cdnImg(u, 1200)}')`; t.onerror = function(){ hb.style.backgroundImage = `url('${u}')`; }; t.src = cdnImg(u, 1200); })(b.imageUrl);
         document.getElementById('heroBg').classList.add('show');
         document.getElementById('heroSection').classList.add('has-img');
       }
@@ -2689,9 +2733,9 @@ html[data-motion="reduced"] #dockSearch, html[data-motion="reduced"] #bottombar,
   // 2) Email Services > Add a service (connect Gmail or use their default) > copy the Service ID.
   // 3) Email Templates > Create template with a {{code}} and {{to_email}} variable > copy the Template ID.
   // 4) Account > General > copy your Public Key.
-const EMAILJS_PUBLIC_KEY = "mdaEYbeCzs3gt1AA1";
-const EMAILJS_SERVICE_ID = "service_lq3kyqk";
-const EMAILJS_TEMPLATE_ID = "template_932fliw";
+  const EMAILJS_PUBLIC_KEY = "your-public-key";
+  const EMAILJS_SERVICE_ID = "your-service-id";
+  const EMAILJS_TEMPLATE_ID = "your-template-id";
   if(typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'your-public-key'){
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
@@ -4743,7 +4787,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     renderCart();
     if(!defer) return;
     badge.textContent = old;
-    setTimeout(()=>{ badge.textContent = String(cartQty()); bumpCart(); }, FLY.badgeAt);
+    fxMark(FLY.badgeAt, ()=>{ badge.textContent = String(cartQty()); bumpCart(); });
   }
   function popAdd(btn){
     if(btn && btn.animate && motionOn()) btn.animate([{ transform:'scale(.78)' }, { transform:'scale(1.18)' }, { transform:'scale(1)' }], { duration:360, easing:'cubic-bezier(.3,1.5,.5,1)' });
@@ -4752,15 +4796,16 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   // =========================================================
   // FX — add-to-cart (a cart) and Buy (a NXTSOUL paper bag): one shared show.
   // The vessel rises from the bottom, the product flies in, the vessel leaves.
-  // Only transform / opacity are animated, the art is plain SVG + CSS (no filters, no backdrop blur) and the
-  // photos are decoded BEFORE the show starts — that is what keeps it smooth on phones.
+  // Only transform / opacity move, the art is plain SVG + CSS (no filters, no backdrop blur), and everything runs on ONE clock.
   // =========================================================
-  let fxBusy = false, bgBypass = false;
+  let fxBusy = false, bgBypass = false, fxCur = null;
   const FX = { rise:780, fly0:640, fly:800, gap:230, hold:380, leave:720, dim:320 };
   // add-to-cart callers use these to time the badge / page changes
   const FLY = { leaveAt: FX.fly0 + FX.fly + FX.hold };
   FLY.badgeAt = FLY.leaveAt + 360;
   FLY.total = FLY.leaveAt + FX.leave + 100;
+  // run something on the show's own clock (ms after it starts); with no show running it just runs now
+  function fxMark(ms, fn){ if(fxCur) fxCur.marks.push({ at:ms, fn, done:false }); else fn(); }
 
   // ---- art -------------------------------------------------------------
   const FX_INK = 'currentColor', FX_LIME = '#c6ff3d';      // the cart takes its colour from .fx-v (dark in light mode, light in dark mode)
@@ -4833,6 +4878,36 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(im.decode) im.decode().then(fin, fin); else if(im.complete) fin(); else { im.onload = fin; im.onerror = fin; }
   });
 
+  // ---- ONE clock for the whole show ------------------------------------------------------------
+  // Everything on screen (cart / bag, the product, the dim, the page changes) is computed from a single game-time `t`
+  // that moves forward a few ms per frame — never more than 34 ms at once. So nothing can drift apart or get cut in the
+  // middle, even when a phone is busy: a slow phone just plays the same show a little slower.
+  const fxBez = (x1, y1, x2, y2)=>{
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = s=> ((ax * s + bx) * s + cx) * s, Y = s=> ((ay * s + by) * s + cy) * s, dX = s=> (3 * ax * s + 2 * bx) * s + cx;
+    return x=>{
+      if(x <= 0) return 0; if(x >= 1) return 1;
+      let s = x;
+      for(let i = 0; i < 8; i++){ const e = X(s) - x; if(Math.abs(e) < 1e-5) return Y(s); const d = dX(s); if(Math.abs(d) < 1e-6) break; s -= e / d; }
+      let lo = 0, hi = 1; s = x;
+      for(let i = 0; i < 24; i++){ const e = X(s); if(Math.abs(e - x) < 1e-5) break; if(e < x) lo = s; else hi = s; s = (lo + hi) / 2; }
+      return Y(s);
+    };
+  };
+  const FE = { lin:x=>x, out:fxBez(.17, .84, .3, 1), io:fxBez(.4, 0, .3, 1), eo:fxBez(0, 0, .58, 1), eio:fxBez(.42, 0, .58, 1), ei:fxBez(.42, 0, 1, 1),
+    gA:fxBez(.34, 0, .2, 1), gB:fxBez(.5, .02, .92, .5), gC:fxBez(.2, .7, .3, 1), lA:fxBez(.4, 0, .6, 1), lB:fxBez(.5, 0, .9, .55), lC:fxBez(.5, 0, .9, .4), wh:fxBez(.4, 0, .9, .6) };
+  // frames: [[offset, [numbers], easing-to-next], …]  →  numbers at u (0..1)
+  function fxKF(u, fr){
+    if(u <= fr[0][0]) return fr[0][1];
+    for(let i = 1; i < fr.length; i++){
+      if(u <= fr[i][0]){
+        const a = fr[i - 1], b = fr[i], span = b[0] - a[0], k = span > 0 ? (u - a[0]) / span : 1, e = (a[2] || FE.lin)(k);
+        return a[1].map((v, j)=> v + (b[1][j] - v) * e);
+      }
+    }
+    return fr[fr.length - 1][1];
+  }
+
   // kind: 'cart' | 'bag' · imgs: the product photos that fly in · hooks.leave(): called when the vessel starts leaving
   function fxRun(kind, imgs, hooks){
     if(fxBusy || !imgs.length) return false;
@@ -4843,7 +4918,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     const ground = Math.min(VH - 20, Math.round(VH * S.ground));
     const cx = VW / 2, ox = cx - S.w * K / 2, oy = ground - S.h * K;       // visual top-left of the vessel at rest
     const toLocal = (x, y)=> [ (x - ox) / K, (y - oy) / K ];
-    const BT = (x, y, rot, sx, sy)=> `translate(${x}px,${y}px) rotate(${rot}deg) scale(${K * sx},${K * sy})`;
+    const T = (x, y, rot, sx, sy)=> `translate(${x}px,${y}px) rotate(${rot}deg) scale(${K * sx},${K * sy})`;
     const Yin = VH - oy + 30;                                              // fully below the screen
     const flyAt = i => FX.fly0 + i * FX.gap, landAt = i => flyAt(i) + FX.fly;
     const leaveAt = landAt(n - 1) + FX.hold, total = leaveAt + FX.leave + 100;
@@ -4852,101 +4927,109 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     const layer = document.createElement('div'); layer.className = 'fx-layer ' + (isBag ? 'bg-layer' : 'cr-layer'); if(isBag) layer.id = 'bagLayer';
     const scrim = document.createElement('div'); scrim.className = 'fx-scrim';
     const v = document.createElement('div'); v.className = 'fx-v';
-    v.style.cssText = `left:${cx - S.w / 2}px;top:${ground - S.h}px;width:${S.w}px;height:${S.h}px;transform:${BT(0, Yin, 0, 1, 1)};`;
+    // first frames: painted on screen at 1% so the phone has the art ready before it moves
+    v.style.cssText = `left:${cx - S.w / 2}px;top:${ground - S.h}px;width:${S.w}px;height:${S.h}px;transform:${T(0, 0, 0, 1, 1)};opacity:.01;`;
     v.innerHTML = '<div class="fx-back">' + art.back + '</div><div class="fx-front">' + art.front + '</div>' + art.extra;
-    const backEl = v.firstChild, frontEl = v.children[1];
+    const frontEl = v.children[1], wheels = Array.from(v.querySelectorAll('.fx-wheel'));
     if(isBag){ const mk = byId('tagMark'); const si = v.querySelector('.bg-seal img'); if(mk && mk.src && si) si.src = mk.src; }
     layer.appendChild(scrim); layer.appendChild(v); document.body.appendChild(layer);
 
-    let closed = false, skipped = false, proceeded = false, t0 = 0, riseAnim = null;
-    const anims = [];
-    const A = (el, frames, o)=>{ const a = el.animate(frames, Object.assign({ fill:'forwards' }, o)); anims.push(a); return a; };
-    const proceed = ()=>{ if(proceeded) return; proceeded = true; try{ hooks.leave && hooks.leave(); }catch(e){ console.error(e); } };
-    const finish = ()=>{ if(closed) return; closed = true; layer.remove(); fxBusy = false; proceed(); };
-
-    // decode every photo first, then start the clock (two frames later so the layers are painted)
-    Promise.all(imgs.map(im => fxDecode(im.currentSrc || im.src))).then(ghosts=>{
-      if(closed) return;
-      requestAnimationFrame(()=> requestAnimationFrame(()=>{
-        if(closed) return;
-        t0 = performance.now();
-        // 0. the page dims
-        A(scrim, [{ opacity:0 }, { opacity:1 }], { duration:FX.dim, easing:'ease-out' });
-        // 1. the vessel rises from the bottom, overshoots a hair and settles
-        riseAnim = A(v, [
-          { transform:BT(0, Yin, -S.tilt, 1, 1), offset:0, easing:'cubic-bezier(.17,.84,.3,1)' },
-          { transform:BT(0, -16, S.tilt * .3, 1, 1), offset:.7, easing:'cubic-bezier(.4,0,.3,1)' },
-          { transform:BT(0, 4, 0, 1.02, .98), offset:.88, easing:'ease-out' },
-          { transform:BT(0, 0, 0, 1, 1), offset:1 }
-        ], { duration:FX.rise });
-        // 2. each product leaves its spot and drops in; the vessel gives a little every time
-        imgs.forEach((img, i)=>{
-          const startFlight = ()=>{
-            if(closed) return;
-            const r = fxSrcRect(img), g = ghosts[i];
-            const GW = S.gw, hh = GW * r.height / r.width;
-            g.className = 'fx-ghost'; g.style.cssText = `width:${GW}px;height:${hh}px;`;
-            const P = (x, y, sc, ro)=> `translate(${x - GW / 2}px,${y - hh / 2}px) rotate(${ro}deg) scale(${sc})`;
-            const [lx, ly] = toLocal(r.left + r.width / 2, r.top + r.height / 2);
-            const s0 = (r.width / K) / GW, sp = i - (n - 1) / 2, sE = S.fw / GW;
-            const ax = S.mx + sp * 24, ay = S.my - 30 - hh / 2, ex = S.fx + sp * 16, ey = S.fy + i * 2;
-            g.style.transform = P(lx, ly, s0, 0);
-            v.insertBefore(g, frontEl);
-            const a = g.animate([
-              { transform:P(lx, ly, s0, 0), offset:0, easing:'cubic-bezier(.34,0,.2,1)' },
-              { transform:P(ax, ay, 1, i % 2 ? 6 : -6), offset:.52, easing:'cubic-bezier(.5,.02,.92,.5)' },
-              { transform:P(ex, ey + 9, sE * 1.05, 2), offset:.9, easing:'cubic-bezier(.2,.7,.3,1)' },
-              { transform:P(ex, ey, sE, 0), offset:1 }
-            ], { duration:FX.fly, fill:'forwards' });
-            anims.push(a);
-            try{ if(riseAnim && riseAnim.startTime != null) a.startTime = riseAnim.startTime + flyAt(i); }catch(e){}
-            // the photo it came from dims while its twin is away
-            const pOp = img.style.opacity, pTr = img.style.transition;
-            img.style.transition = 'opacity .35s ease'; img.style.opacity = '.25';
-            setTimeout(()=>{ img.style.opacity = pOp; setTimeout(()=>{ img.style.transition = pTr; }, 420); }, FX.fly + 120);
-          };
-          setTimeout(startFlight, Math.max(0, flyAt(i) - (performance.now() - t0) - 20));
-          A(v, [
-            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'ease-out' },
-            { transform:BT(0, 3, i % 2 ? -.4 : .4, 1.03, .965), offset:.38, easing:'ease-in-out' },
-            { transform:BT(0, 0, 0, 1, 1), offset:1 }
-          ], { delay:landAt(i) - 70, duration:270 });
-        });
-        // 3. it leaves — the cart rolls off to the right, the bag is picked up by its handle
-        if(isBag){
-          const UP = -(ground + 100 * K);
-          A(v, [
-            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'ease-out' },
-            { transform:BT(0, 9, 0, 1.03, .955), offset:.15, easing:'cubic-bezier(.5,0,.9,.4)' },
-            { transform:BT(0, UP, 4, 1, 1), offset:1 }
-          ], { delay:leaveAt, duration:FX.leave });
-        } else {
-          const OUT = VW - ox + 50;
-          A(v, [
-            { transform:BT(0, 0, 0, 1, 1), offset:0, easing:'cubic-bezier(.4,0,.6,1)' },
-            { transform:BT(-14, 0, 0, 1, 1), offset:.2, easing:'cubic-bezier(.5,0,.9,.55)' },
-            { transform:BT(OUT, -6, 0, 1, 1), offset:1 }
-          ], { delay:leaveAt, duration:FX.leave });
-          v.querySelectorAll('.fx-wheel').forEach(w => A(w, [{ transform:'rotate(0deg)' }, { transform:'rotate(' + Math.round(OUT / 12 * 57.3) + 'deg)' }], { delay:leaveAt, duration:FX.leave, easing:'cubic-bezier(.4,0,.9,.6)' }));
-        }
-        A(scrim, [{ opacity:1 }, { opacity:0 }], { delay:leaveAt + 160, duration:440, easing:'ease-in' });
-        setTimeout(()=>{ if(!skipped) proceed(); }, leaveAt + 40);
-        setTimeout(finish, total);
-      }));
+    // the pieces that fly in (children of the vessel, so they ride along with every bump and the exit)
+    const OUT = VW - ox + 50, UP = -(ground + 100 * K);
+    const ready = imgs.map(()=> false);
+    const G = imgs.map((img, i)=>{
+      const r = fxSrcRect(img), GW = S.gw, hh = GW * r.height / r.width;
+      const [lx, ly] = toLocal(r.left + r.width / 2, r.top + r.height / 2);
+      const s0 = (r.width / K) / GW, sp = i - (n - 1) / 2, sE = S.fw / GW;
+      const ax = S.mx + sp * 24, ay = S.my - 30 - hh / 2, ex = S.fx + sp * 16, ey = S.fy + i * 2;
+      const P = (x, y, sc, ro)=> `translate(${x - GW / 2}px,${y - hh / 2}px) rotate(${ro}deg) scale(${sc})`;
+      const el = new Image(); el.alt = ''; el.decoding = 'async'; el.className = 'fx-ghost';
+      el.style.cssText = `width:${GW}px;height:${hh}px;opacity:.01;transform:${P(lx, ly, s0, 0)};`;
+      el.src = img.currentSrc || img.src;
+      const ok = ()=>{ ready[i] = true; };
+      if(el.decode) el.decode().then(ok, ok); else if(el.complete) ok(); else { el.onload = ok; el.onerror = ok; }
+      setTimeout(ok, 700);
+      v.insertBefore(el, frontEl);
+      const fr = [
+        [0, [lx, ly, s0, 0], FE.gA],
+        [.52, [ax, ay, 1, i % 2 ? 6 : -6], FE.gB],
+        [.9, [ex, ey + 9, sE * 1.05, 2], FE.gC],
+        [1, [ex, ey, sE, 0]]
+      ];
+      return { el, fr, P, start:P(lx, ly, s0, 0), end:P(ex, ey, sE, 0), pOp:img.style.opacity, pTr:img.style.transition, op0:parseFloat(getComputedStyle(img).opacity) || 1, img };
     });
+
+    const RISE = [[0, [0, Yin, -S.tilt, 1, 1], FE.out], [.7, [0, -16, S.tilt * .3, 1, 1], FE.io], [.88, [0, 4, 0, 1.02, .98], FE.eo], [1, [0, 0, 0, 1, 1]]];
+    const REST = [0, 0, 0, 1, 1];
+    const BUMP = i => [[0, [0, 0, 0, 1, 1], FE.eo], [.38, [0, 3, i % 2 ? -.4 : .4, 1.03, .965], FE.eio], [1, [0, 0, 0, 1, 1]]];
+    const LEAVE = isBag
+      ? [[0, [0, 0, 0, 1, 1], FE.eo], [.15, [0, 9, 0, 1.03, .955], FE.lC], [1, [0, UP, 4, 1, 1]]]
+      : [[0, [0, 0, 0, 1, 1], FE.lA], [.2, [-14, 0, 0, 1, 1], FE.lB], [1, [OUT, -6, 0, 1, 1]]];
+
+    let closed = false, proceeded = false, skipAt = 0, ticks = 0, last = 0, t = 0, waited = 0, raf = 0;
+    const cur = { marks:[], hold:false, kind, render:null };
+    fxCur = cur;
+    const proceed = ()=>{ if(proceeded) return; proceeded = true; try{ hooks.leave && hooks.leave(); }catch(e){ console.error(e); } };
+    const runMarks = all=>{ for(const m of cur.marks){ if(!m.done && (all || t >= m.at)){ m.done = true; try{ m.fn(); }catch(e){ console.error(e); } } } };
+
+    // the whole picture at game-time t
+    function render(tt){
+      const sc = tt < FX.dim ? FE.eo(tt / FX.dim) : 1, so = tt > leaveAt + 160 ? Math.min(1, (tt - leaveAt - 160) / 440) : 0;
+      scrim.style.opacity = String(Math.max(0, sc * (1 - FE.ei(so))));
+      let s = REST;
+      if(tt < FX.rise) s = fxKF(tt / FX.rise, RISE);
+      for(let i = 0; i < n; i++){ const b = (tt - (landAt(i) - 70)) / 270; if(b >= 0 && b <= 1) s = fxKF(b, BUMP(i)); }
+      let q = 0;
+      if(tt >= leaveAt){ q = Math.min(1, (tt - leaveAt) / FX.leave); s = fxKF(q, LEAVE); }
+      v.style.transform = T(s[0], s[1], s[2], s[3], s[4]);
+      if(!isBag) wheels.forEach(w=>{ w.style.transform = 'rotate(' + Math.round(OUT / 12 * 57.3 * FE.wh(q)) + 'deg)'; });
+      G.forEach((g, i)=>{
+        const u = (tt - flyAt(i)) / FX.fly;
+        if(u < 0){ g.el.style.opacity = '.01'; g.el.style.transform = g.start; }
+        else if(u >= 1){ g.el.style.opacity = '1'; g.el.style.transform = g.end; }
+        else { const f = fxKF(u, g.fr); g.el.style.opacity = '1'; g.el.style.transform = g.P(f[0], f[1], f[2], f[3]); }
+        // the photo it came from dims while its twin is away
+        const d = tt < flyAt(i) ? 0 : tt < flyAt(i) + 200 ? FE.eo((tt - flyAt(i)) / 200) : tt < landAt(i) + 120 ? 1 : 1 - FE.eo(Math.min(1, (tt - landAt(i) - 120) / 300));
+        g.img.style.transition = 'none'; g.img.style.opacity = String(g.op0 + (.25 - g.op0) * d);
+      });
+    }
+    cur.render = render;
+
+    const finish = ()=>{
+      if(closed) return; closed = true;
+      cancelAnimationFrame(raf); clearTimeout(wd);
+      G.forEach(g=>{ g.img.style.opacity = g.pOp; g.img.style.transition = g.pTr; });
+      layer.remove(); fxBusy = false; fxCur = null;
+      proceed(); runMarks(true);              // the page changes always happen, even if the show was cut short
+    };
+    const wd = setTimeout(finish, total + 6000);
+
+    function frame(now){
+      if(closed) return;
+      raf = requestAnimationFrame(frame);
+      if(cur.hold) return;
+      ticks++;
+      const dt = last ? Math.min(now - last, 34) : 0; last = now;
+      if(skipAt){ const k = (now - skipAt) / 240; layer.style.opacity = String(Math.max(0, 1 - k)); if(k >= 1) finish(); return; }
+      if(ticks < 3) return;                                                // paint the art first
+      if(ticks === 3){ v.style.opacity = '1'; render(0); return; }
+      let step = dt;
+      let lim = Infinity; for(let i = 0; i < n; i++) if(!ready[i]) lim = Math.min(lim, flyAt(i) - 40);
+      if(t + step > lim && waited < 700){ const stop = Math.max(0, lim - t); waited += step - stop; step = stop; }   // wait (briefly) for a photo that is still decoding
+      t += step;
+      render(t);
+      if(!proceeded && t >= leaveAt + 40) proceed();
+      runMarks(false);
+      if(t >= total) finish();
+    }
+    raf = requestAnimationFrame(frame);
+    setTimeout(()=>{ if(!closed && ticks === 0) finish(); }, 1500);        // the screen never ticked (page hidden): just carry on
 
     // the bag blocks the page: tap anywhere to skip the show
     if(isBag){
       layer.addEventListener('touchmove', e => e.preventDefault(), { passive:false });
-      layer.addEventListener('click', ()=>{
-        if(skipped || closed) return; skipped = true;
-        proceed();
-        anims.forEach(a => { try{ a.pause(); }catch(e){} });
-        const f = layer.animate([{ opacity:1 }, { opacity:0 }], { duration:240, fill:'forwards', easing:'ease-in' });
-        f.onfinish = finish; setTimeout(finish, 420);
-      });
+      layer.addEventListener('click', ()=>{ if(skipAt || closed) return; skipAt = performance.now(); proceed(); });
     }
-    setTimeout(()=>{ if(!closed && !t0) finish(); }, 2500);          // safety: never stay stuck if the clock never started
     return true;
   }
 
@@ -4957,7 +5040,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     if(!img) return false;
     const r = img.getBoundingClientRect();
     if(r.width < 10 || r.bottom < 0 || r.top > innerHeight) return false;
-    try{ return fxRun('cart', [img]); }catch(e){ console.error(e); fxBusy = false; return false; }
+    try{ return fxRun('cart', [img]); }catch(e){ console.error(e); fxBusy = false; fxCur = null; return false; }
   }
 
   // ---- Buy: the bag rises, the piece(s) fly in, the bag is carried away and checkout opens ----
@@ -4974,18 +5057,20 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     imgs = imgs.filter(Boolean).slice(0, 3);
     if(!imgs.length) return;
     let started = false;
-    try{ started = fxRun('bag', imgs, { leave(){ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } } }); }catch(err){ console.error(err); fxBusy = false; }
+    try{ started = fxRun('bag', imgs, { leave(){ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } } }); }catch(err){ console.error(err); fxBusy = false; fxCur = null; }
     if(started){ e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
 
   // =========================================================
-  // DOCK — one glass pill (Home / Products / Orders / Profile) + a round glass search that opens into a field
+  // DOCK — one glass pill (Home / Products / Orders / Profile) + a round glass search button.
+  // The button stays at the bottom; tapping it drops a search bar in from the TOP of the screen.
   // =========================================================
   (function(){
     const pill = byId('bottombar'), wrap = document.querySelector('.search-wrap'), inp = byId('searchInput');
     if(!pill || !wrap || !inp) return;
+    const host = pill.parentNode;
     const row = document.createElement('div'); row.id = 'dockRow';
-    pill.parentNode.insertBefore(row, pill); row.appendChild(pill);
+    host.insertBefore(row, pill); row.appendChild(pill);
 
     // the last tab is the profile
     const prof = pill.querySelector('.nav-item[data-page="settings"]');
@@ -4994,44 +5079,81 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       const s = prof.querySelector('svg'); if(s) s.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>';
     }
 
-    // the round search: the existing search field lives inside it (same ids, same handlers)
-    const ds = document.createElement('div'); ds.id = 'dockSearch';
-    ds.innerHTML = '<div class="ds-glass"></div>';
-    ds.appendChild(wrap);
-    const openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.id = 'dockSearchBtn'; openBtn.setAttribute('aria-label', 'Search products');
-    ds.appendChild(openBtn);
-    const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.id = 'dockBack'; backBtn.setAttribute('aria-label', 'Close search');
-    backBtn.innerHTML = '<div class="ds-glass"></div><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-    row.appendChild(ds); row.appendChild(backBtn);
+    // the round button (bottom right): magnifier while closed, cross while the bar is open
+    const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'dockSearch';
+    btn.setAttribute('aria-label', 'Search products'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'searchTop');
+    btn.innerHTML = '<span class="ds-glass"></span>' +
+      '<svg class="ds-i s" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+      '<svg class="ds-i x" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    row.appendChild(btn);
 
-    // keep the dock above the keyboard (iOS keeps the layout viewport and only shrinks the visual one)
+    // the search bar (top of the screen): the existing search field lives inside it — same ids, same handlers
+    const top = document.createElement('div'); top.id = 'searchTop'; top.setAttribute('role', 'search');
+    top.innerHTML = '<span class="ds-glass"></span>';
+    top.appendChild(wrap);
+    host.insertBefore(top, row);
+
     const vv = window.visualViewport;
+    let open = false, prevPage = 'home';
+
+    // keep the round button above the keyboard, and the bar inside the visible area (iOS keeps the layout viewport and only shrinks the visual one)
     function syncKb(){
-      if(!row.classList.contains('searching')){ row.style.removeProperty('--kb'); row.classList.remove('kb'); return; }
-      const kb = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+      if(!open){ row.style.removeProperty('--kb'); row.classList.remove('kb'); top.style.removeProperty('--vvt'); return; }
+      const kb  = vv ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+      const vvt = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
       row.style.setProperty('--kb', kb + 'px'); row.classList.toggle('kb', kb > 60);
+      top.style.setProperty('--vvt', vvt + 'px');
     }
     if(vv){ vv.addEventListener('resize', syncKb); vv.addEventListener('scroll', syncKb); }
 
-    let prevPage = 'home';
-    function openSearch(){
-      if(row.classList.contains('searching')) return;
-      prevPage = document.body.dataset.page || 'home';
-      row.classList.add('searching');
-      try{ inp.focus({ preventScroll:true }); }catch(e){ inp.focus(); }
+    function setOpen(on){
+      if(on === open) return;
+      open = on;
+      if(on) prevPage = document.body.dataset.page || 'home';
+      row.classList.toggle('searching', on);
+      top.classList.toggle('open', on);
+      document.body.classList.toggle('is-searching', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Close search' : 'Search products');
       syncKb();
     }
+    function openSearch(){
+      if(open) return;
+      setOpen(true);
+      try{ inp.focus({ preventScroll:true }); }catch(e){ inp.focus(); }     // inside the tap, so the iPhone keyboard comes up
+    }
     function closeSearch(){
-      if(!row.classList.contains('searching')) return;
+      if(!open) return;
       inp.blur();
-      row.classList.remove('searching'); syncKb();
+      setOpen(false);
       if(inp.value){ inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles:true })); }     // shows every product again
       if(prevPage && (document.body.dataset.page || 'home') !== prevPage) goPage(prevPage);       // back where it started
     }
-    openBtn.addEventListener('click', openSearch);
-    backBtn.addEventListener('click', closeSearch);
+    btn.addEventListener('click', ()=>{ open ? closeSearch() : openSearch(); });
     inp.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeSearch(); });
+    top.addEventListener('focusin', ()=>{ if(!open) setOpen(true); });      // tabbing into the field opens the bar too
     window.openDockSearch = openSearch; window.closeDockSearch = closeSearch;
+  })();
+
+  // =========================================================
+  // FULL SCREEN — when the site runs as a Home-Screen app, draw edge to edge and keep everything out of the notch / status bar / home bar
+  // =========================================================
+  (function(){
+    const de = document.documentElement;
+    const standalone = (navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if(standalone) de.classList.add('is-app');
+    // measure the real top inset (0 in a normal browser tab, ~47–62 px when the page is drawn behind the status bar)
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top)';
+    document.body.appendChild(probe);
+    function measure(){
+      const t = probe.offsetHeight || 0;
+      de.style.setProperty('--sat', t + 'px');
+      de.classList.toggle('has-inset', standalone && t > 0);
+    }
+    measure();
+    addEventListener('resize', measure); addEventListener('orientationchange', ()=>setTimeout(measure, 350)); addEventListener('pageshow', measure);
+    setTimeout(measure, 600);
   })();
 
 </script>
