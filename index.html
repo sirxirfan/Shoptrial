@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap"></noscript>
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="NXTSOUL — streetwear. Sharp cuts, comfy fabric, zero noise.">
@@ -20,11 +25,9 @@ try{if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mod
 var ua=navigator.userAgent||'';if(/(Chrome|Chromium)\/\d+/.test(ua)&&!/CriOS|FxiOS|EdgiOS|Firefox/.test(ua)){d.className+=' lg-svg';}
 var c=document.querySelector('meta[name="theme-color"]');if(c){c.setAttribute('content',t==='dark'?'#0a0a0a':'#ffffff');}})();</script>
 <title>NXTSOUL</title>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap');
+  
 
   :root{
     /* LIGHT = default. White paper, true-black ink, lime only as a highlighter. */
@@ -1350,74 +1353,99 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
 .bg-word b{ font-weight:800; }
 .bg-tag{ position:absolute; left:50%; bottom:22px; width:34px; height:5px; margin-left:-17px; border-radius:3px; background:#c6ff3d; box-shadow:0 0 0 1px rgba(0,0,0,.08); }
 /* =========================================================
-   THE RAIL — home page: pieces hang from a rod under the banner
+   THE RAIL (home, under the banner). A rack seen at an angle: pieces hang one after another,
+   turn side-on while you slide, swing round to face you when you tap one.
    ========================================================= */
-.rl{ --rl-metal:#1b1b19; --rl-hi:#7b7b76; --rl-wall:rgba(0,0,0,.04);
-  position:relative; width:100vw; margin:0 calc(50% - 50vw) 10px; }
-:root[data-theme="dark"] .rl{ --rl-metal:#c9c9c3; --rl-hi:#f3f3ef; --rl-wall:rgba(255,255,255,.05); }
+.rl{ --rl-metal:#1c1c1a; --rl-hi:#8d8d87; --rl-wall:rgba(0,0,0,.04); position:relative; width:100vw; margin:0 calc(50% - 50vw) 10px; }
+:root[data-theme="dark"] .rl{ --rl-metal:#d2d2cc; --rl-hi:#f6f6f2; --rl-wall:rgba(255,255,255,.07); }
 .rl[hidden]{ display:none; }
 .rl > .section-title{ padding:0 max(16px, calc((100vw - 1180px) / 2 + 24px)); margin-bottom:4px; }
 .rl .rl-all{ font:600 12px/1 'Archivo', sans-serif; color:var(--ink); background:none; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .rl .rl-all:active{ background:var(--fill-2); }
 
-.rl-stage{ --sp:195px; --cw:164px; --ch:205px; position:relative; height:calc(var(--ch) + 96px); margin-top:2px; overflow:hidden;
-  touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:grab; outline:none; -webkit-tap-highlight-color:transparent; }
+.rl-stage{ --sh:372px; --hg:211px; --sp:88px; position:relative; height:var(--sh); margin-top:2px; overflow:hidden;
+  touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:grab; outline:none; -webkit-tap-highlight-color:transparent; contain:layout paint; }
 .rl-stage.drag{ cursor:grabbing; }
 .rl-stage:focus-visible{ box-shadow:inset 0 0 0 2px var(--hl); }
-.rl-stage::before{ content:""; position:absolute; inset:0; background:radial-gradient(ellipse 72% 62% at 50% 44%, var(--rl-wall), transparent 74%); pointer-events:none; }
+.rl-stage::before{ content:""; position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 50% 46%, var(--rl-wall), transparent 72%); pointer-events:none; }
 
-/* the rod, full width, with wall mounts at both ends */
-.rl-rod{ position:absolute; left:0; right:0; top:20px; height:5px; z-index:0; border-radius:3px;
-  background:linear-gradient(180deg, var(--rl-hi) 0, var(--rl-metal) 40%, var(--rl-metal) 64%, rgba(0,0,0,.4) 100%); box-shadow:0 8px 12px -6px rgba(0,0,0,.38); }
-.rl-cap{ position:absolute; top:-8px; width:11px; height:21px; background:linear-gradient(90deg, var(--rl-hi), var(--rl-metal) 55%, #000); }
-.rl-cap.l{ left:0; border-radius:0 5px 5px 0; } .rl-cap.r{ right:0; border-radius:5px 0 0 5px; }
+/* the rod: thin, metal, bolted to the wall at both ends */
+.rl-rod{ position:absolute; left:0; right:0; top:18px; height:4px; z-index:0; border-radius:2px;
+  background:linear-gradient(180deg, var(--rl-hi) 0, var(--rl-metal) 46%, var(--rl-metal) 68%, rgba(0,0,0,.5) 100%); box-shadow:0 7px 10px -6px rgba(0,0,0,.4); }
+.rl-cap{ position:absolute; top:-7px; width:9px; height:18px; background:linear-gradient(90deg, var(--rl-hi), var(--rl-metal) 60%, #000); }
+.rl-cap.l{ left:0; border-radius:0 4px 4px 0; } .rl-cap.r{ right:0; border-radius:4px 0 0 4px; transform:scaleX(-1); }
 
-/* every piece hangs from the rod's centre line; perspective gives the depth */
-.rl-track{ position:absolute; left:50%; top:22px; width:0; height:0; perspective:900px; perspective-origin:0 150px; }
-.rl-item{ position:absolute; left:0; top:0; width:var(--cw); margin-left:calc(var(--cw) / -2); transform-origin:50% 0;
-  will-change:transform, opacity; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
-.rl-sw{ position:relative; transform-origin:50% 0; will-change:transform; }
-.rl-hook{ position:absolute; left:50%; top:-9px; width:26px; height:46px; margin-left:-13px; color:var(--rl-metal); z-index:2; overflow:visible; pointer-events:none; }
-.rl-bar{ position:absolute; left:6%; right:6%; top:35px; height:4px; border-radius:3px; background:var(--rl-metal); z-index:2; }
-.rl-clip{ position:absolute; top:-2px; width:13px; height:25px; border-radius:3px 3px 6px 6px; background:linear-gradient(90deg, var(--rl-hi), var(--rl-metal) 62%); box-shadow:0 2px 4px rgba(0,0,0,.3); }
-.rl-clip.l{ left:7px; } .rl-clip.r{ right:7px; }
-.rl-photo{ position:relative; margin-top:47px; border-radius:6px; overflow:hidden; background:var(--img-bg);
-  box-shadow:0 1px 0 rgba(0,0,0,.05), 0 18px 24px -14px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.12); }
-:root[data-theme="dark"] .rl-photo{ box-shadow:0 0 0 1px rgba(255,255,255,.07), 0 18px 26px -12px rgba(0,0,0,.9); }
-.rl-photo .img-wrap{ position:relative; width:100%; aspect-ratio:4/5; overflow:hidden; background:var(--img-bg); }
-.rl-photo img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; user-select:none; }
+/* every piece hangs from the rod's centre line */
+.rl-track{ position:absolute; left:50%; top:20px; width:0; height:0; z-index:1; }
+.rl-item{ position:absolute; left:0; top:0; width:var(--w, 180px); height:calc(var(--h, 211px) + 40px); margin-left:calc(var(--w, 180px) / -2); transform-origin:50% 0; will-change:transform, opacity; }
+.rl-sw{ position:absolute; inset:0; transform-origin:50% 0; }
+.rl-yaw{ position:absolute; inset:0; transform-origin:50% 0; will-change:transform; }
+.rl-hanger{ position:absolute; left:50%; top:-14px; height:74px; overflow:visible; pointer-events:none; color:var(--rl-metal); }
+.rl-photo{ position:absolute; left:0; top:30px; width:100%; height:var(--h, 211px); z-index:1; }
+.rl-photo .img-wrap{ position:relative; width:100%; height:100%; background:transparent; }
+.rl-photo img{ width:100%; height:100%; object-fit:contain; object-position:50% 0; display:block; pointer-events:none; -webkit-user-drag:none; user-select:none; }
+.rl-item.cut .rl-hanger{ z-index:0; }
+.rl-item.cut .rl-photo img{ filter:drop-shadow(0 12px 9px rgba(0,0,0,.2)); }
+:root[data-theme="dark"] .rl-item.cut .rl-photo img{ filter:drop-shadow(0 10px 14px rgba(0,0,0,.65)); }
+/* a photo without a cut-out hangs as a framed print, held by two clips */
+.rl-item.panel .rl-hanger{ z-index:2; }
+.rl-item.panel .rl-photo{ top:38px; border-radius:6px; overflow:hidden; background:var(--img-bg);
+  box-shadow:0 1px 0 rgba(0,0,0,.05), 0 16px 22px -12px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.12); }
+:root[data-theme="dark"] .rl-item.panel .rl-photo{ box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 16px 24px -10px rgba(0,0,0,.9); }
+.rl-item.panel .rl-photo img{ object-fit:cover; object-position:50% 50%; }
 .rl-item.oos .rl-photo img{ opacity:.45; }
-.rl-badge{ position:absolute; left:8px; bottom:8px; z-index:1; background:var(--hl); color:#000; font:700 9.5px/1 'Archivo', sans-serif; padding:5px 8px; border-radius:999px; letter-spacing:.03em; }
-.rl-badge.sold{ background:#222220; color:#fff; }
+.rl-badge{ position:absolute; left:8px; bottom:8px; z-index:1; background:#222220; color:#fff; font:700 9.5px/1 'Archivo', sans-serif; padding:5px 8px; border-radius:999px; letter-spacing:.03em; }
 
-/* the hang tag: its own little pendulum, tap it for the details card */
-.rl-tagw{ position:absolute; left:calc(100% - 5px); top:57px; width:0; height:0; z-index:3; transform-origin:0 0; will-change:transform; }
-.rl-str{ position:absolute; left:-.75px; top:0; width:1.5px; height:21px; background:var(--rl-metal); border-radius:1px; }
-.rl-tag{ position:absolute; left:-16px; top:19px; width:32px; height:64px; padding:0 0 8px; border:0; border-radius:6px; background:#0d0d0c; color:#fff; cursor:pointer;
+/* the hang tag, only while a piece is in front of you */
+.rl-tagw{ position:absolute; left:calc(50% + 12px); top:25px; width:0; height:0; z-index:3; transform-origin:0 0; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+.rl.focus:not(.moving) .rl-item.cur .rl-tagw{ opacity:1; }
+.rl-str{ position:absolute; left:-.75px; top:0; width:1.5px; height:18px; background:var(--rl-metal); border-radius:1px; }
+.rl-tag{ position:absolute; left:-14px; top:16px; width:28px; height:58px; padding:0 0 7px; border:0; border-radius:6px; background:#0d0d0c; color:#fff; cursor:pointer; pointer-events:none;
   display:flex; align-items:flex-end; justify-content:center; box-shadow:0 8px 14px rgba(0,0,0,.3); -webkit-tap-highlight-color:transparent; }
+.rl.focus:not(.moving) .rl-item.cur .rl-tag{ pointer-events:auto; }
 :root[data-theme="dark"] .rl-tag{ box-shadow:0 0 0 1px rgba(255,255,255,.22), 0 8px 14px rgba(0,0,0,.6); }
-.rl-tag::after{ content:""; position:absolute; inset:3px; border:1px dashed rgba(198,255,61,.6); border-radius:4px; pointer-events:none; }
-.rl-hole{ position:absolute; left:50%; top:7px; width:7px; height:7px; margin-left:-3.5px; border-radius:50%; background:var(--paper); box-shadow:0 0 0 1.5px rgba(255,255,255,.28); }
-.rl-tag span{ writing-mode:vertical-rl; transform:rotate(180deg); font:600 10.5px/1 'Space Mono', monospace; letter-spacing:.06em; white-space:nowrap; }
+.rl-tag::after{ content:""; position:absolute; inset:3px; border:1px dashed rgba(255,255,255,.4); border-radius:4px; pointer-events:none; }
+.rl-hole{ position:absolute; left:50%; top:6px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--paper); box-shadow:0 0 0 1.5px rgba(255,255,255,.28); }
+.rl-tag span{ writing-mode:vertical-rl; transform:rotate(180deg); font:600 10px/1 'Space Mono', monospace; letter-spacing:.06em; white-space:nowrap; }
 
 /* loading skeleton */
-.rl-item.sk .rl-photo{ box-shadow:none; background:var(--fill-2); }
-.rl-item.sk .rl-bar{ opacity:.35; }
+.rl-item.sk{ --w:150px; --h:190px; transform:translate3d(calc(var(--k) * var(--sp)), 0, 0); }
+.rl-item.sk .rl-yaw{ transform:perspective(820px) rotateY(58deg); }
+.rl-item.sk .rl-photo{ top:38px; border-radius:6px; background:var(--fill-2); opacity:.7; }
 
-.rl-hint{ text-align:center; padding:0 24px; margin:0 0 14px; font:500 11.5px/1.4 'Archivo', sans-serif; color:var(--muted); transition:opacity .5s ease; }
+/* resting view: the name of the piece in front, small */
+.rl-over{ position:absolute; left:0; right:0; bottom:0; z-index:5; padding:0 max(16px, calc((100vw - 1180px) / 2 + 24px)) 16px; display:flex; align-items:flex-end; justify-content:space-between; gap:14px; pointer-events:none;
+  transition:opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.rl-o-txt{ min-width:0; transition:opacity .22s ease; }
+.rl.moving .rl-o-txt{ opacity:.22; }
+.rl-over h3{ font:800 clamp(22px, 6.6vw, 36px)/.98 'Archivo', sans-serif; font-stretch:125%; letter-spacing:-.035em; max-width:15ch; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.rl-o-price{ margin-top:8px; font:600 14px/1 'Space Mono', monospace; color:var(--muted); min-height:14px; }
+.rl-view{ pointer-events:auto; flex:none; height:40px; padding:0 20px; border-radius:999px; border:1px solid var(--line-2); background:var(--paper); color:var(--ink); font:600 13px/1 'Archivo', sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.rl-view:active{ background:var(--fill-2); }
+.rl.focus .rl-over{ opacity:0; transform:translateY(12px); }
+.rl.focus .rl-view{ pointer-events:none; }
+.rl-close{ position:absolute; right:max(14px, calc((100vw - 1180px) / 2 + 22px)); top:34px; z-index:6; width:38px; height:38px; border-radius:50%; border:1px solid var(--line-2); background:var(--paper); color:var(--ink);
+  display:grid; place-items:center; cursor:pointer; opacity:0; pointer-events:none; transform:scale(.8); transition:opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color:transparent; }
+.rl.focus .rl-close{ opacity:1; pointer-events:auto; transform:none; }
+
+.rl-hint{ text-align:center; padding:0 24px; margin:0 0 10px; font:500 11.5px/1.4 'Archivo', sans-serif; color:var(--muted); transition:opacity .5s ease; }
 .rl.touched .rl-hint{ opacity:0; }
+.rl.focus .rl-hint{ display:none; }
 
-/* the piece in focus */
-.rl-info{ max-width:560px; margin:0 auto; padding:0 16px; }
+/* in front of you: size, price, buy. Hidden while the rail is at rest or sliding. */
+.rl-info{ display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+.rl.focus .rl-info{ grid-template-rows:1fr; opacity:1; }
+.rl.focus.moving .rl-info{ opacity:0; }
+.rl-in{ min-height:0; overflow:hidden; }
+.rl-pad{ max-width:560px; margin:0 auto; padding:6px 16px 12px; }
 .rl-info.sw .rl-cat, .rl-info.sw .rl-name, .rl-info.sw .rl-price, .rl-info.sw .rl-sizes{ animation:rlIn .34s cubic-bezier(.2,.9,.25,1) both; }
 .rl-info.sw .rl-name{ animation-delay:.03s; } .rl-info.sw .rl-price{ animation-delay:.06s; } .rl-info.sw .rl-sizes{ animation-delay:.09s; }
 @keyframes rlIn{ from{ opacity:0; transform:translateY(9px); } to{ opacity:1; transform:none; } }
-.rl-txt{ font-size:clamp(25px, 7.6vw, 33px); display:flex; flex-direction:column; justify-content:flex-end; min-height:calc(2.04em + 66px); }
 .rl-cat{ font:600 11px/1 'Archivo', sans-serif; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; min-height:11px; }
-.rl-name{ font:800 1em/1.02 'Archivo', sans-serif; font-stretch:125%; letter-spacing:-.035em; max-width:14ch; }
+.rl-name{ font:800 clamp(24px, 6.8vw, 30px)/1.02 'Archivo', sans-serif; font-stretch:125%; letter-spacing:-.035em; max-width:16ch; }
 .rl-price{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; font:700 19px/1 'Archivo', sans-serif; min-height:20px; }
 .rl-price .compare-price{ font-size:13px; }
-.rl-sizes{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 14px; min-height:40px; }
+.rl-sizes{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 12px; min-height:40px; }
 .rl-size{ min-width:46px; height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line-2); background:transparent; color:var(--ink); font:600 13px/1 'Archivo', sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .rl-size:active{ transform:scale(.94); }
 .rl-size.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
@@ -1426,12 +1454,14 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
 .rl-info .rl-add{ flex:1.3; border:0; background:var(--ink); color:var(--paper); }
 .rl-info .rl-buy{ flex:1; width:auto; border:1.5px solid var(--ink); background:transparent; color:var(--ink); }
 .rl-info .rl-add:disabled{ flex:1; background:var(--fill-3); color:var(--muted); cursor:not-allowed; }
-.rl-nav{ display:flex; align-items:center; justify-content:space-between; margin:18px 0 4px; }
-.rl-arr{ width:46px; height:46px; border-radius:50%; border:1px solid var(--line-2); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:opacity .2s ease, background .2s ease; }
+.rl-nav{ display:flex; align-items:center; justify-content:space-between; margin:14px 0 2px; }
+.rl-arr{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line-2); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:opacity .2s ease, background .2s ease; }
 .rl-arr:active:not(:disabled){ background:var(--fill-2); }
 .rl-arr:disabled{ opacity:.28; cursor:default; }
+.rl-mid{ display:flex; flex-direction:column; align-items:center; gap:4px; }
 .rl-count{ font:500 13px/1 'Space Mono', monospace; letter-spacing:.08em; color:var(--muted); }
 .rl-count b{ color:var(--ink); font-weight:700; }
+.rl-more{ border:0; background:none; color:var(--ink); font:600 12.5px/1 'Archivo', sans-serif; text-decoration:underline; text-underline-offset:3px; padding:6px 8px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 
 /* the details card: a black stitched tag that drops down on its string */
 .rl-pop{ position:fixed; inset:0; z-index:240; display:none; }
@@ -1444,7 +1474,7 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
 .rl-card::before{ content:""; position:absolute; inset:7px; border:1.5px dashed rgba(255,255,255,.28); border-radius:16px; pointer-events:none; }
 .rl-cs{ position:absolute; left:50%; top:-74px; width:2px; height:74px; margin-left:-1px; background:#8d8d88; }
 .rl-ch{ position:absolute; left:50%; top:12px; width:14px; height:14px; margin-left:-7px; border-radius:50%; border:2px solid #8d8d88; }
-.rl-x{ position:absolute; right:14px; top:14px; width:32px; height:32px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; cursor:pointer; }
+.rl-x{ position:absolute; right:14px; top:14px; width:32px; height:32px; border-radius:50%; border:0; background:rgba(255,255,255,.1); color:#fff; display:grid; place-items:center; cursor:pointer; z-index:2; }
 .rl-card h4{ font:800 24px/1.05 'Archivo', sans-serif; font-stretch:125%; letter-spacing:-.03em; margin:8px 36px 12px 0; }
 .rl-card section{ padding:13px 0 12px; border-top:1px solid rgba(255,255,255,.14); }
 .rl-card h5{ font:700 13px/1.2 'Archivo', sans-serif; color:var(--hl); margin-bottom:6px; }
@@ -1455,6 +1485,7 @@ html[data-motion="reduced"] .fx-layer{ display:none; }
 @keyframes rlUp{ from{ transform:none; } to{ transform:translateY(-110vh) rotate(3deg); } }
 html[data-motion="reduced"] .rl-pop.in .rl-card, html[data-motion="reduced"] .rl-pop.out .rl-card, html[data-motion="reduced"] .rl-info.sw .rl-cat,
 html[data-motion="reduced"] .rl-info.sw .rl-name, html[data-motion="reduced"] .rl-info.sw .rl-price, html[data-motion="reduced"] .rl-info.sw .rl-sizes{ animation:none; }
+html[data-motion="reduced"] .rl-info, html[data-motion="reduced"] .rl-over, html[data-motion="reduced"] .rl-close{ transition:none; }
 
 /* =========================================================
    DOCK — a glass pill (Home / Products / Orders / Profile) + a round glass search beside it.
@@ -1771,16 +1802,21 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
 
       <section class="rl" id="rail" aria-label="Trending now">
         <div class="section-title">Trending now <button type="button" class="rl-all" id="homeCountTag" onclick="goPage('products')">View all</button></div>
-        <div class="rl-stage" id="rlStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Trending pieces. Drag the rail, or use the left and right arrow keys.">
+        <div class="rl-stage" id="rlStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Trending pieces. Drag the rail, or use the left and right arrow keys. Press Enter to look closer.">
           <div class="rl-rod" aria-hidden="true"><i class="rl-cap l"></i><i class="rl-cap r"></i></div>
           <div class="rl-track" id="rlTrack">
-            <div class="rl-item sk" style="transform:translate3d(calc(var(--sp) * -1),0,-90px) scale(.88)"><div class="rl-sw"><div class="rl-bar"></div><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div>
-            <div class="rl-item sk"><div class="rl-sw"><div class="rl-bar"></div><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div>
-            <div class="rl-item sk" style="transform:translate3d(var(--sp),0,-90px) scale(.88)"><div class="rl-sw"><div class="rl-bar"></div><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div>
+            <div class="rl-item sk" style="--k:-1"><div class="rl-sw"><div class="rl-yaw"><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div></div>
+            <div class="rl-item sk" style="--k:0"><div class="rl-sw"><div class="rl-yaw"><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div></div>
+            <div class="rl-item sk" style="--k:1"><div class="rl-sw"><div class="rl-yaw"><div class="rl-photo"><div class="img-wrap sk"></div></div></div></div></div>
           </div>
+          <div class="rl-over" id="rlOver">
+            <div class="rl-o-txt"><h3 id="rlOName"></h3><div class="rl-o-price" id="rlOPrice"></div></div>
+            <button type="button" class="rl-view" id="rlView">View</button>
+          </div>
+          <button type="button" class="rl-close" id="rlClose" aria-label="Back to the rail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
-        <p class="rl-hint" id="rlHint">Drag the rail. Tap a tag for details.</p>
-        <div class="rl-info" id="rlInfo">
+        <p class="rl-hint" id="rlHint">Drag the rail. Tap a piece to look closer.</p>
+        <div class="rl-info" id="rlInfo"><div class="rl-in"><div class="rl-pad">
           <div class="rl-txt">
             <div class="rl-cat" id="rlCat"></div>
             <h3 class="rl-name" id="rlName"></h3>
@@ -1793,10 +1829,10 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
           </div>
           <div class="rl-nav">
             <button type="button" class="rl-arr" id="rlPrev" aria-label="Previous piece"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button>
-            <div class="rl-count" id="rlCount"></div>
+            <div class="rl-mid"><div class="rl-count" id="rlCount"></div><button type="button" class="rl-more" id="rlMore">Full details</button></div>
             <button type="button" class="rl-arr" id="rlNext" aria-label="Next piece"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
           </div>
-        </div>
+        </div></div></div>
       </section>
       <div class="grid" id="homeGrid" hidden></div>
     </section>
@@ -2866,9 +2902,9 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
   // 2) Email Services > Add a service (connect Gmail or use their default) > copy the Service ID.
   // 3) Email Templates > Create template with a {{code}} and {{to_email}} variable > copy the Template ID.
   // 4) Account > General > copy your Public Key.
-const EMAILJS_PUBLIC_KEY = "mdaEYbeCzs3gt1AA1";
-const EMAILJS_SERVICE_ID = "service_lq3kyqk";
-const EMAILJS_TEMPLATE_ID = "template_932fliw";
+  const EMAILJS_PUBLIC_KEY = "your-public-key";
+  const EMAILJS_SERVICE_ID = "your-service-id";
+  const EMAILJS_TEMPLATE_ID = "your-template-id";
   if(typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'your-public-key'){
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
@@ -4063,11 +4099,24 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
   document.getElementById('stepUseLocationBtn').onclick = ()=> useCurrentLocationFor('step');
 
   // ---- pick on map (same reuse pattern) ----
+  let leafletPromise = null;
+  function loadLeaflet(){
+    if(window.L && window.L.map) return Promise.resolve();
+    if(leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((res, rej)=>{
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      js.onload = ()=> res(); js.onerror = ()=>{ leafletPromise = null; rej(new Error('leaflet')); };
+      document.head.appendChild(js);
+    });
+    return leafletPromise;
+  }
+  window.addEventListener('load', ()=>{ setTimeout(()=>{ try{ loadLeaflet().catch(()=>{}); }catch(e){} }, 6000); });
   let leafletMapInstance = null;
   function openMapPickerFor(prefix){
     geoFillTarget = prefix;
     document.getElementById('mapPickerPage').classList.add('open');
-    setTimeout(()=>{
+    loadLeaflet().then(()=>setTimeout(()=>{
       if(!leafletMapInstance){
         leafletMapInstance = L.map('leafletMap').setView([20.5937, 78.9629], 5);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -4081,7 +4130,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
           leafletMapInstance.setView([pos.coords.latitude, pos.coords.longitude], 15);
         }, ()=>{ /* stay on default India view, no error needed here */ });
       }
-    }, 150);
+    }, 150)).catch(()=>{ const pv = document.getElementById('mapAddressPreview'); if(pv) pv.textContent = 'Map could not load - check your connection, or fill the address in manually.'; });
   }
   document.getElementById('pickMapBtn').onclick = ()=> openMapPickerFor('addr');
   document.getElementById('stepPickMapBtn').onclick = ()=> openMapPickerFor('step');
@@ -4708,9 +4757,12 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       const w = byId('welcome'); if(w && w.style.display !== 'none') out.push(w);
       if(loginModal.classList.contains('show')) out.push(loginModal);
       const h = byId('heroSection'), app = byId('app');
-      if(h && app && app.style.display === 'block' && byId('page-home').classList.contains('active')) out.push(h);
+      if(heroSeen && h && app && app.style.display === 'block' && byId('page-home').classList.contains('active')) out.push(h);
       return out;
     };
+    // the hero only drifts while it is on screen (no wasted frames when the person has scrolled down to the rack)
+    let heroSeen = true;
+    try{ const he = byId('heroSection'); if(he && window.IntersectionObserver){ new IntersectionObserver(es=>{ heroSeen = es[es.length - 1].isIntersecting; }).observe(he); } }catch(e){}
     function point(x, y){ st.tx = clamp3((x / innerWidth - .5) * 2, -1, 1); st.ty = clamp3((y / innerHeight - .5) * 2, -1, 1); st.last = performance.now(); }
     addEventListener('pointermove', e=>{ if(e.pointerType === 'touch' && !e.isPrimary) return; point(e.clientX, e.clientY); }, { passive:true });
     addEventListener('deviceorientation', e=>{
@@ -4718,17 +4770,22 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       st.tx = clamp3(e.gamma / 28, -1, 1); st.ty = clamp3((e.beta - 55) / 28, -1, 1); st.last = performance.now();
     }, { passive:true });
     let lastX = 9, lastY = 9;
+    let railEl = null;
     function frame(t){
-      requestAnimationFrame(frame);
-      if(document.hidden) return;
+      railEl = railEl || byId('rail');
+      const busy = railEl && /\b(moving|focus|touched)\b/.test(railEl.className);              // the rack is being played with: keep the main thread for it
+      const tg = (document.hidden || busy) ? [] : targets();
+      if(!tg.length){ setTimeout(()=>requestAnimationFrame(frame), 250); return; }      // nothing to move: wake up 4x a second, not 60x
       const on = motionOn();
+      const idle = on && t - st.last > 2600;
+      if(idle) setTimeout(()=>requestAnimationFrame(frame), 24); else requestAnimationFrame(frame);     // idle drift is slow: ~30 updates a second is plenty
       if(!on){ st.tx = st.ty = 0; }
-      else if(t - st.last > 2600){ st.tx = Math.sin(t / 2700) * .6; st.ty = Math.cos(t / 3400) * .4; }
+      else if(idle){ st.tx = Math.sin(t / 2700) * .6; st.ty = Math.cos(t / 3400) * .4; }
       st.x += (st.tx - st.x) * .07; st.y += (st.ty - st.y) * .07;
       if(Math.abs(st.x - lastX) < .002 && Math.abs(st.y - lastY) < .002) return;
       lastX = st.x; lastY = st.y;
       const px = st.x.toFixed(3), py = st.y.toFixed(3);
-      targets().forEach(el=>{ el.style.setProperty('--px', px); el.style.setProperty('--py', py); });
+      tg.forEach(el=>{ el.style.setProperty('--px', px); el.style.setProperty('--py', py); });
     }
     requestAnimationFrame(frame);
   })();
@@ -5194,49 +5251,112 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     try{ started = fxRun('bag', imgs, { leave(){ bgBypass = true; try{ t.click(); } finally { bgBypass = false; } } }); }catch(err){ console.error(err); fxBusy = false; fxCur = null; }
     if(started){ e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
-
   // =========================================================
-  // THE RAIL — home page. Pieces hang from a rod; drag it and they swing along, the middle one is in focus.
-  // One rAF loop that only runs while something moves: finger / inertia / spring for the rail,
-  // a pendulum for every hanger and one more for every hang-tag.
+  // THE RAIL (home page). A clothes rack seen at an angle: pieces hang from a rod one after another,
+  // turn side-on while you slide it, and swing round to face you when you tap one (details only then).
+  // One rAF loop that sleeps when nothing moves.
   // =========================================================
   (function(){
     const stage = byId('rlStage'), track = byId('rlTrack'), info = byId('rlInfo'), root = byId('rail');
     if(!stage || !track || !info || !root) return;
 
     const MAXN = 10, G = 1500, LH = 150, LT = 62, DEG = 57.29578;
+    const YR = 58, YS = 84;             // angle at rest / side-on while sliding (degrees)
+    const PERSP = 820, VF = 900;        // perspective of one piece / distance of the shared vanishing point
+    const ROD = 20, NECK = 30;          // rod height in the stage, neck of the hanger
+    const KP = 150, CP = 24.5;          // spring of the rail
+    const KF = 90, CF = 17.5;           // spring of the focus
     const clamp = (v, a, b)=> v < a ? a : (v > b ? b : v);
+    const lerp = (a, b, t)=> a + (b - a) * t;
+    const sstep = (a, b, x)=>{ const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const pad = v => (v < 10 ? '0' : '') + v;
-    let list = [], els = [], n = 0, cur = -1, S = 195, CW = 164;
-    let pos = 0, vel = 0, target = 0;
-    let drag = null, dragging = false, running = false, last = 0;
-    const sel = {};          // chosen size per product
 
-    // ---- size of everything follows the screen ----
+    let list = [], els = [], n = 0, cur = -1;
+    let W = 390, HG = 211, SP = 88, SF = 1.35, XF1 = 156, XF2 = 54, SH = 372, X0 = 0, RE = 3.5, RL = 3.5;
+    let pos = 0, vel = 0, target = 0;     // the rail, in pieces
+    let F = 0, Fv = 0, Ft = 0;            // 0 = rack, 1 = one piece in front of you
+    let mv = 0;                           // 0 = still, 1 = sliding
+    let drag = null, dragging = false, running = false, last = 0, focus = false, flagMoving = false;
+    const sel = {};                       // chosen size per product
+
+    // ---- everything is sized from the screen width ----
     function measure(){
-      const W = stage.clientWidth || window.innerWidth || 390;
-      const s = clamp(Math.round(W * 0.5), 148, 232);
-      if(s !== S){ S = s; els.forEach(it=>{ it.px = null; }); }
-      CW = Math.round(S * 0.84);
-      stage.style.setProperty('--sp', S + 'px');
-      stage.style.setProperty('--cw', CW + 'px');
-      stage.style.setProperty('--ch', Math.round(CW * 1.25) + 'px');
+      W = stage.clientWidth || window.innerWidth || 390;
+      HG = clamp(Math.round(W * 0.54), 190, 250);
+      SP = clamp(Math.round(W * 0.225), 78, 140);
+      const sf0 = clamp((W * 0.66) / (HG * 0.9), 1.15, 1.5);
+      SH = Math.max(Math.round(ROD + NECK + HG + 108), Math.round(ROD + (NECK + HG) * sf0 + 26));      // room for the name under the pieces
+      SF = clamp((SH - ROD - 26) / (NECK + HG), 1.1, 1.5);
+      X0 = W > 700 ? Math.round(W * 0.12) : 0;                                                        // wide screens: the rack starts left of centre
+      XF1 = Math.round(W * 0.40); XF2 = Math.round(W * 0.14);
+      RE = clamp((W / 2 + X0) / SP + 0.7, 3.5, 9); RL = clamp((W / 2 - X0) / SP + 0.7, 3.5, 9);                                                    // how many slots fit on screen to the right
+      stage.style.setProperty('--sh', SH + 'px');
+      stage.style.setProperty('--hg', HG + 'px');
+      stage.style.setProperty('--sp', SP + 'px');
+      els.forEach(sizeItem);
+    }
+    // size of one piece + its hanger
+    function sizeItem(it){
+      const panel = it.panel;
+      const h = panel ? Math.round(HG * 0.96) : HG;
+      const w = panel ? Math.round(h * 0.8) : Math.round(clamp(h * (it.asp || 0.86), h * 0.42, h * 1.02));
+      it.root.style.setProperty('--w', w + 'px');
+      it.root.style.setProperty('--h', h + 'px');
+      const half = Math.max(34, Math.round(w * (panel ? 0.46 : 0.40)));
+      const top = NECK - 2;
+      let d = 'M0 ' + top + ' V7 A6.5 6.5 0 1 0 -6.5 0';                                   // neck, then a loop over the rod
+      if(panel){
+        d += ' M0 ' + top + ' V38 M' + (-half) + ' 38 H' + half;
+      } else {
+        d += ' M0 ' + top + ' Q' + (-half * 0.5).toFixed(1) + ' ' + (NECK + 1) + ' ' + (-half) + ' ' + (NECK + 12) +
+             ' M0 ' + top + ' Q' + (half * 0.5).toFixed(1) + ' ' + (NECK + 1) + ' ' + half + ' ' + (NECK + 12);
+      }
+      let clips = '';
+      if(panel){
+        const cx = half - 12;
+        clips = '<rect x="' + (-cx - 6) + '" y="32" width="12" height="24" rx="3" fill="currentColor"/><rect x="' + (cx - 6) + '" y="32" width="12" height="24" rx="3" fill="currentColor"/>';
+      }
+      const vw = 2 * half + 24;
+      it.hanger.setAttribute('viewBox', (-(half + 12)) + ' -14 ' + vw + ' 74');
+      it.hanger.style.width = vw + 'px'; it.hanger.style.marginLeft = (-(half + 12)) + 'px';
+      it.hanger.innerHTML = '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' + clips;
     }
 
     // ---- markup of one hanging piece ----
     function itemHTML(p, i){
       const oos = p.stock !== undefined && p.stock <= 0;
+      const cut = !!p.railImage;
+      const src = cut ? cdnImg(p.railImage, 700) : productImg(p, 260, 325);
       const label = oos ? 'Sold out' : '₹' + priceRangeInfo(p).min;
-      return '<div class="rl-item' + (oos ? ' oos' : '') + '" data-i="' + i + '" data-seed="' + esc(p.seed) + '">' +
-        '<div class="rl-sw">' +
-          '<svg class="rl-hook" viewBox="0 0 26 46" fill="none" aria-hidden="true"><path d="M13 46V16A7 7 0 1 1 20 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
-          '<div class="rl-bar"><i class="rl-clip l"></i><i class="rl-clip r"></i></div>' +
-          '<div class="rl-photo"><div class="img-wrap"><img src="' + productImg(p, 260, 325) + '" alt="' + esc(p.name) + '" draggable="false"' + (i < 3 ? '' : ' loading="lazy"') + '></div>' +
-            (oos ? '<span class="rl-badge sold">Sold out</span>' : (p.badge ? '<span class="rl-badge">' + esc(p.badge) + '</span>' : '')) + '</div>' +
+      return '<div class="rl-item ' + (cut ? 'cut' : 'panel') + (oos ? ' oos' : '') + '" data-i="' + i + '" data-seed="' + esc(p.seed) + '">' +
+        '<div class="rl-sw"><div class="rl-yaw">' +
+          '<svg class="rl-hanger" aria-hidden="true"></svg>' +
+          '<div class="rl-photo"><div class="img-wrap"><img src="' + src + '" alt="' + esc(p.name) + '" draggable="false"' + (i < 4 ? '' : ' loading="lazy"') + ' decoding="async"></div>' +
+            (oos ? '<span class="rl-badge">Sold out</span>' : '') + '</div>' +
           '<div class="rl-tagw"><i class="rl-str"></i><button type="button" class="rl-tag" tabindex="-1" aria-label="Quick details: ' + esc(p.name) + '"><i class="rl-hole"></i><span>' + esc(label) + '</span></button></div>' +
-        '</div></div>';
+        '</div></div></div>';
     }
+    // a cut-out that will not load becomes a framed print
+    function toPanel(i){
+      const it = els[i], p = list[i]; if(!it || it.panel || !p) return;
+      it.panel = true; it.root.classList.remove('cut'); it.root.classList.add('panel');
+      it.img.src = productImg(p, 260, 325);
+      sizeItem(it);
+    }
+    window.addEventListener('error', e=>{
+      const im = e.target; if(!im || im.tagName !== 'IMG' || !track.contains(im)) return;
+      const r = im.closest('.rl-item'); if(!r || !r.classList.contains('cut')) return;
+      const u = im.getAttribute('src') || '';
+      if(!im.__cdnTried && /\/image\/upload\/f_auto,q_auto,w_\d+,c_limit\//.test(u)) return;      // the page-wide fallback tries the original first
+      toPanel(+r.dataset.i);
+    }, true);
+    track.addEventListener('load', e=>{
+      const im = e.target; if(!im || im.tagName !== 'IMG') return;
+      const r = im.closest('.rl-item'); if(!r) return;
+      const it = els[+r.dataset.i];
+      if(it && !it.panel && im.naturalHeight){ it.asp = im.naturalWidth / im.naturalHeight; sizeItem(it); }
+    }, true);
 
     // ---- build / rebuild from the catalogue ----
     function build(){
@@ -5244,23 +5364,24 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       list = (typeof products !== 'undefined' && products ? products : []).slice(0, MAXN);
       n = list.length;
       root.hidden = n === 0;
-      measure();
+      focus = false; root.classList.remove('focus', 'moving'); F = Fv = Ft = 0; mv = 0; flagMoving = false;
       track.innerHTML = list.map(itemHTML).join('');
-      els = Array.prototype.map.call(track.children, (r)=>({
-        root:r, sw:r.querySelector('.rl-sw'), tagw:r.querySelector('.rl-tagw'), photo:r.querySelector('.rl-photo'), img:r.querySelector('img'),
-        th:0, w:0, ph:0, pw:0, px:null, pv:0, pa:0, yaw:0, off:false, z:''
+      els = Array.prototype.map.call(track.children, r=>({
+        root:r, sw:r.querySelector('.rl-sw'), yawEl:r.querySelector('.rl-yaw'), hanger:r.querySelector('.rl-hanger'), tagw:r.querySelector('.rl-tagw'), photo:r.querySelector('.rl-photo'), img:r.querySelector('img'),
+        panel:r.classList.contains('panel'), asp:0, th:0, w:0, ph:0, pw:0, px:null, pv:0, pa:0, x:0, s:1, yaw:0, op:1, d:0, off:false, z:''
       }));
+      measure();
       const keep = prevSeed ? list.findIndex(p=>p.seed === prevSeed) : -1;
       pos = target = keep >= 0 ? keep : 0; vel = 0;
       cur = -1;
       if(!n) return;
       setCur(clamp(Math.round(pos), 0, n - 1));
-      // a little life when it appears: the pieces settle on their hangers
-      if(motionOn()) els.forEach((it, i)=>{ it.th = (i % 2 ? -1 : 1) * 0.12; it.ph = (i % 2 ? 1 : -1) * 0.3; });
+      layoutAll();
+      if(motionOn()) els.forEach((it, i)=>{ it.th = (i % 2 ? -1 : 1) * 0.1; it.ph = (i % 2 ? 1 : -1) * 0.25; });     // they settle on their hangers
       render(); kick();
     }
 
-    // ---- the piece in focus (name, price, sizes, buttons) ----
+    // ---- what is in front of you ----
     function paintSizes(){
       const p = list[cur]; if(!p) return;
       const sizes = p.sizes && p.sizes.length ? p.sizes : ['One size'];
@@ -5272,7 +5393,7 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       const p = list[cur]; if(!p) return;
       const size = sel[p.seed] || (p.sizes && p.sizes[0]);
       const unit = priceForSize(p, size);
-      const disc = discountFor(p.comparePrice, unit);
+      const disc = Math.min(99, discountFor(p.comparePrice, unit));
       byId('rlPrice').innerHTML = '<span>₹' + unit + '</span>' + (disc > 0 ? '<span class="compare-price">₹' + p.comparePrice + '</span><span class="discount-badge">' + disc + '% OFF</span>' : '');
     }
     function paintInfo(swap){
@@ -5288,14 +5409,36 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       byId('rlPrev').disabled = cur <= 0; byId('rlNext').disabled = cur >= n - 1;
       if(swap){ info.classList.remove('sw'); void info.offsetWidth; info.classList.add('sw'); }
     }
+    function paintOver(){
+      const p = list[cur]; if(!p) return;
+      const oos = p.stock !== undefined && p.stock <= 0;
+      byId('rlOName').textContent = p.name;
+      byId('rlOPrice').textContent = oos ? 'Sold out' : '₹' + priceRangeInfo(p).min;
+    }
+    let capT = 0;
     function setCur(idx){
       if(idx === cur) return;
       const first = cur < 0;
       if(cur >= 0 && els[cur]) els[cur].root.classList.remove('cur');
       cur = idx;
       if(els[cur]) els[cur].root.classList.add('cur');
-      paintInfo(!first);
+      paintInfo(!first && focus);
+      clearTimeout(capT);
+      if(first) paintOver(); else capT = setTimeout(paintOver, 70);
     }
+
+    // ---- where every piece is: rack view <-> one piece in front ----
+    function layout(it, i){
+      const d = i - pos, ad = Math.abs(d), sg = d < 0 ? -1 : 1;
+      const xo = d * SP - X0, yo = lerp(YR, YS, mv), re = d < 0 ? RL : RE, oo = 1 - sstep(re - 1.1, re, ad);
+      const xf = sg * (ad < 1 ? XF1 * sstep(0, 1, ad) : XF1 + (ad - 1) * XF2);
+      const b = 1 - sstep(0, 1, Math.min(ad, 1));
+      const sf = lerp(0.6, SF, b);
+      const yf = lerp(lerp(YR, 0, b), YS, mv);
+      const of = lerp(0.34, 1, b) * (1 - sstep(2.4, 3.4, ad));
+      it.d = d; it.x = lerp(xo, xf, F); it.s = lerp(1, sf, F); it.yaw = lerp(yo, yf, F); it.op = lerp(oo, of, F);
+    }
+    function layoutAll(){ for(let i = 0; i < n; i++) layout(els[i], i); }
 
     // ---- the loop ----
     function kick(){ if(running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
@@ -5304,71 +5447,102 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       dt = clamp(dt, 0.001, 0.034);
       step(dt); render();
       if(settled()){
-        running = false; pos = target; vel = 0;
-        els.forEach(it=>{ it.th = it.w = it.ph = it.pw = it.yaw = 0; });
-        render(); return;
+        running = false; pos = target; vel = 0; F = Ft; Fv = 0; mv = 0;
+        els.forEach(it=>{ it.th = it.w = it.ph = it.pw = 0; });
+        layoutAll(); render(); return;
       }
       requestAnimationFrame(tick);
     }
     function step(dt){
-      if(!dragging){
-        vel += (170 * (target - pos) - 24 * vel) * dt;        // soft, almost critically damped spring
-        pos += vel * dt;
+      const sub = Math.max(1, Math.ceil(dt / 0.0085)), h = dt / sub;
+      for(let s = 0; s < sub; s++){
+        if(!dragging){ vel += (KP * (target - pos) - CP * vel) * h; pos += vel * h; }
+        Fv += (KF * (Ft - F) - CF * Fv) * h; F += Fv * h;
       }
+      const moving = dragging || Math.abs(vel) > 0.35 || Math.abs(target - pos) > 0.03;
+      const mt = moving ? 1 : 0;
+      mv += (mt - mv) * (1 - Math.exp(-dt / (mt ? 0.07 : 0.26)));
       const swing = motionOn();
       for(let i = 0; i < n; i++){
-        const it = els[i], x = (i - pos) * S;
-        if(it.px === null){ it.px = x; it.pv = 0; it.pa = 0; continue; }
-        const v = (x - it.px) / dt;
+        const it = els[i];
+        layout(it, i);
+        if(it.d > RE + 0.1 || it.d < -(RL + 0.1)){ it.px = null; it.th = it.w = it.ph = it.pw = it.pa = 0; continue; }       // off screen: no physics
+        if(it.px === null){ it.px = it.x; it.pv = 0; it.pa = 0; continue; }
+        const v = (it.x - it.px) / dt;
         const a = (v - it.pv) / dt;
-        it.px = x; it.pv = v;
-        it.pa += (a - it.pa) * Math.min(1, dt * 22);           // the hook's acceleration, smoothed
-        if(!swing){ it.th = it.w = it.ph = it.pw = it.yaw = 0; continue; }
-        it.w  += ((0.4 * it.pa / LH) * Math.cos(it.th) - (G / LH) * Math.sin(it.th) - 2 * 0.26 * 3.27 * it.w) * dt;     // hanger
-        it.th  = clamp(it.th + it.w * dt, -0.34, 0.34);
-        it.pw += ((0.55 * it.pa / LT) * Math.cos(it.ph) - (G / LT) * Math.sin(it.ph) - 2 * 0.17 * 5.0 * it.pw) * dt;     // tag
-        it.ph  = clamp(it.ph + it.pw * dt, -0.95, 0.95);
-        it.yaw += (clamp(-v * 0.011, -9, 9) - it.yaw) * Math.min(1, dt * 9);                                      // the piece turns a little with the rail
+        it.px = it.x; it.pv = v;
+        it.pa += (a - it.pa) * Math.min(1, dt * 22);                 // acceleration of the hook, smoothed
+        if(!swing){ it.th = it.w = it.ph = it.pw = 0; continue; }
+        it.w  += ((0.4 * it.pa / LH) * Math.cos(it.th) - (G / LH) * Math.sin(it.th) - 2 * 0.34 * 3.27 * it.w) * dt;     // hanger
+        it.th  = clamp(it.th + it.w * dt, -0.3, 0.3);
+        it.pw += ((0.55 * it.pa / LT) * Math.cos(it.ph) - (G / LT) * Math.sin(it.ph) - 2 * 0.25 * 5.0 * it.pw) * dt;     // tag
+        it.ph  = clamp(it.ph + it.pw * dt, -0.9, 0.9);
       }
     }
     function settled(){
       if(dragging) return false;
-      if(Math.abs(target - pos) > 0.0009 || Math.abs(vel) > 0.005) return false;
+      if(Math.abs(target - pos) > 0.0009 || Math.abs(vel) > 0.005 || Math.abs(Ft - F) > 0.0008 || Math.abs(Fv) > 0.01 || mv > 0.012) return false;
       for(let i = 0; i < n; i++){
         const it = els[i];
-        if(Math.abs(it.th) > 0.0008 || Math.abs(it.w) > 0.008 || Math.abs(it.ph) > 0.0012 || Math.abs(it.pw) > 0.012 || Math.abs(it.pa) > 8) return false;
+        if(Math.abs(it.th) > 0.003 || Math.abs(it.w) > 0.03 || Math.abs(it.ph) > 0.006 || Math.abs(it.pw) > 0.06 || Math.abs(it.pa) > 20) return false;
       }
       return true;
     }
     function render(){
       for(let i = 0; i < n; i++){
-        const it = els[i], d = i - pos, ad = Math.abs(d);
-        if(ad > 3.4){ if(!it.off){ it.root.style.visibility = 'hidden'; it.off = true; } continue; }
+        const it = els[i];
+        if(it.d > RE + 0.1 || it.d < -(RL + 0.1)){ if(!it.off){ it.root.style.visibility = 'hidden'; it.off = true; } continue; }
         if(it.off){ it.root.style.visibility = ''; it.off = false; }
-        const k = Math.min(ad, 2.2);
-        const sc = 1 - k * 0.12, z = -k * 80, ry = clamp(d, -2.2, 2.2) * 13 + it.yaw;
-        it.root.style.transform = 'translate3d(' + (d * S).toFixed(2) + 'px,0,' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
-        it.root.style.opacity = (1 - Math.min(ad, 2.4) * 0.13).toFixed(3);
+        const ya = it.yaw + Math.atan2(it.x, VF) * DEG * 0.85;       // pieces to the side are seen from a different angle
+        it.root.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,0,0) scale(' + it.s.toFixed(4) + ')';
+        it.root.style.opacity = it.op.toFixed(3);
+        it.yawEl.style.transform = 'perspective(' + PERSP + 'px) rotateY(' + ya.toFixed(2) + 'deg)';
         it.sw.style.transform = 'rotate(' + (it.th * DEG).toFixed(2) + 'deg)';
         it.tagw.style.transform = 'rotate(' + ((it.ph - it.th) * DEG).toFixed(2) + 'deg)';
-        const zi = String(60 - Math.round(ad * 10));
+        const zi = String(F > 0.5 ? 100 - Math.round(Math.abs(it.d) * 10) : 50 + Math.round(it.d * 10));
         if(it.z !== zi){ it.z = zi; it.root.style.zIndex = zi; }
       }
       const idx = clamp(Math.round(pos), 0, Math.max(0, n - 1));
       if(n && idx !== cur) setCur(idx);
+      const mo = mv > 0.5;
+      if(mo !== flagMoving){ flagMoving = mo; root.classList.toggle('moving', mo); }
     }
+    function jump(){ pos = target; vel = 0; F = Ft; Fv = 0; mv = 0; layoutAll(); render(); }
 
-    // ---- moving along the rail ----
+    // ---- moving along the rail, looking closer, stepping back ----
     function go(i){
       if(!n) return;
       root.classList.add('touched');
       target = clamp(i, 0, n - 1);
-      if(!motionOn()){ pos = target; vel = 0; render(); return; }
+      if(!motionOn()){ jump(); return; }
       kick();
     }
+    function scrollToStage(){
+      const tb = byId('topbar'), hh = tb ? tb.getBoundingClientRect().bottom : 64;
+      const want = stage.getBoundingClientRect().top - hh - 4;
+      if(Math.abs(want) > 6) window.scrollTo({ top:window.scrollY + want, behavior: motionOn() ? 'smooth' : 'auto' });
+    }
+    function enter(i){
+      if(!n) return;
+      focus = true; Ft = 1; root.classList.add('focus', 'touched');
+      target = clamp(i == null ? cur : i, 0, n - 1);
+      setCur(target); paintInfo(false);
+      if(!motionOn()){ jump(); } else kick();
+      scrollToStage();
+    }
+    function leave(){
+      if(!focus) return;
+      focus = false; Ft = 0; root.classList.remove('focus');
+      if(!motionOn()){ jump(); } else kick();
+    }
+    function openDetail(i){
+      const p = list[i], it = els[i]; if(!p || !it) return;
+      openProductDetail(p.seed, it.panel ? it.photo : undefined);                 // the normal product page
+    }
+
     stage.addEventListener('pointerdown', e=>{
       if(e.pointerType === 'mouse' && e.button !== 0) return;
-      if(!n) return;
+      if(!n || (e.target.closest && e.target.closest('button') && !e.target.closest('.rl-tag'))) return;
       drag = { id:e.pointerId, x:e.clientX, y:e.clientY, p0:pos, lx:e.clientX, lt:performance.now(), moved:false };
       vel = 0;
     });
@@ -5381,10 +5555,10 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
         try{ stage.setPointerCapture(e.pointerId); }catch(_){}
         kick();
       }
-      const raw = drag.p0 - dx / S;
+      const raw = drag.p0 - dx / SP;
       pos = raw < 0 ? raw * 0.35 : (raw > n - 1 ? (n - 1) + (raw - (n - 1)) * 0.35 : raw);
       const now = performance.now(), dtm = Math.max(1, now - drag.lt);
-      vel = vel * 0.55 + (-((e.clientX - drag.lx) / S) / (dtm / 1000)) * 0.45;
+      vel = vel * 0.55 + (-((e.clientX - drag.lx) / SP) / (dtm / 1000)) * 0.45;
       drag.lx = e.clientX; drag.lt = now;
     });
     function endDrag(e, cancelled){
@@ -5395,23 +5569,27 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
         try{ stage.releasePointerCapture(e.pointerId); }catch(_){}
         if(performance.now() - d.lt > 90) vel = 0;
         target = clamp(Math.round(pos + clamp(vel * 0.2, -2.2, 2.2)), 0, n - 1);
-        if(!motionOn()){ pos = target; vel = 0; render(); } else kick();
+        if(!motionOn()){ jump(); } else kick();
         return;
       }
       if(cancelled) return;
-      const it = e.target && e.target.closest ? e.target.closest('.rl-item') : null;     // a tap
-      if(!it || it.classList.contains('sk')) return;
-      const i = +it.dataset.i;
-      if(i !== cur){ go(i); return; }
-      if(e.target.closest('.rl-tag')){ openPop(i); return; }
-      openProductDetail(list[i].seed, els[i].photo);                                       // the normal product page
+      const itEl = e.target && e.target.closest ? e.target.closest('.rl-item') : null;           // a tap
+      const real = itEl && !itEl.classList.contains('sk');
+      if(!focus){ if(real) enter(+itEl.dataset.i); return; }
+      if(real){
+        const i = +itEl.dataset.i;
+        if(i !== cur){ go(i); return; }
+        if(e.target.closest('.rl-tag')){ openPop(i); return; }
+        openDetail(i); return;
+      }
+      leave();                                                                                    // the rod or the wall: step back
     }
     stage.addEventListener('pointerup', e=>endDrag(e, false));
     stage.addEventListener('pointercancel', e=>endDrag(e, true));
     stage.addEventListener('keydown', e=>{
       if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
       else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
-      else if(e.key === 'Enter' && list[cur]){ e.preventDefault(); openProductDetail(list[cur].seed, els[cur].photo); }
+      else if(e.key === 'Enter' && list[cur]){ e.preventDefault(); if(focus) openDetail(cur); else enter(cur); }
     });
     let wheelAt = 0;
     stage.addEventListener('wheel', e=>{
@@ -5423,6 +5601,9 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
     }, { passive:false });
     byId('rlPrev').addEventListener('click', ()=>go(cur - 1));
     byId('rlNext').addEventListener('click', ()=>go(cur + 1));
+    byId('rlView').addEventListener('click', ()=>enter(cur));
+    byId('rlClose').addEventListener('click', leave);
+    byId('rlMore').addEventListener('click', ()=>openDetail(cur));
 
     // ---- size, add to cart, buy ----
     byId('rlSizes').addEventListener('click', e=>{
@@ -5481,12 +5662,12 @@ const EMAILJS_TEMPLATE_ID = "template_932fliw";
       clearTimeout(popTimer);
       popTimer = setTimeout(()=>pop.classList.remove('on', 'out'), 380);
     }
-    document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closePop(); });
+    document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ if(pop && pop.classList.contains('on')) closePop(); else leave(); } });
 
     // ---- hooks ----
     window.renderRail = build;
-    if('ResizeObserver' in window) new ResizeObserver(()=>{ const w = stage.clientWidth; if(w && w !== stage.__w){ stage.__w = w; measure(); render(); } }).observe(stage);
-    else window.addEventListener('resize', ()=>{ measure(); render(); });
+    if('ResizeObserver' in window) new ResizeObserver(()=>{ const w = stage.clientWidth; if(w && w !== stage.__w){ stage.__w = w; measure(); layoutAll(); render(); } }).observe(stage);
+    else window.addEventListener('resize', ()=>{ measure(); layoutAll(); render(); });
     measure();
     if(window.__railPending || (typeof products !== 'undefined' && products && products.length)){ window.__railPending = false; build(); }
   })();
