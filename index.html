@@ -1266,6 +1266,13 @@ body:has(#loginModal.show) .cord-hint{ display:none !important; }
   #themeCord{ transition:opacity .25s ease; }
   body.scrolled:not(.scene-open) #themeCord{ opacity:0; pointer-events:none; }
 
+  /* ===== page lock: nothing pans sideways; on a phone every page can scroll a hair, so iOS keeps ONE layout on every page (the dock no longer jumps between short and long pages) ===== */
+  html{ overscroll-behavior:none; }
+  main{ overflow-x:clip; }
+  @media (hover:none) and (pointer:coarse){
+    body{ min-height:calc(100% + 2px); }
+  }
+
   /* ===== product open morph ===== */
   .pd-ghost{ position:fixed; z-index:310; object-fit:cover; border-radius:3px; pointer-events:none; box-shadow:0 22px 44px rgba(0,0,0,.24); will-change:left,top,width,height; background:var(--img-bg); }
   .fullpage.pd-measure{ transition:none !important; }
@@ -1441,7 +1448,8 @@ html[data-motion="reduced"] .cc{ animation:none; }
 .page.active{ animation:pageIn .55s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes pageIn{ from{ opacity:0; transform:perspective(900px) translateY(18px) rotateX(3deg); } to{ opacity:1; transform:none; } }
 html[data-motion="reduced"] .page.active{ animation:none; }
-@media (min-width:421px){
+/* the page gutter is 16px up to 640px and 24px above it (main{padding}) — the full-bleed row must bleed by exactly that, or the page gets wider than the phone */
+@media (min-width:641px){
   .cats{ margin-inline:-24px; }
   .cats-row{ padding-inline:24px; scroll-padding-inline:24px; }
 }
