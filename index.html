@@ -1457,6 +1457,56 @@ html[data-motion="reduced"] .page.active{ animation:none; }
 @media (min-width:700px){
   .cc{ width:92px; } .cc-c{ width:84px; height:84px; } .cc-c svg{ width:38px; height:38px; } .cc-n{ font-size:13.5px; max-width:92px; }
 }
+/* =========================================================
+   ON THE RAIL (home, under the category circles). Pieces hang in one line from a curved rod.
+   They only slide along it. The tapped one steps straight forward and turns to face you.
+   ========================================================= */
+.rl2{ --rl2-rod:#b4b8bf; --rl2-hi:#ffffff; --rl2-sh:rgba(40,50,70,.15); --rl2-wire:#80838a; margin:4px -16px 10px; }
+:root[data-theme="dark"] .rl2{ --rl2-rod:#8a8e96; --rl2-hi:rgba(255,255,255,.55); --rl2-sh:rgba(0,0,0,.55); --rl2-wire:#b9bcc3; }
+.rl2[hidden]{ display:none; }
+.rl2 > .section-title{ padding-inline:16px; margin-bottom:0; }
+@media (min-width:641px){ .rl2{ margin-inline:-24px; } .rl2 > .section-title{ padding-inline:24px; } }
+
+.rl2-stage{ --sh:404px; --h:230px; --pill-top:354px; position:relative; height:var(--sh); overflow:hidden; touch-action:pan-y; cursor:grab; outline:none; contain:layout paint;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+.rl2-stage.drag{ cursor:grabbing; }
+.rl2-stage:focus-visible{ box-shadow:inset 0 0 0 2px var(--hl); }
+
+/* the rod: one smooth curve, lowest in the middle, running off both sides of the screen */
+.rl2-rod{ position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+.rl2-rod path{ fill:none; stroke-linecap:round; }
+.rl2-r-sh{ stroke:var(--rl2-sh); stroke-width:4.4; transform:translateY(2.6px); }
+.rl2-r-bs{ stroke:var(--rl2-rod); stroke-width:3.6; }
+.rl2-r-hi{ stroke:var(--rl2-hi); stroke-width:1; transform:translateY(-.9px); }
+
+/* every piece hangs from its hook at the rod; JS only moves the hook (x, and y along the curve) */
+.rl2-track{ position:absolute; inset:0; }
+.rl2-it{ position:absolute; left:0; top:0; width:var(--w, 110px); margin-left:calc(var(--w, 110px) / -2); height:calc(var(--h) + 30px); z-index:1; pointer-events:none; will-change:transform; transition:z-index 0s linear .42s; }
+.rl2-it.sel{ z-index:5; transition-delay:0s; }
+.rl2-it.off{ visibility:hidden; }
+.rl2-hook{ position:absolute; left:50%; top:-6px; width:14px; height:36px; margin-left:-7px; overflow:visible; pointer-events:none; z-index:2; }
+.rl2-hook path{ fill:none; stroke:var(--rl2-wire); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.rl2-turn{ position:absolute; left:0; right:0; top:26px; height:var(--h); pointer-events:auto; transform-origin:50% 0;
+  transform:perspective(900px) translateZ(0) rotateY(-64deg); transition:transform .42s cubic-bezier(.22,.9,.3,1); }
+.rl2-it.sel .rl2-turn{ transform:perspective(900px) translateZ(78px) rotateY(0deg); }
+.rl2-box{ position:absolute; inset:0; }
+.rl2-pic{ display:block; width:100%; height:100%; object-fit:contain; object-position:50% 0; pointer-events:none; -webkit-user-drag:none; user-select:none; animation:rl2In .22s ease both; }
+@keyframes rl2In{ from{ opacity:0; } to{ opacity:1; } }
+/* a photo that cannot be cut out hangs as it is */
+.rl2-it.photo .rl2-pic{ object-fit:cover; object-position:50% 50%; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.05), 0 14px 18px -12px rgba(0,0,0,.4); }
+/* waiting for the catalogue: plain grey shapes, so nothing jumps when the pieces arrive */
+.rl2-it.sk .rl2-box{ background:var(--fill-2); border-radius:8px; }
+.rl2-it.sk .rl2-turn{ pointer-events:none; }
+
+/* "View details" appears only under the piece that is front-on */
+.rl2-pill{ position:absolute; left:50%; top:var(--pill-top); transform:translateX(-50%); height:34px; padding:0 18px; border:0; border-radius:999px; background:var(--ink); color:var(--paper);
+  font:600 12.5px/1 'Archivo', sans-serif; font-stretch:100%; letter-spacing:0; cursor:pointer; z-index:6; opacity:0; pointer-events:none; transition:opacity .2s ease; -webkit-tap-highlight-color:transparent; }
+.rl2.has-sel .rl2-pill{ opacity:1; pointer-events:auto; }
+.rl2-pill:active{ opacity:.82; }
+.rl2-pill:focus-visible{ outline:2px solid var(--hl); outline-offset:2px; }
+
+html[data-motion="reduced"] .rl2-turn, html[data-motion="reduced"] .rl2-pill{ transition:none; }
+html[data-motion="reduced"] .rl2-pic{ animation:none; }
 
 /* =========================================================
    DOCK — a glass pill (Home / Products / Orders / Profile) + a round glass search beside it.
@@ -1779,6 +1829,16 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
           <div class="cc sk" style="--i:3"><span class="cc-c"></span><span class="cc-n"></span></div>
         </div>
       </section>
+
+      <section class="rl2" id="rail2" aria-label="On the rail">
+        <div class="section-title sec-rail">On the rail <button type="button" class="sec-all" onclick="goPage('products')">Shop all</button></div>
+        <div class="rl2-stage" id="rl2Stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Pieces on the rail. Slide sideways, or use the left and right arrow keys. Press Enter to see a piece front-on.">
+          <svg class="rl2-rod" id="rl2Rod" aria-hidden="true" focusable="false"><path class="rl2-r-sh"/><path class="rl2-r-bs"/><path class="rl2-r-hi"/></svg>
+          <div class="rl2-track" id="rl2Track"></div>
+          <button type="button" class="rl2-pill" id="rl2Pill" tabindex="-1">View details</button>
+        </div>
+      </section>
+
 
       <div class="section-title sec-trend">Trending now <button type="button" class="sec-all" id="homeCountTag" onclick="goPage('products')">View all</button></div>
       <div class="grid" id="homeGrid"><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div></div>
@@ -2330,6 +2390,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
 
   function renderHomeAndProducts(){
     document.getElementById('homeGrid').innerHTML = homeTrending().map(cardHTML).join("");
+    if(window.renderRail2) window.renderRail2();
     document.getElementById('productsGrid').innerHTML = products.map(cardHTML).join("");
     document.getElementById('productCountTag').textContent = products.length + " items";
   }
@@ -5675,6 +5736,361 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   const mo = new MutationObserver(sync);
   mo.observe(byId('collectionBanner'), { attributes:true, attributeFilter:['style'] });
   mo.observe(byId('collectionLabel'), { childList:true, characterData:true, subtree:true });
+})();
+
+// =====================================================================
+// ON THE RAIL (home, under the category circles). Pieces hang in ONE line from a curved rod.
+// Slide it either way (it loops). Tap a piece: it steps straight forward and turns to face you, with "View details" under it.
+// Nothing else moves: no swing, no bounce, no tilt. The loop only runs while something is moving.
+// =====================================================================
+(function(){
+  const stage = byId('rl2Stage'), track = byId('rl2Track'), root = byId('rail2'), rodSvg = byId('rl2Rod'), pill = byId('rl2Pill');
+  if(!stage || !track || !root || !rodSvg || !pill) return;
+
+  const MAXN = 10;                       // pieces on the rail
+  const YAW = -64, FWD = 78, PERSP = 900; // side-on angle while hanging, how far a tapped piece steps forward (px), perspective
+  const Y0 = 20, HOOK = 26;              // rod height in the stage, length of the hook wire
+  const FR = 3.1, KS = 140, CS = 23.7;   // glide friction, snap spring (critically damped: no overshoot)
+  const clamp = (v, a, b)=> v < a ? a : (v > b ? b : v);
+  const mod = (a, m)=> ((a % m) + m) % m;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const motionOn = ()=> document.documentElement.getAttribute('data-motion') !== 'reduced';
+
+  let W = 390, H = 230, SP = 120, SAG = 30, SH = 400;
+  let list = [], n = 0, K = 0, els = [], sig = '', gen = 0, loaded = false;
+  let pos = 0, vel = 0, tgt = 0, mode = 'idle', sel = -1, running = false, last = 0, drag = null;
+  const assets = new Map();              // seed -> Promise of { kind:'cut'|'photo', src, asp }
+
+  // ---- sizes come from the width of the stage ----
+  function measure(){
+    W = stage.clientWidth || window.innerWidth || 390;
+    H = clamp(Math.round(W * 0.56), 196, 272);
+    SP = clamp(Math.round(W * 0.31), 100, 150);
+    SAG = clamp(Math.round(W * 0.075), 20, 42);
+    const top = Y0 + SAG + HOOK;                                       // top of a piece hanging in the middle of the rod
+    const pillTop = Math.round(top + H * 1.1 + 10);
+    SH = pillTop + 34 + 10;
+    stage.style.setProperty('--sh', SH + 'px');
+    stage.style.setProperty('--h', H + 'px');
+    stage.style.setProperty('--pill-top', pillTop + 'px');
+    rodSvg.setAttribute('width', W); rodSvg.setAttribute('height', SH); rodSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + SH);
+    const d = 'M-20 ' + Y0 + ' Q' + (W / 2) + ' ' + (Y0 + 2 * SAG) + ' ' + (W + 20) + ' ' + Y0;      // the rod: one smooth curve, lowest in the middle
+    rodSvg.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+    els.forEach((o, k)=> sizeItem(k));
+  }
+  function sizeItem(k){
+    const o = els[k]; if(!o) return;
+    const a = o.asset;
+    const w = a ? Math.round(H * (a.kind === 'photo' ? 0.8 : clamp(a.asp, 0.5, 1.2))) : Math.round(H * 0.46);
+    o.root.style.setProperty('--w', w + 'px');
+  }
+
+  // ---- turn a photo on a plain background into a cut-out (flood-fill from the border). Runs here, in the browser. ----
+  function boxBlur(src, w, h, r){
+    if(r < 1) return src;
+    const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h), k = 2 * r + 1;
+    for(let y = 0; y < h; y++){
+      const row = y * w; let acc = 0;
+      for(let x = -r; x <= r; x++) acc += src[row + Math.min(w - 1, Math.max(0, x))];
+      for(let x = 0; x < w; x++){ tmp[row + x] = (acc / k + 0.5) | 0; acc += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)]; }
+    }
+    for(let x = 0; x < w; x++){
+      let acc = 0;
+      for(let y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
+      for(let y = 0; y < h; y++){ out[y * w + x] = (acc / k + 0.5) | 0; acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x]; }
+    }
+    return out;
+  }
+  function trim(cv){
+    const w = cv.width, h = cv.height, d = cv.getContext('2d', { willReadFrequently:true }).getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+      if(d[(y * w + x) * 4 + 3] > 12){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+    }
+    if(x1 < 0) return null;
+    const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.012);
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    return out;
+  }
+  function matte(img){
+    const MAXW = 560, tol = 42, soft = 1;
+    const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+    if(!sw || !sh) throw new Error('empty');
+    const sc = Math.min(1, MAXW / Math.max(sw, sh));
+    const w = Math.max(2, Math.round(sw * sc)), h = Math.max(2, Math.round(sh * sc)), N = w * h;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d', { willReadFrequently:true });
+    cx.drawImage(img, 0, 0, w, h);
+    let id; try{ id = cx.getImageData(0, 0, w, h); }catch(e){ throw new Error('blocked'); }
+    const d = id.data;
+    const ring = Math.max(2, Math.round(Math.min(w, h) * 0.012));
+    const rs = [], gs = [], bs = []; let see = 0, tot = 0;
+    const take = i => { const k = i * 4; tot++; if(d[k + 3] < 200) return; see++; rs.push(d[k]); gs.push(d[k + 1]); bs.push(d[k + 2]); };
+    for(let y = 0; y < h; y++){
+      if(y < ring || y >= h - ring){ for(let x = 0; x < w; x++) take(y * w + x); }
+      else { for(let x = 0; x < ring; x++){ take(y * w + x); take(y * w + w - 1 - x); } }
+    }
+    if(see < tot * 0.4){ const t0 = trim(cv); return { canvas:t0 || cv, spread:0, fg:1, fill:1, already:true }; }      // already transparent
+    const med = a => { const c = a.slice().sort((p, q) => p - q); return c[c.length >> 1]; };
+    const br = med(rs), bgc = med(gs), bb = med(bs);
+    let sp = 0, sn = 0;
+    for(let i = 0; i < rs.length; i += 5){ const dr = rs[i] - br, dg = gs[i] - bgc, db = bs[i] - bb; sp += Math.sqrt(dr * dr + dg * dg + db * db); sn++; }
+    const spread = sn ? sp / sn : 0;
+    const T2 = tol * tol, TW = tol * 2.2, TW2 = TW * TW, L2 = (tol * 0.38) * (tol * 0.38);
+    const bgm = new Uint8Array(N), q = new Int32Array(N);
+    let qh = 0, qt = 0;
+    const dBg = i => { const k = i * 4, dr = d[k] - br, dg = d[k + 1] - bgc, db = d[k + 2] - bb; return dr * dr + dg * dg + db * db; };
+    const dPx = (i, j) => { const a = i * 4, c = j * 4, dr = d[a] - d[c], dg = d[a + 1] - d[c + 1], db = d[a + 2] - d[c + 2]; return dr * dr + dg * dg + db * db; };
+    const seed = i => { if(!bgm[i] && dBg(i) < T2){ bgm[i] = 1; q[qt++] = i; } };
+    for(let x = 0; x < w; x++){ seed(x); seed((h - 1) * w + x); }
+    for(let y = 0; y < h; y++){ seed(y * w); seed(y * w + w - 1); }
+    const grow = (m, p) => { if(!bgm[m]){ const e = dBg(m); if(e < T2 || (e < TW2 && dPx(m, p) < L2)){ bgm[m] = 1; q[qt++] = m; } } };
+    while(qh < qt){
+      const p = q[qh++], x = p % w, y = (p / w) | 0;
+      if(x > 0) grow(p - 1, p);
+      if(x < w - 1) grow(p + 1, p);
+      if(y > 0) grow(p - w, p);
+      if(y < h - 1) grow(p + w, p);
+    }
+    const fg = new Uint8Array(N); for(let i = 0; i < N; i++) fg[i] = bgm[i] ? 0 : 1;
+    const lab = new Int32Array(N), areas = [0]; let nl = 0;
+    for(let s0 = 0; s0 < N; s0++){
+      if(!fg[s0] || lab[s0]) continue;
+      nl++; let a = 0; qh = 0; qt = 0; q[qt++] = s0; lab[s0] = nl;
+      while(qh < qt){
+        const p = q[qh++], x = p % w, y = (p / w) | 0; a++;
+        if(x > 0 && fg[p - 1] && !lab[p - 1]){ lab[p - 1] = nl; q[qt++] = p - 1; }
+        if(x < w - 1 && fg[p + 1] && !lab[p + 1]){ lab[p + 1] = nl; q[qt++] = p + 1; }
+        if(y > 0 && fg[p - w] && !lab[p - w]){ lab[p - w] = nl; q[qt++] = p - w; }
+        if(y < h - 1 && fg[p + w] && !lab[p + w]){ lab[p + w] = nl; q[qt++] = p + w; }
+      }
+      areas[nl] = a;
+    }
+    let maxA = 0; for(let l = 1; l <= nl; l++) if(areas[l] > maxA) maxA = areas[l];
+    const keepMin = Math.max(maxA * 0.2, N * 0.004);
+    let kept = 0;
+    for(let i = 0; i < N; i++){ if(fg[i] && areas[lab[i]] < keepMin) fg[i] = 0; else if(fg[i]) kept++; }
+    const er = new Uint8Array(N);
+    for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+      const i = y * w + x;
+      er[i] = (fg[i] && x > 0 && x < w - 1 && y > 0 && y < h - 1 && fg[i - 1] && fg[i + 1] && fg[i - w] && fg[i + w]) ? 255 : 0;
+    }
+    const al = boxBlur(er, w, h, soft);
+    for(let i = 0; i < N; i++) d[i * 4 + 3] = al[i];
+    cx.putImageData(id, 0, 0);
+    const out = trim(cv) || cv;
+    return { canvas:out, spread:spread, fg:kept / N, fill:kept / Math.max(1, out.width * out.height), already:false };
+  }
+
+  // ---- the picture of one piece: a cut-out when the photo allows it, otherwise the photo itself hangs on the hook ----
+  const loadImg = (u, cors)=> new Promise((res, rej)=>{ const im = new Image(); if(cors) im.crossOrigin = 'anonymous'; im.onload = ()=> res(im); im.onerror = ()=> rej(new Error('load')); im.src = u; });
+  const loadCors = u => loadImg(u, true).catch(()=>{
+    const o = String(u).replace(/\/upload\/f_auto,q_auto,w_\d+,c_limit\//, '/upload/');
+    if(o === u) throw new Error('load');
+    return loadImg(o, true);
+  });
+  const toUrl = cv => new Promise(res => { try{ cv.toBlob(b => res(b ? URL.createObjectURL(b) : cv.toDataURL('image/png')), 'image/png'); }catch(e){ res(cv.toDataURL('image/png')); } });
+  const nextTurn = ()=> new Promise(r => (window.requestIdleCallback ? requestIdleCallback(()=> r(), { timeout:160 }) : setTimeout(r, 30)));
+  function makeAsset(p){
+    const photo = productImg(p, 320, 400);
+    const src = p.railImage ? cdnImg(p.railImage, 700) : photo;
+    return loadCors(src).then(im => {
+      let r = null;
+      try{ r = matte(im); }catch(e){ r = null; }
+      const good = r && (r.already || (r.fg >= 0.04 && r.fg <= 0.85 && r.spread <= 34 && r.fill >= 0.32));
+      if(!good) return { kind:'photo', src:photo, asp:0.8 };
+      return toUrl(r.canvas).then(u => ({ kind:'cut', src:u, asp:r.canvas.width / r.canvas.height }));
+    }, ()=> ({ kind:'photo', src:photo, asp:0.8 }));
+  }
+  function assetOf(i){
+    const p = list[i]; if(!p) return Promise.resolve(null);
+    const key = p.seed + '|' + (p.railImage || (p.images && p.images[0]) || p.imageUrl || '');
+    if(!assets.has(key)) assets.set(key, makeAsset(p));
+    return assets.get(key);
+  }
+  function paintAsset(i, a){
+    if(!a) return;
+    for(let k = i; k < K; k += n){
+      const o = els[k]; if(!o) continue;
+      o.asset = a;
+      const box = o.root.querySelector('.rl2-box');
+      box.innerHTML = '<img class="rl2-pic" alt="' + esc(list[i].name) + '" src="' + esc(a.src) + '" draggable="false" decoding="async">';
+      o.root.classList.remove('sk'); o.root.classList.toggle('photo', a.kind === 'photo');
+      sizeItem(k);
+    }
+  }
+  async function fillAll(myGen){
+    const order = []; for(let a = 0; a < n; a++){ const i = a % 2 ? n - Math.ceil(a / 2) : a / 2; if(order.indexOf(i) < 0) order.push(i); }   // the middle first, then outwards
+    for(const i of order){
+      if(myGen !== gen) return;
+      while(drag && drag.moved){ await new Promise(r => setTimeout(r, 140)); if(myGen !== gen) return; }
+      let a = null; try{ a = await assetOf(i); }catch(e){ a = null; }
+      if(myGen !== gen) return;
+      paintAsset(i, a);
+      await nextTurn();
+    }
+  }
+
+  // ---- the ring of pieces: the list is repeated if the screen is wider than the list ----
+  function itemHTML(k){
+    return '<div class="rl2-it sk" data-k="' + k + '">' +
+      '<svg class="rl2-hook" viewBox="-7 -6 14 36" aria-hidden="true"><path d="M0 30V0C0 -6 7 -6 7 0"/></svg>' +
+      '<div class="rl2-turn"><div class="rl2-box"></div></div></div>';
+  }
+  function ringSize(){ const need = Math.ceil((W + 2.4 * SP) / SP) + 1; return Math.max(n, n * Math.ceil(need / Math.max(1, n))); }
+  function build(){
+    loaded = true;
+    const src = (typeof products !== 'undefined' && products ? products : []).slice(0, MAXN);
+    const s = src.map(p => p.seed + '|' + (p.railImage || (p.images && p.images[0]) || p.imageUrl || '')).join('~');
+    if(s === sig && els.length) return;
+    sig = s; list = src; n = list.length;
+    root.hidden = n === 0;
+    gen++; sel = -1; root.classList.remove('has-sel'); mode = 'idle'; vel = 0;
+    measure();
+    K = n ? ringSize() : 0;
+    track.innerHTML = Array.from({ length:K }, (_, k) => itemHTML(k)).join('');
+    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false }));
+    pos = 0; tgt = 0;
+    els.forEach((o, k)=> sizeItem(k));
+    render();
+    if(n){ const g = gen; setTimeout(()=> fillAll(g), 400); }          // let the first paint and the intro finish before the pictures are prepared
+  }
+  // before the catalogue arrives: a few grey shapes on the rod, so the page does not jump when the pieces come in
+  function skeleton(){
+    measure(); K = 7; n = 0; list = [];
+    track.innerHTML = Array.from({ length:K }, (_, k) => itemHTML(k)).join('');
+    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false }));
+    els.forEach((o, k)=> sizeItem(k)); render();
+  }
+
+  // ---- where everything is: one line, hooks on the curve ----
+  function render(){
+    if(!K) return;
+    const half = W / 2 + SP * 1.15;
+    for(let k = 0; k < K; k++){
+      const o = els[k]; let d = k - pos; d -= K * Math.round(d / K);
+      const dx = d * SP;
+      if(Math.abs(dx) > half){ if(!o.off){ o.off = true; o.root.classList.add('off'); } continue; }
+      if(o.off){ o.off = false; o.root.classList.remove('off'); }
+      const x = W / 2 + dx, t = (x + 20) / (W + 40), y = Y0 + 4 * SAG * t * (1 - t);        // the rod is a parabola: y follows x
+      o.root.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+    }
+  }
+  function kick(){ if(running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
+  function tick(now){
+    let dt = (now - last) / 1000; last = now; dt = clamp(dt, 0.001, 0.034);
+    if(mode === 'coast'){
+      pos += vel * dt; vel *= Math.exp(-FR * dt);
+      if(Math.abs(vel) < 1.8){ mode = 'snap'; tgt = vel >= 0 ? Math.ceil(pos - 0.04) : Math.floor(pos + 0.04); }
+    }
+    if(mode === 'snap'){
+      const sub = Math.max(1, Math.ceil(dt / 0.008)), h = dt / sub;
+      for(let s = 0; s < sub; s++){ vel += (KS * (tgt - pos) - CS * vel) * h; pos += vel * h; }
+      if(Math.abs(tgt - pos) < 0.0006 && Math.abs(vel) < 0.02){ pos = tgt; vel = 0; mode = 'idle'; }
+    }
+    render();
+    if(mode === 'idle'){ running = false; return; }
+    requestAnimationFrame(tick);
+  }
+  function snapTo(t){
+    tgt = t;
+    if(!motionOn()){ pos = tgt; vel = 0; mode = 'idle'; render(); return; }
+    mode = 'snap'; kick();
+  }
+
+  // ---- looking closer ----
+  function select(k){
+    sel = k; root.classList.add('has-sel');
+    els.forEach((o, i)=> o.root.classList.toggle('sel', i === k));
+    pill.tabIndex = 0;
+    snapTo(k + K * Math.round((pos - k) / K));                      // slide it to the middle of the rod, straight along the line
+  }
+  function unselect(){
+    if(sel < 0) return;
+    if(els[sel]) els[sel].root.classList.remove('sel');
+    sel = -1; root.classList.remove('has-sel'); pill.tabIndex = -1;
+  }
+  function openDetail(k){
+    const p = list[mod(k, n)]; if(!p) return;
+    openProductDetail(p.seed);
+  }
+
+  // ---- touch / mouse ----
+  stage.addEventListener('pointerdown', e=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!n || (e.target.closest && e.target.closest('.rl2-pill'))) return;
+    const moving = mode === 'coast' || mode === 'snap';
+    if(moving){ mode = 'idle'; vel = 0; }                              // a touch stops a gliding rail
+    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, p0:pos, moved:false, interrupted:moving, pts:[[performance.now(), e.clientX]] };
+  });
+  stage.addEventListener('pointermove', e=>{
+    if(!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(!drag.moved){
+      if(Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.moved = true; mode = 'drag'; stage.classList.add('drag');
+      unselect();                                                      // sliding turns every piece side-on again
+      try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+      kick();
+    }
+    pos = drag.p0 - dx / SP;
+    const now = performance.now(); drag.pts.push([now, e.clientX]);
+    while(drag.pts.length > 5 || (drag.pts.length > 1 && now - drag.pts[0][0] > 90)) drag.pts.shift();
+  });
+  function endDrag(e, cancelled){
+    if(!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    stage.classList.remove('drag');
+    try{ stage.releasePointerCapture(e.pointerId); }catch(_){}
+    if(d.moved){
+      const now = performance.now(), a = d.pts[0], b = d.pts[d.pts.length - 1];
+      let v = 0; if(now - b[0] < 90 && b[0] > a[0]) v = -((b[1] - a[1]) / SP) / ((b[0] - a[0]) / 1000);
+      vel = clamp(v, -14, 14);
+      if(!motionOn()){ snapTo(Math.round(pos + vel * 0.12)); return; }
+      if(Math.abs(vel) > 2.2){ mode = 'coast'; kick(); }
+      else snapTo(Math.abs(vel) < 0.6 ? Math.round(pos) : (vel > 0 ? Math.ceil(pos - 0.04) : Math.floor(pos + 0.04)));
+      return;
+    }
+    if(cancelled) return;
+    if(d.interrupted){ snapTo(Math.round(pos)); return; }
+    const it = e.target && e.target.closest ? e.target.closest('.rl2-it') : null;                     // a tap
+    if(!it || it.classList.contains('sk')){ unselect(); return; }
+    const k = +it.dataset.k;
+    if(k === sel) openDetail(k); else select(k);
+  }
+  stage.addEventListener('pointerup', e=> endDrag(e, false));
+  stage.addEventListener('pointercancel', e=> endDrag(e, true));
+  pill.addEventListener('click', ()=>{ if(sel >= 0) openDetail(sel); });
+  stage.addEventListener('keydown', e=>{
+    if(!n) return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); unselect(); snapTo(Math.round(pos) + (e.key === 'ArrowRight' ? 1 : -1)); }
+    else if(e.key === 'Enter' || e.key === ' '){
+      if(e.target === pill) return;
+      e.preventDefault(); const k = mod(Math.round(pos), K); if(sel === k) openDetail(k); else select(k);
+    }
+    else if(e.key === 'Escape'){ unselect(); }
+  });
+  let wheelAt = 0;
+  stage.addEventListener('wheel', e=>{
+    if(!n || Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return;
+    e.preventDefault();
+    const t = performance.now(); if(t - wheelAt < 340) return; wheelAt = t;
+    unselect(); snapTo(Math.round(pos) + (e.deltaX > 0 ? 1 : -1));
+  }, { passive:false });
+
+  // ---- hooks ----
+  window.renderRail2 = build;
+  window.__rail2 = { get pos(){ return pos; }, get sel(){ return sel; }, get K(){ return K; }, get n(){ return n; }, get mode(){ return mode; }, get running(){ return running; }, get SP(){ return SP; }, get W(){ return W; }, get H(){ return H; }, get SAG(){ return SAG; }, els:()=> els, assetsReady:()=> Promise.all(Array.from({ length:n }, (_, i) => assetOf(i))) };
+  if('ResizeObserver' in window) new ResizeObserver(()=>{
+    const w = stage.clientWidth;
+    if(!w || w === stage.__w) return;
+    stage.__w = w; measure();
+    if(n && ringSize() !== K){ sig = ''; build(); return; }
+    render();
+  }).observe(stage);
+  if(typeof products !== 'undefined' && products && products.length) build(); else skeleton();
 })();
 
   // =========================================================
