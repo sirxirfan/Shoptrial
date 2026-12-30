@@ -277,24 +277,42 @@
     font-size:11px; cursor:pointer; line-height:1;
   }
 
-  /* ---------------- 3D RACK CUT-OUT ---------------- */
-  .rail-box{ border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:14px; background:var(--surface); }
-  .rail-prev{
-    min-height:120px; max-height:260px; border-radius:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:10px;
-    background-color:#fff; background-image:linear-gradient(45deg,#E9ECF1 25%,transparent 25%),linear-gradient(-45deg,#E9ECF1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E9ECF1 75%),linear-gradient(-45deg,transparent 75%,#E9ECF1 75%);
-    background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0;
+  /* ---------------- Categories (circles on the store's Home page) ---------------- */
+  .cg-row{ display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding:12px 0; border-top:1px solid var(--line); }
+  .cg-row:first-child{ border-top:0; padding-top:2px; }
+  .cg-thumbwrap{ position:relative; flex:0 0 auto; width:56px; height:56px; }
+  .cg-thumb{ width:56px; height:56px; padding:0; border:0; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:var(--blue-tint); color:var(--blue-dark); font-weight:800; font-size:20px; line-height:1; font-family:inherit; cursor:pointer; box-shadow:inset 0 0 0 1px var(--line); }
+  .cg-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cg-thumb:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+  .cg-badge{ position:absolute; right:-3px; bottom:-3px; width:22px; height:22px; border-radius:50%; background:var(--blue); color:#fff; display:grid; place-items:center; box-shadow:0 0 0 2px var(--surface, #fff); pointer-events:none; }
+  .cg-note{ display:none; color:var(--muted); font-size:12.5px; line-height:1.45; margin:-4px 0 12px; padding:10px 12px; border-radius:10px; background:var(--blue-tint); }
+  .cg-editing{ display:flex; flex-direction:column; gap:8px; }
+  .cg-edit{ margin:0; }
+  .cg-editbtns{ display:flex; gap:8px; }
+  .cg-editbtns .btn-blue, .cg-editbtns .btn-ghost{ padding:8px 16px; font-size:12.5px; }
+  .cg-info{ flex:1 1 120px; min-width:0; }
+  .cg-name{ font-weight:700; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cg-sub{ color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .cg-actions{ display:flex; flex-wrap:wrap; gap:6px; margin-left:auto; }
+  .cg-actions .btn-ghost{ padding:8px 12px; font-size:12.5px; }
+  .cg-actions .btn-ghost[disabled]{ opacity:.35; pointer-events:none; }
+  .cg-actions .cg-mv{ padding:8px 10px; display:inline-flex; align-items:center; }
+  .cg-seed{ display:none; text-align:center; padding:8px 0 4px; }
+  .cg-seed p{ color:var(--muted); font-size:13px; margin:0 0 12px; }
+  .cg-pick{ display:flex; align-items:center; gap:10px; margin:0 0 14px; font-size:12.5px; color:var(--muted); }
+  .cg-pick span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #catStatus{ display:none; font-size:12.5px; line-height:1.45; margin:12px 0 0; }
+  .cg-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .cg-chip{ position:relative; cursor:pointer; }
+  .cg-chip input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .cg-chip span{ display:block; padding:8px 14px; border:1px solid var(--line); border-radius:999px; font-size:13px; font-weight:600; background:var(--surface); transition:background .15s, color .15s, border-color .15s; }
+  .cg-chip input:checked + span{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  .cg-chip input:focus-visible + span{ outline:2px solid var(--blue); outline-offset:2px; }
+  .cg-hint{ color:var(--muted); font-size:12px; margin:-2px 0 8px; }
+  @media (max-width:640px){
+    .cg-actions{ flex:1 1 100%; margin-left:0; }
+    .cg-actions .danger{ margin-left:auto; }
   }
-  .rail-prev canvas, .rail-prev img{ max-width:100%; max-height:260px; display:block; }
-  .rail-empty{ color:var(--muted); font-size:12px; padding:18px; text-align:center; line-height:1.5; background:rgba(255,255,255,.85); border-radius:8px; margin:10px; }
-  .rail-row{ display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
-  .rail-row .btn-ghost{ flex:1; padding:9px 10px; font-size:12.5px; min-width:0; }
-  .rail-row select.form-input{ flex:1; min-width:0; padding:9px 10px; }
-  .rail-sl{ display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; }
-  .rail-sl input{ flex:1; }
-  .rail-sl b{ width:26px; text-align:right; color:var(--ink); font-weight:700; }
-  .rail-note{ font-size:11.5px; color:var(--muted); line-height:1.55; }
-  .rail-note.warn{ color:#B45309; }
-  .rail-note.ok{ color:#047857; }
 
   /* ---------------- TABLE (Customers) ---------------- */
   .simple-table{ width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
@@ -368,6 +386,10 @@
         <div class="sb-item" data-page="products">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
           Products
+        </div>
+        <div class="sb-item" data-page="categories">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="3.5"/><circle cx="17.5" cy="6.5" r="3.5"/><circle cx="6.5" cy="17.5" r="3.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+          Categories
         </div>
         <div class="sb-item" data-page="customers">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -448,6 +470,27 @@
           <div class="products-grid" id="productsGrid"></div>
         </section>
 
+        <!-- CATEGORIES -->
+        <section class="admin-page" id="page-categories">
+          <div class="panel">
+            <div class="panel-heading">Home page categories</div>
+            <p style="color:var(--muted); font-size:12.5px; margin:-6px 0 14px;">These circles sit under the rail on the Home page, in this order. Tap a photo to change it, use Rename to change the name, or add your own category below. Tapping a circle in the store shows the products you ticked for it.</p>
+            <p class="cg-note" id="catNote">Men, Boys, Women and Kids are the store's starting categories. Change any of them and they are saved right away.</p>
+            <div id="catList"></div>
+            <input type="file" id="catRowFile" accept="image/*" style="display:none;">
+          </div>
+          <div class="panel">
+            <div class="panel-heading">Add a category</div>
+            <div class="form-label">Name</div>
+            <input class="form-input" id="catName" type="text" maxlength="24" placeholder="e.g. Sneakers" autocomplete="off">
+            <div class="form-label">Photo (optional)</div>
+            <input type="file" id="catFile" accept="image/*" style="display:none;">
+            <div class="cg-pick"><button class="btn-ghost" id="catPickBtn" type="button">Choose photo</button><span id="catPhotoName">No photo: the store shows an icon</span></div>
+            <button class="btn-blue" id="catAddBtn" type="button" style="width:100%;">Add category</button>
+            <div id="catStatus" role="status"></div>
+          </div>
+        </section>
+
         <!-- CUSTOMERS -->
         <section class="admin-page" id="page-customers">
           <div class="table-wrap">
@@ -514,29 +557,6 @@
         </div>
         <div class="image-thumb-row" id="imageThumbRow"></div>
         <div id="uploadStatus" style="display:none;"></div>
-        <div class="form-label">3D rack cut-out (optional)</div>
-        <div class="rail-box" id="railBox">
-          <div class="rail-prev" id="railPrev"><span class="rail-empty">No cut-out yet. This piece hangs as a framed photo on the rack.</span></div>
-          <input type="file" id="railFile" accept="image/*" style="display:none;">
-          <div class="rail-row">
-            <button type="button" class="btn-ghost" id="railUploadBtn">Upload PNG</button>
-            <button type="button" class="btn-ghost" id="railAutoBtn">Auto cut-out</button>
-            <button type="button" class="btn-ghost danger" id="railClearBtn">Remove</button>
-          </div>
-          <div id="railTune" style="display:none;">
-            <div class="rail-row">
-              <select class="form-input" id="railSrc" style="margin:0;"></select>
-              <select class="form-input" id="railCrop" style="margin:0;">
-                <option value="full">Whole photo</option>
-                <option value="left">Left half only</option>
-                <option value="right">Right half only</option>
-              </select>
-            </div>
-            <label class="rail-sl">Background match <input type="range" id="railTol" min="8" max="110" value="42"><b id="railTolV">42</b></label>
-            <label class="rail-sl">Edge softness <input type="range" id="railSoft" min="0" max="3" step="1" value="1"><b id="railSoftV">1</b></label>
-          </div>
-          <div class="rail-note" id="railMsg">Best: a transparent PNG of the piece, front view. iPhone: press and hold the product in the photo, tap Share, Save to Files, then upload it from Files. Auto cut-out only works on plain, evenly lit backgrounds.</div>
-        </div>
         <div class="form-label">Product name</div>
         <input class="form-input" id="pName" type="text" placeholder="Product name" required>
         <div class="form-label">Category</div>
@@ -547,6 +567,9 @@
           <option value="Men">Men</option>
           <option value="Women">Women</option>
         </select>
+        <div class="form-label">Show in categories</div>
+        <div class="cg-hint">Tick where this piece appears on the Home page circles.</div>
+        <div class="cg-chips" id="pCats"></div>
         <div class="form-label">Color</div>
         <select class="form-input" id="pColor">
           <option>Black</option><option>White</option><option>Grey</option><option>Navy</option>
@@ -680,7 +703,7 @@
   document.getElementById('sbLogoutBtn').onclick = ()=> auth.signOut();
 
   // ---- sidebar nav ----
-  const pageTitles = { dashboard:'Dashboard', orders:'Orders', products:'Products', customers:'Customers', banner:'Banner' };
+  const pageTitles = { dashboard:'Dashboard', orders:'Orders', products:'Products', customers:'Customers', banner:'Banner', categories:'Categories' };
   document.querySelectorAll('.sb-item').forEach(item=>{
     item.addEventListener('click', ()=>{
       document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
@@ -694,6 +717,7 @@
       if(item.dataset.page==='products'){ loadProducts(); }
       if(item.dataset.page==='customers'){ loadCustomers(); }
       if(item.dataset.page==='banner'){ loadBanner(); }
+      if(item.dataset.page==='categories'){ CatAdmin.load(); }
     });
   });
   document.getElementById('hamburgerBtn').onclick = ()=>{
@@ -889,7 +913,7 @@
           </div>
           <div class="pc-body">
             <div class="pc-name">${p.name}</div>
-            <div class="pc-sub">${p.cat} · ₹${p.price} · Stock: ${stock}${p.railImage ? ' · on 3D rack' : ''}</div>
+            <div class="pc-sub">${p.cat} · ₹${p.price} · Stock: ${stock}${Array.isArray(p.categories) && p.categories.length ? ' · ' + p.categories.join(', ') : ''}</div>
             <div class="pc-stats">
               <div><div class="v">${sold}</div><div class="l">Sold</div></div>
               <div><div class="v">₹${revenue}</div><div class="l">Revenue</div></div>
@@ -942,249 +966,220 @@
     });
   }
 
-
-  // ---------------------------------------------------------------
-  // 3D rack cut-out: a transparent PNG of the piece, shown hanging on the home-page rack.
-  // Two ways in: upload a ready PNG, or "Auto cut-out" (flood-fills the plain studio background from the edges, all in the browser, nothing is sent anywhere until Save).
-  // ---------------------------------------------------------------
-  const RailCut = (function(){
+  // ---------------- Home page categories (the circles on the store's Home page, under the rail) ----------------
+  const CatAdmin = (function(){
+    const DEFAULTS = ['Men', 'Boys', 'Women', 'Kids'];
+    const key = s => String(s == null ? '' : s).trim().toLowerCase();
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const $ = id => document.getElementById(id);
-    const MAXW = 900;                                   // working / output size (long side, px)
-    const S = { blob:null, url:'', dirty:false, imgs:{}, timer:0, busy:0 };
+    const CHEV_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>';
+    const CHEV_DN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    const PENCIL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    let list = null;            // [{id, name, image, order, virtual?}] once loaded. An empty store shows the four starting categories as "virtual" rows until the first change
+    let prods = [];
+    let loading = null;
+    let pickFile = null;        // photo chosen in the "Add a category" form
+    let photoFor = -1;          // row waiting for a new photo
+    let editing = -1;           // row being renamed
 
-    function say(msg, kind){ const m = $('railMsg'); if(!m) return; m.textContent = msg; m.className = 'rail-note' + (kind ? ' ' + kind : ''); }
+    const names = () => (list && list.length) ? list.map(c => c.name) : DEFAULTS.slice();
+    // same rule as the store: tagged products use their list, older ones fall back to gender
+    const legacy = p => { const g = key(p && p.gender); return g === 'men' ? ['Men'] : g === 'women' ? ['Women'] : g === 'unisex' ? ['Men', 'Women'] : []; };
+    const inCat = (p, name) => (Array.isArray(p.categories) ? p.categories : legacy(p)).some(c => key(c) === key(name));
 
-    // box blur (edge-replicating) for the alpha softening
-    function boxBlur(src, w, h, r){
-      if(r < 1) return src;
-      const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h), k = 2 * r + 1;
-      for(let y = 0; y < h; y++){
-        const row = y * w; let acc = 0;
-        for(let x = -r; x <= r; x++) acc += src[row + Math.min(w - 1, Math.max(0, x))];
-        for(let x = 0; x < w; x++){
-          tmp[row + x] = (acc / k + 0.5) | 0;
-          acc += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
-        }
-      }
-      for(let x = 0; x < w; x++){
-        let acc = 0;
-        for(let y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
-        for(let y = 0; y < h; y++){
-          out[y * w + x] = (acc / k + 0.5) | 0;
-          acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
-        }
-      }
-      return out;
+    function say(msg, bad){ const b = $('catStatus'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; b.style.color = bad ? '#DC2626' : 'var(--muted)'; }
+    function fail(err){
+      console.warn(err);
+      const denied = err && (err.code === 'permission-denied' || /permission|insufficient/i.test(err.message || ''));
+      say(denied ? "Firestore blocked this. In Firebase, open Firestore, then Rules, and allow the 'categories' collection like 'products' (public read, admin write)."
+                 : 'Failed: ' + ((err && err.message) || 'something went wrong.'), true);
     }
-
-    // crop a canvas to the visible (alpha) pixels, with a small margin
-    function trim(cv){
-      const w = cv.width, h = cv.height, d = cv.getContext('2d', { willReadFrequently:true }).getImageData(0, 0, w, h).data;
-      let x0 = w, y0 = h, x1 = -1, y1 = -1;
-      for(let y = 0; y < h; y++){
-        for(let x = 0; x < w; x++){
-          if(d[(y * w + x) * 4 + 3] > 12){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
-        }
-      }
-      if(x1 < 0) return null;
-      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02);
-      x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
-      const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
-      out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
-      return out;
+    function cloudOK(){
+      if(CLOUDINARY_CLOUD_NAME === 'your-cloud-name'){ alert('Photo upload needs Cloudinary set up first. Paste your cloud name and upload preset into the code (see the comments near ADMIN_EMAIL).'); return false; }
+      return true;
     }
-
-    // plain-background matte: flood-fill from the border, keep the big pieces, soften the edge
-    function matte(img, o){
-      const tol = +o.tol || 42, soft = Math.max(0, Math.round(o.soft == null ? 1 : o.soft)), crop = o.crop || 'full';
-      const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
-      let sx = 0, cw = sw;
-      if(crop === 'left') cw = Math.round(sw / 2);
-      else if(crop === 'right'){ sx = Math.round(sw / 2); cw = sw - sx; }
-      const sc = Math.min(1, MAXW / Math.max(cw, sh));
-      const w = Math.max(2, Math.round(cw * sc)), h = Math.max(2, Math.round(sh * sc)), N = w * h;
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const cx = cv.getContext('2d', { willReadFrequently:true });
-      cx.drawImage(img, sx, 0, cw, sh, 0, 0, w, h);
-      let id;
-      try{ id = cx.getImageData(0, 0, w, h); }catch(e){ const er = new Error('blocked'); er.code = 'cors'; throw er; }
-      const d = id.data;
-
-      // background colour = median of the outer ring
-      const ring = Math.max(2, Math.round(Math.min(w, h) * 0.012));
-      const rs = [], gs = [], bs = []; let see = 0, tot = 0;
-      const take = i => { const k = i * 4; tot++; if(d[k + 3] < 200) return; see++; rs.push(d[k]); gs.push(d[k + 1]); bs.push(d[k + 2]); };
-      for(let y = 0; y < h; y++){
-        if(y < ring || y >= h - ring){ for(let x = 0; x < w; x++) take(y * w + x); }
-        else { for(let x = 0; x < ring; x++){ take(y * w + x); take(y * w + w - 1 - x); } }
-      }
-      if(see < tot * 0.4){                                  // the picture already has a transparent background
-        const t0 = trim(cv); return { canvas:t0 || cv, spread:0, fg:1, already:true };
-      }
-      const med = a => { const c = a.slice().sort((p, q) => p - q); return c[c.length >> 1]; };
-      const br = med(rs), bgc = med(gs), bb = med(bs);
-      let sp = 0, sn = 0;
-      for(let i = 0; i < rs.length; i += 5){ const dr = rs[i] - br, dg = gs[i] - bgc, db = bs[i] - bb; sp += Math.sqrt(dr * dr + dg * dg + db * db); sn++; }
-      const spread = sn ? sp / sn : 0;
-
-      const T2 = tol * tol, TW = tol * 2.2, TW2 = TW * TW, L2 = (tol * 0.38) * (tol * 0.38);
-      const bgm = new Uint8Array(N), q = new Int32Array(N);
-      let qh = 0, qt = 0;
-      const dBg = i => { const k = i * 4, dr = d[k] - br, dg = d[k + 1] - bgc, db = d[k + 2] - bb; return dr * dr + dg * dg + db * db; };
-      const dPx = (i, j) => { const a = i * 4, c = j * 4, dr = d[a] - d[c], dg = d[a + 1] - d[c + 1], db = d[a + 2] - d[c + 2]; return dr * dr + dg * dg + db * db; };
-      const seed = i => { if(!bgm[i] && dBg(i) < T2){ bgm[i] = 1; q[qt++] = i; } };
-      for(let x = 0; x < w; x++){ seed(x); seed((h - 1) * w + x); }
-      for(let y = 0; y < h; y++){ seed(y * w); seed(y * w + w - 1); }
-      const grow = (n, p) => { if(!bgm[n]){ const e = dBg(n); if(e < T2 || (e < TW2 && dPx(n, p) < L2)){ bgm[n] = 1; q[qt++] = n; } } };
-      while(qh < qt){
-        const p = q[qh++], x = p % w, y = (p / w) | 0;
-        if(x > 0) grow(p - 1, p);
-        if(x < w - 1) grow(p + 1, p);
-        if(y > 0) grow(p - w, p);
-        if(y < h - 1) grow(p + w, p);
-      }
-
-      // foreground = everything the flood did not reach; drop specks and shadows, keep every big piece
-      const fg = new Uint8Array(N); for(let i = 0; i < N; i++) fg[i] = bgm[i] ? 0 : 1;
-      const lab = new Int32Array(N), areas = [0]; let nl = 0;
-      for(let s0 = 0; s0 < N; s0++){
-        if(!fg[s0] || lab[s0]) continue;
-        nl++; let a = 0; qh = 0; qt = 0; q[qt++] = s0; lab[s0] = nl;
-        while(qh < qt){
-          const p = q[qh++], x = p % w, y = (p / w) | 0; a++;
-          if(x > 0 && fg[p - 1] && !lab[p - 1]){ lab[p - 1] = nl; q[qt++] = p - 1; }
-          if(x < w - 1 && fg[p + 1] && !lab[p + 1]){ lab[p + 1] = nl; q[qt++] = p + 1; }
-          if(y > 0 && fg[p - w] && !lab[p - w]){ lab[p - w] = nl; q[qt++] = p - w; }
-          if(y < h - 1 && fg[p + w] && !lab[p + w]){ lab[p + w] = nl; q[qt++] = p + w; }
-        }
-        areas[nl] = a;
-      }
-      let maxA = 0; for(let l = 1; l <= nl; l++) if(areas[l] > maxA) maxA = areas[l];
-      const keepMin = Math.max(maxA * 0.2, N * 0.004);
-      let kept = 0;
-      for(let i = 0; i < N; i++){ if(fg[i] && areas[lab[i]] < keepMin) fg[i] = 0; else if(fg[i]) kept++; }
-
-      // erode one pixel (removes the background-coloured fringe), then soften
-      const er = new Uint8Array(N);
-      for(let y = 0; y < h; y++){
-        for(let x = 0; x < w; x++){
-          const i = y * w + x;
-          er[i] = (fg[i] && x > 0 && x < w - 1 && y > 0 && y < h - 1 && fg[i - 1] && fg[i + 1] && fg[i - w] && fg[i + w]) ? 255 : 0;
-        }
-      }
-      const al = boxBlur(er, w, h, soft);
-      for(let i = 0; i < N; i++) d[i * 4 + 3] = al[i];
-      cx.putImageData(id, 0, 0);
-      return { canvas:trim(cv) || cv, spread:spread, fg:kept / N, already:false };
-    }
-
-    // a ready-made PNG: scale down, trim the empty margin, report if it is really transparent
-    function prepared(img){
-      const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
-      const sc = Math.min(1, MAXW / Math.max(sw, sh));
-      const cv = document.createElement('canvas'); cv.width = Math.max(2, Math.round(sw * sc)); cv.height = Math.max(2, Math.round(sh * sc));
-      const cx = cv.getContext('2d', { willReadFrequently:true });
-      cx.drawImage(img, 0, 0, cv.width, cv.height);
-      const d = cx.getImageData(0, 0, cv.width, cv.height).data;
-      let clear = 0; for(let i = 3; i < d.length; i += 16) if(d[i] < 250) clear++;
-      const frac = clear / (d.length / 16);
-      return { canvas:trim(cv) || cv, clearFrac:frac };
-    }
-
-    function loadImg(src){
-      return new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => rej(new Error('load')); im.src = src; });
-    }
-    function slim(u){                                    // ask Cloudinary for a smaller copy of the photo, plain JPG (faster, still CORS-readable)
-      const m = typeof u === 'string' && u.match(/^(https:\/\/res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(.+)$/);
-      return m ? m[1] + 'w_900,c_limit,f_jpg/' + m[2] : u;
-    }
-    function sources(){
-      const a = [];
-      (typeof keptExistingImages !== 'undefined' ? keptExistingImages : []).forEach(u => a.push({ url:u, key:'u:' + u }));
-      (typeof newImageFiles !== 'undefined' ? newImageFiles : []).forEach(f => a.push({ file:f, key:'f:' + f.name + ':' + f.size + ':' + f.lastModified }));
-      return a;
-    }
-    function getImg(s){
-      if(S.imgs[s.key]) return Promise.resolve(S.imgs[s.key]);
-      const src = s.file ? URL.createObjectURL(s.file) : slim(s.url);
-      return loadImg(src).then(im => { S.imgs[s.key] = im; return im; });
-    }
-
-    function show(node){ const p = $('railPrev'); p.innerHTML = ''; p.appendChild(node); }
-    function empty(){ $('railPrev').innerHTML = '<span class="rail-empty">No cut-out yet. This piece hangs as a framed photo on the rack.</span>'; }
-    function setResult(cv){
-      show(cv); S.dirty = true; S.url = '';
-      S.blob = new Promise(res => cv.toBlob(res, 'image/png'));        // Save waits for this
-    }
-    function paintCurrent(){
-      if(S.url){ const im = new Image(); im.src = S.url; show(im); } else empty();
-    }
-
-    // ---- auto cut-out ----
-    function fillSources(){
-      const sel = $('railSrc'), list = sources(), keep = sel.value;
-      sel.innerHTML = list.map((s, i) => '<option value="' + i + '">Photo ' + (i + 1) + '</option>').join('');
-      if(keep && +keep < list.length) sel.value = keep;
-      return list;
-    }
-    function run(){
-      const list = fillSources();
-      if(!list.length){ say('Add a product photo first (top of this form), then try again.', 'warn'); return; }
-      const s = list[+$('railSrc').value || 0], ticket = ++S.busy;
-      say('Cutting out…');
-      getImg(s).then(im => {
-        if(ticket !== S.busy) return;
-        const r = matte(im, { tol:+$('railTol').value, soft:+$('railSoft').value, crop:$('railCrop').value });
-        setResult(r.canvas);
-        if(r.already) say('This photo already has a transparent background, so it is used as it is.', 'ok');
-        else if(r.fg < 0.04) say('Almost everything was removed: the piece is too close to the background colour. Lower "Background match", or upload a PNG instead.', 'warn');
-        else if(r.fg > 0.85) say('Very little was removed: the background is not plain. Raise "Background match", or upload a PNG instead.', 'warn');
-        else if(r.spread > 28) say('The background is not an even colour, so edges may be rough. Check the preview, or upload a PNG instead.', 'warn');
-        else say('Check the preview. It is saved when you press Save.', 'ok');
-      }).catch(e => {
-        if(ticket !== S.busy) return;
-        say(e && e.code === 'cors' || (e && e.message === 'blocked')
-          ? 'The browser blocked reading this photo. Pick the photo from your phone again (not the saved one), or upload a PNG.'
-          : 'Could not open that photo. Try again or upload a PNG.', 'warn');
+    function fetchAll(){
+      return Promise.all([db.collection('categories').get(), db.collection('products').get()]).then(([cs, ps]) => {
+        list = cs.docs.map(d => { const x = d.data() || {}; return { id:d.id, name:String(x.name || '').trim(), image:x.image || '', order:Number(x.order) || 0 }; })
+          .filter(c => c.name).sort((a, b) => a.order - b.order);
+        if(!list.length) list = DEFAULTS.map((name, i) => ({ id:'', virtual:true, name, image:'', order:i + 1 }));
+        prods = ps.docs.map(d => ({ seed:d.id, ...d.data() }));
       });
     }
-    function later(){ clearTimeout(S.timer); S.timer = setTimeout(run, 160); }
-
-    // ---- wiring ----
-    function wire(){
-      $('railAutoBtn').onclick = () => { $('railTune').style.display = 'block'; run(); };
-      ['railTol', 'railSoft'].forEach(id => $(id).addEventListener('input', () => { $(id + 'V').textContent = $(id).value; if($('railTune').style.display !== 'none') later(); }));
-      ['railSrc', 'railCrop'].forEach(id => $(id).addEventListener('change', run));
-      $('railUploadBtn').onclick = () => $('railFile').click();
-      $('railFile').addEventListener('change', () => {
-        const f = $('railFile').files[0]; $('railFile').value = ''; if(!f) return;
-        const u = URL.createObjectURL(f);
-        loadImg(u).then(im => {
-          const r = prepared(im);
-          $('railTune').style.display = 'none';
-          setResult(r.canvas);
-          if(r.clearFrac < 0.02) say('This picture has no transparent area, so it would look like a plain photo on the rack. Use a transparent PNG, or try Auto cut-out.', 'warn');
-          else say('Looks good. It is saved when you press Save.', 'ok');
-        }).catch(() => say('Could not open that file.', 'warn')).then(() => URL.revokeObjectURL(u));
-      });
-      $('railClearBtn').onclick = () => {
-        S.busy++; S.blob = null; S.dirty = true; S.url = '';
-        $('railTune').style.display = 'none'; empty(); say('Removed. This piece will hang as a framed photo. Press Save to apply.', '');
-      };
+    function ensure(){ return list ? Promise.resolve() : (loading = loading || fetchAll().catch(e => { loading = null; throw e; })); }
+    // the four starting categories exist only on screen until the first change: this saves them (ids men, boys, women, kids) so the change has something to land on
+    function saved(){
+      if(!list || !list.some(c => c.virtual)) return Promise.resolve();
+      const rows = list.map((c, i) => ({ id:key(c.name), name:c.name, image:c.image || '', order:i + 1 }));
+      const batch = db.batch();
+      rows.forEach(r => batch.set(db.collection('categories').doc(r.id), { name:r.name, image:r.image, order:r.order }));
+      return batch.commit().then(() => { list = rows; });
     }
-    let wired = false;
-    function ensure(){ if(!wired && $('railBox')){ wire(); wired = true; } }
+    // Firestore takes 500 writes per batch
+    function commitOps(ops){
+      let p = Promise.resolve();
+      for(let k = 0; k < ops.length; k += 400){
+        const part = ops.slice(k, k + 400);
+        p = p.then(() => { const b = db.batch(); part.forEach(f => f(b)); return b.commit(); });
+      }
+      return p;
+    }
 
-    return {
-      reset(){ ensure(); S.blob = null; S.url = ''; S.dirty = false; S.imgs = {}; S.busy++; $('railTune').style.display = 'none'; empty(); say('Best: a transparent PNG of the piece, front view. iPhone: press and hold the product in the photo, tap Share, Save to Files, then upload it from Files. Auto cut-out only works on plain, evenly lit backgrounds.', ''); },
-      load(url){ this.reset(); if(url){ S.url = url; paintCurrent(); say('Current cut-out. Replace or remove it below.', ''); } },
-      pending(){ return S.dirty ? (S.blob ? { blob:S.blob } : { clear:true }) : null; },
-      _matte:matte, _prepared:prepared, _S:S
+    function render(){
+      const virt = !!(list && list.some(c => c.virtual));
+      $('catNote').style.display = virt ? 'block' : 'none';
+      $('catList').innerHTML = (list || []).map((c, i) => {
+        const n = prods.filter(p => inCat(p, c.name)).length;
+        const thumb = `<span class="cg-thumbwrap"><button type="button" class="cg-thumb" data-act="photo" aria-label="${c.image ? 'Change' : 'Add'} photo for ${esc(c.name)}">${c.image ? `<img src="${esc(c.image)}" alt="">` : esc(c.name.charAt(0).toUpperCase())}</button><span class="cg-badge" aria-hidden="true">${PENCIL}</span></span>`;
+        if(editing === i){
+          return `<div class="cg-row" data-i="${i}">${thumb}` +
+            `<div class="cg-info cg-editing"><input class="form-input cg-edit" type="text" maxlength="24" value="${esc(c.name)}" aria-label="Category name" autocomplete="off">` +
+            `<div class="cg-editbtns"><button type="button" class="btn-blue" data-act="save">Save</button><button type="button" class="btn-ghost" data-act="cancel">Cancel</button></div></div></div>`;
+        }
+        return `<div class="cg-row" data-i="${i}">${thumb}` +
+          `<div class="cg-info"><div class="cg-name">${esc(c.name)}</div><div class="cg-sub">${n} product${n === 1 ? '' : 's'}</div></div>` +
+          `<div class="cg-actions">` +
+            `<button type="button" class="btn-ghost" data-act="rename">Rename</button>` +
+            `<button type="button" class="btn-ghost" data-act="photo">${c.image ? 'Change photo' : 'Add photo'}</button>` +
+            (c.image ? `<button type="button" class="btn-ghost" data-act="unphoto">Remove photo</button>` : '') +
+            `<button type="button" class="btn-ghost cg-mv" data-act="up" aria-label="Move ${esc(c.name)} up"${i === 0 ? ' disabled' : ''}>${CHEV_UP}</button>` +
+            `<button type="button" class="btn-ghost cg-mv" data-act="down" aria-label="Move ${esc(c.name)} down"${i === list.length - 1 ? ' disabled' : ''}>${CHEV_DN}</button>` +
+            `<button type="button" class="btn-ghost danger" data-act="del">Delete</button>` +
+          `</div></div>`;
+      }).join('');
+      if(editing >= 0){ const inp = document.querySelector('#catList .cg-edit'); if(inp){ inp.focus(); inp.select(); } }
+    }
+    function load(){
+      say(''); editing = -1; photoFor = -1;
+      $('catList').innerHTML = '<p class="empty-note">Loading...</p>'; $('catNote').style.display = 'none';
+      list = null; loading = null;
+      ensure().then(render).catch(err => { $('catList').innerHTML = ''; fail(err); });
+    }
+
+    function move(i, d){
+      const j = i + d; if(j < 0 || j >= list.length) return;
+      say('Saving...');
+      saved().then(() => {
+        const next = list.map(c => ({ ...c })); const t = next[i]; next[i] = next[j]; next[j] = t;
+        const batch = db.batch();
+        next.forEach((c, k) => { c.order = k + 1; batch.update(db.collection('categories').doc(c.id), { order:k + 1 }); });
+        return batch.commit().then(() => { list = next; render(); say(''); });
+      }).catch(fail);
+    }
+    function setImage(i, url){
+      saved().then(() => {
+        const c = list[i]; if(!c) return;
+        return db.collection('categories').doc(c.id).update({ image:url }).then(() => { c.image = url; render(); say(url ? 'Photo saved.' : 'Photo removed.'); });
+      }).catch(fail);
+    }
+    function rename(i, raw){
+      const old = list[i]; if(!old) return;
+      const name = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' ');
+      const back = () => { const b = document.querySelector('#catList .cg-edit'); if(b) b.focus(); };
+      if(!name){ say('Type a name first.', true); back(); return; }
+      if(name.length > 24){ say('Keep the name under 24 letters so it fits under the circle.', true); back(); return; }
+      if(name === old.name){ editing = -1; render(); say(''); return; }
+      if(list.some((c, k) => k !== i && key(c.name) === key(name))){ say(`"${name}" is already there.`, true); back(); return; }
+      say('Saving...');
+      saved().then(() => {
+        const c = list[i], oldKey = key(c.name), moves = [];
+        // every product that sits in this category follows the new name (older products that only had a gender get a proper list now)
+        prods.forEach(p => {
+          const cur = Array.isArray(p.categories) ? p.categories : legacy(p);
+          if(cur.some(x => key(x) === oldKey)) moves.push({ p, next:cur.map(x => key(x) === oldKey ? name : x) });
+        });
+        const ops = [b => b.update(db.collection('categories').doc(c.id), { name:name })]
+          .concat(moves.map(m => b => b.update(db.collection('products').doc(m.p.seed), { categories:m.next })));
+        return commitOps(ops).then(() => {
+          c.name = name; moves.forEach(m => { m.p.categories = m.next; }); editing = -1; render();
+          say(`Renamed to ${name}.` + (moves.length ? ` ${moves.length} product${moves.length === 1 ? '' : 's'} updated.` : ''));
+        });
+      }).catch(fail);
+    }
+    function remove(i){
+      const c = list[i]; if(!c) return;
+      const hit = prods.filter(p => Array.isArray(p.categories) && p.categories.some(x => key(x) === key(c.name)));
+      if(!confirm(`Delete "${c.name}"?` + (hit.length ? ` It will also be removed from ${hit.length} product${hit.length === 1 ? '' : 's'}.` : ''))) return;
+      say('Deleting...');
+      saved().then(() => {
+        const cc = list[i];
+        const ops = [b => b.delete(db.collection('categories').doc(cc.id))]
+          .concat(hit.map(p => b => b.update(db.collection('products').doc(p.seed), { categories:p.categories.filter(x => key(x) !== key(cc.name)) })));
+        return commitOps(ops).then(() => {
+          hit.forEach(p => { p.categories = p.categories.filter(x => key(x) !== key(cc.name)); });
+          list = list.filter(x => x.id !== cc.id); editing = -1; render(); say(`Deleted ${cc.name}.`);
+        });
+      }).catch(fail);
+    }
+
+    $('catList').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]'); if(!btn || btn.disabled || !list) return;
+      const row = btn.closest('.cg-row'), i = row ? +row.dataset.i : -1; if(!(i >= 0) || !list[i]) return;
+      const act = btn.dataset.act;
+      if(act === 'up') move(i, -1);
+      else if(act === 'down') move(i, 1);
+      else if(act === 'photo'){ if(cloudOK()){ photoFor = i; $('catRowFile').click(); } }
+      else if(act === 'unphoto') setImage(i, '');
+      else if(act === 'rename'){ editing = i; say(''); render(); }
+      else if(act === 'save') rename(i, row.querySelector('.cg-edit').value);
+      else if(act === 'cancel'){ editing = -1; say(''); render(); }
+      else if(act === 'del') remove(i);
+    });
+    $('catList').addEventListener('keydown', e => {
+      const row = e.target.closest && e.target.closest('.cg-row'); if(!row || !(editing >= 0)) return;
+      const inp = row.querySelector('.cg-edit'); if(!inp) return;
+      if(e.key === 'Enter' && e.target === inp){ e.preventDefault(); rename(+row.dataset.i, inp.value); }
+      else if(e.key === 'Escape'){ editing = -1; say(''); render(); }
+    });
+    $('catRowFile').addEventListener('change', e => {
+      const f = e.target.files[0], i = photoFor; e.target.value = ''; photoFor = -1;
+      if(!f || !(i >= 0)) return;
+      say('Uploading photo...');
+      uploadToCloudinary(f).then(url => setImage(i, url)).catch(fail);
+    });
+    $('catPickBtn').onclick = () => $('catFile').click();
+    $('catFile').addEventListener('change', e => {
+      pickFile = e.target.files[0] || null; e.target.value = '';
+      $('catPhotoName').textContent = pickFile ? pickFile.name : 'No photo: the store shows an icon';
+    });
+    $('catName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('catAddBtn').click(); } });
+    $('catAddBtn').onclick = () => {
+      const name = $('catName').value.trim().replace(/\s+/g, ' ');
+      if(!name){ say('Type a category name first.', true); $('catName').focus(); return; }
+      if(name.length > 24){ say('Keep the name under 24 letters so it fits under the circle.', true); return; }
+      if(list && list.some(c => key(c.name) === key(name))){ say(`"${name}" is already there.`, true); return; }
+      if(pickFile && !cloudOK()) return;
+      const btn = $('catAddBtn'); btn.disabled = true; say(pickFile ? 'Uploading photo...' : 'Saving...');
+      (pickFile ? uploadToCloudinary(pickFile) : Promise.resolve('')).then(url => saved().then(() => {
+        list = list || [];
+        const order = list.reduce((m, c) => Math.max(m, c.order), 0) + 1;
+        const ref = db.collection('categories').doc();
+        return ref.set({ name, image:url, order }).then(() => { list.push({ id:ref.id, name, image:url, order }); });
+      })).then(() => {
+        $('catName').value = ''; pickFile = null; $('catPhotoName').textContent = 'No photo: the store shows an icon';
+        render(); say(`Added ${name}. It shows on the Home page now.`);
+      }).catch(fail).then(() => { btn.disabled = false; });
     };
+
+    // ---- product form: tick the categories a piece belongs to ----
+    const checked = () => Array.from(document.querySelectorAll('#pCats input:checked')).map(i => i.value);
+    function fillChecks(p){
+      const box = $('pCats'); box.dataset.ready = '';
+      let want = p ? (Array.isArray(p.categories) ? p.categories : legacy(p)) : [];
+      const draw = () => {
+        const have = new Set(want.map(key));
+        box.innerHTML = names().map(n => `<label class="cg-chip"><input type="checkbox" value="${esc(n)}"${have.has(key(n)) ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('');
+        box.dataset.ready = '1';
+      };
+      draw();
+      if(!list) ensure().then(() => { want = checked(); draw(); }, () => {});     // real list arrived: redraw, keep what was ticked
+    }
+    // null while the chips are not drawn yet, so a quick save never wipes a product's categories
+    const selected = () => $('pCats').dataset.ready === '1' ? checked() : null;
+    return { load, fillChecks, selected };
   })();
 
   function resetProductForm(){
-    RailCut.reset();
     editingSeed = null;
     newImageFiles = [];
     keptExistingImages = [];
@@ -1196,13 +1191,13 @@
       row.classList.toggle('disabled', !cb.checked);
     });
     document.getElementById('pGender').value = 'Unisex';
+    CatAdmin.fillChecks(null);
     document.getElementById('pColor').value = 'Black';
     document.getElementById('pComparePrice').value = '';
     document.getElementById('pGst').value = 12;
     document.getElementById('pDelivery').value = 49;
     document.getElementById('productModalTitle').textContent = 'Add Product';
     document.getElementById('submitProductBtn').textContent = 'Add Product';
-    document.getElementById('submitProductBtn').disabled = false;
     renderImageThumbs();
     document.getElementById('uploadStatus').style.display = 'none';
   }
@@ -1234,10 +1229,10 @@
     resetProductForm();
     editingSeed = seed;
     keptExistingImages = (p.images && p.images.length) ? p.images.slice() : (p.imageUrl ? [p.imageUrl] : []);
-    RailCut.load(p.railImage || '');
     document.getElementById('pName').value = p.name;
     document.getElementById('pCat').value = p.cat;
     document.getElementById('pGender').value = p.gender || 'Unisex';
+    CatAdmin.fillChecks(p);
     document.getElementById('pColor').value = p.color || 'Black';
     document.getElementById('pPrice').value = p.price;
     document.getElementById('pComparePrice').value = p.comparePrice || '';
@@ -1287,21 +1282,19 @@
     }
 
     const submitBtn = document.getElementById('submitProductBtn');
-    const rp = RailCut.pending();
     const statusBox = document.getElementById('uploadStatus');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';
     statusBox.style.display = 'block';
-    statusBox.textContent = (newImageFiles.length || (rp && !rp.clear)) ? 'Uploading...' : 'Saving...';
+    statusBox.textContent = newImageFiles.length ? `Uploading ${newImageFiles.length} photo(s)...` : 'Saving...';
 
     const uploadStep = newImageFiles.length
       ? Promise.all(newImageFiles.map(uploadToCloudinary))
       : Promise.resolve([]);
 
     const comparePriceVal = document.getElementById('pComparePrice').value;
-    const railStep = !rp ? Promise.resolve(null) : (rp.clear ? Promise.resolve('') : Promise.resolve(rp.blob).then(b => uploadToCloudinary(new File([b], 'rail.png', { type:'image/png' }))));
 
-    Promise.all([uploadStep, railStep]).then(([newUrls, railUrl])=>{
+    uploadStep.then(newUrls=>{
       const allImages = keptExistingImages.concat(newUrls);
       const data = {
         name: document.getElementById('pName').value.trim(),
@@ -1321,7 +1314,7 @@
         sizes: sizes,
         rating: 4.5
       };
-      if(railUrl !== null) data.railImage = railUrl;
+      const cgSel = CatAdmin.selected(); if(cgSel) data.categories = cgSel;
       const ref = editingSeed ? db.collection('products').doc(editingSeed) : db.collection('products').doc();
       data.seed = ref.id;
       return ref.set(data, { merge:true });
