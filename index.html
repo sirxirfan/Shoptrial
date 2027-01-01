@@ -6,6 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap"></noscript>
 <meta name="theme-color" content="#ffffff">
@@ -1378,8 +1381,6 @@ svg.fx-glint{ filter:brightness(1.9) drop-shadow(0 0 2px #fff); -webkit-mask:lin
 .fx-note{ bottom:calc(env(safe-area-inset-bottom, 0px) + 24px); }
 .fx-v .fx-back text, .fx-v .fx-front text{ font-family:'Archivo',system-ui,sans-serif; }
 
-.fx-ghost.fx-mdl{ background:none; border-radius:0; box-shadow:none; object-fit:fill; }
-
 /* ================= HOME: category circles + trending ================= */
 .cats{ margin:2px -16px 6px; }
 .cats-row{
@@ -1471,7 +1472,7 @@ html[data-motion="reduced"] .page.active{ animation:none; }
 
 .rl2-stage{ --sh:404px; --h:230px; --pill-top:354px; position:relative; height:var(--sh); overflow:hidden; touch-action:pan-y; cursor:grab; outline:none; contain:layout paint;
   -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
-.rl2-stage.drag, .rl2-stage.rot{ cursor:grabbing; }
+.rl2-stage.drag{ cursor:grabbing; }
 .rl2-stage:focus-visible{ box-shadow:inset 0 0 0 2px var(--hl); }
 
 /* the rod: one smooth curve, lowest in the middle, running off both sides of the screen */
@@ -1495,29 +1496,34 @@ html[data-motion="reduced"] .page.active{ animation:none; }
 .rl2-pic{ display:block; width:100%; height:100%; object-fit:contain; object-position:50% 0; pointer-events:none; -webkit-user-drag:none; user-select:none; animation:rl2In .22s ease both; }
 @keyframes rl2In{ from{ opacity:0; } to{ opacity:1; } }
 /* a photo that cannot be cut out hangs as it is */
-.rl2-it.photo .rl2-pic{ object-fit:cover; object-position:50% 50%; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.05), 0 14px 18px -12px rgba(0,0,0,.4); }
+.rl2-box.photo .rl2-pic{ object-fit:cover; object-position:50% 50%; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.05), 0 14px 18px -12px rgba(0,0,0,.4); }
+/* front / back: a piece with a back photo turns over on its own vertical axis (the hook stays put) */
+.rl2-flip{ position:absolute; inset:0; }
+.rl2-it.flippable .rl2-flip{ -webkit-transform-style:preserve-3d; transform-style:preserve-3d; transform:perspective(760px) rotateY(var(--fy, 0deg)); }
+.rl2-it.sel.flippable .rl2-flip{ will-change:transform; }
+.rl2-flip.anim{ transition:transform .52s cubic-bezier(.45,.05,.25,1); }
+.rl2-it.flippable .rl2-box, .rl2-it.flippable .rl2-pic{ -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+.rl2-bk{ transform:rotateY(180deg); }
+.rl2-bk:empty{ background:var(--fill-2); border-radius:8px; }
+.rl2-stage.rot{ cursor:grabbing; }
 /* waiting for the catalogue: plain grey shapes, so nothing jumps when the pieces arrive */
 .rl2-it.sk .rl2-box{ background:var(--fill-2); border-radius:8px; }
 .rl2-it.sk .rl2-turn{ pointer-events:none; }
 
-/* "View details" appears only under the piece that is front-on */
-.rl2-pill{ position:absolute; left:50%; top:var(--pill-top); transform:translateX(-50%); height:34px; padding:0 18px; border:0; border-radius:999px; background:var(--ink); color:var(--paper);
-  font:600 12.5px/1 'Archivo', sans-serif; font-stretch:100%; letter-spacing:0; cursor:pointer; z-index:6; opacity:0; pointer-events:none; transition:opacity .2s ease; -webkit-tap-highlight-color:transparent; }
+/* under the piece that is front-on: "View details", and "See back" when it has a back photo */
+.rl2-bar{ position:absolute; left:0; right:0; top:var(--pill-top); height:34px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; z-index:6; pointer-events:none; }
+.rl2-pill{ grid-column:2; height:34px; padding:0 18px; border:0; border-radius:999px; background:var(--ink); color:var(--paper);
+  font:600 12.5px/1 'Archivo', sans-serif; font-stretch:100%; letter-spacing:0; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s ease; -webkit-tap-highlight-color:transparent; }
 .rl2.has-sel .rl2-pill{ opacity:1; pointer-events:auto; }
 .rl2-pill:active{ opacity:.82; }
 .rl2-pill:focus-visible{ outline:2px solid var(--hl); outline-offset:2px; }
+.rl2-turnbtn{ grid-column:3; justify-self:start; margin-left:8px; display:none; align-items:center; gap:6px; padding:0 14px 0 11px; background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
+.rl2.can-turn .rl2-turnbtn{ display:inline-flex; }
+.rl2-turnbtn svg{ width:15px; height:15px; flex:none; }
 
 html[data-motion="reduced"] .rl2-turn, html[data-motion="reduced"] .rl2-pill{ transition:none; }
 html[data-motion="reduced"] .rl2-pic{ animation:none; }
-
-/* a real 3D piece (a product with a .glb model): the picture is drawn by JS at the current turn angle.
-   The box is only as wide as the piece looks from the side (that is the tap area); the picture may be wider, so turning never cuts it. */
-.rl2-it.mdl .rl2-turn{ transform:perspective(900px) translateZ(0) scale(1); pointer-events:none; }
-.rl2-it.mdl.sel .rl2-turn{ transform:perspective(900px) translateZ(78px) scale(var(--ss, 1.2)); }
-.rl2-cv{ position:absolute; left:50%; top:var(--ct, 0px); width:var(--cw); height:var(--ch); margin-left:calc(var(--cw) / -2); display:block; pointer-events:none; animation:rl2In .22s ease both; }
-/* the tap area is the same box as the picture; JS then checks the garment is really under the finger (transparent corners do not count) */
-.rl2-hit{ position:absolute; left:50%; top:var(--ct, 0px); width:var(--cw); height:var(--ch); margin-left:calc(var(--cw) / -2); pointer-events:auto; }
-html[data-motion="reduced"] .rl2-cv{ animation:none; }
+html[data-motion="reduced"] .rl2-flip.anim{ transition:none; }
 
 /* =========================================================
    DOCK — a glass pill (Home / Products / Orders / Profile) + a round glass search beside it.
@@ -1633,6 +1639,44 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
 /* photo viewer */
 .lightbox-close{ top:calc(16px + env(safe-area-inset-top)); right:max(20px, env(safe-area-inset-right)); }
 .lightbox-dots{ bottom:calc(18px + env(safe-area-inset-bottom)); }
+
+/* ===== product page: whole photo in the same box, bar pinned to the bottom, drag to slide ===== */
+
+/* photo: the box keeps its size, the picture inside is shown whole (smaller), swipe / drag to slide */
+#productDetailPage .pd-carousel{ cursor:grab; background:var(--img-bg); }
+#productDetailPage .pd-carousel-track{ scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+#productDetailPage .pd-carousel-track img{ object-fit:contain; scroll-snap-align:center; scroll-snap-stop:always; -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+#productDetailPage .pd-carousel-track.dragging{ scroll-snap-type:none; cursor:grabbing; }
+#pdCarousel.pd-ghosted img{ visibility:hidden; }
+.pd-ghost.pd-ghost-fade{ transition:opacity .16s ease-out; opacity:0; }
+
+/* bottom bars (product page, cart): fixed to the screen bottom, never inside the scrolling content.
+   Fixed children need the page itself to carry no transform once it is open. */
+#productDetailPage.open, #cartDrawer.open{ transform:none; }
+#productDetailPage{ padding-bottom:calc(76px + max(14px, env(safe-area-inset-bottom))); }
+#cartDrawer{ padding-bottom:calc(112px + max(14px, env(safe-area-inset-bottom))); }
+
+#productDetailPage .pd-actions,
+#cartDrawer #cartFooter{
+  position:fixed; left:0; right:0; bottom:calc(0px - var(--vgap, 0px)); z-index:9; margin:0;
+  background:var(--gl-bar); border-top:0;
+  box-shadow:inset 0 1px 0 var(--gl-hi), 0 -8px 24px rgba(0,0,0,.05);
+}
+#productDetailPage .pd-actions{ padding:12px 20px max(14px, env(safe-area-inset-bottom)); }
+#cartDrawer #cartFooter{ padding:14px 20px max(14px, env(safe-area-inset-bottom)); }
+/* while a scrolled page slides away it is a transformed box again: hold the bar where it was */
+#productDetailPage:not(.open) .pd-actions,
+#cartDrawer:not(.open) #cartFooter{ bottom:calc(0px - var(--vgap, 0px) - var(--st, 0px)); }
+
+/* the bar arrives with the page, not staggered with the text */
+@keyframes pdBarIn{ from{ opacity:0; transform:translateY(100%); } to{ opacity:1; transform:none; } }
+#productDetailPage.pd-rise > .pd-actions{ animation:pdBarIn .42s cubic-bezier(.2,.8,.2,1) .12s both; }
+
+/* keep the document scrollable by a hair even while the page behind is locked (body fixed),
+   so iOS does not resize the layout under the bar */
+@media (hover:none) and (pointer:coarse){
+  html{ min-height:calc(100% + 2px); }
+}
 
 </style>
 
@@ -1837,7 +1881,10 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
         <div class="rl2-stage" id="rl2Stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Pieces on the rail. Slide sideways, or use the left and right arrow keys. Press Enter to see a piece front-on.">
           <svg class="rl2-rod" id="rl2Rod" aria-hidden="true" focusable="false"><path class="rl2-r-sh"/><path class="rl2-r-bs"/><path class="rl2-r-hi"/></svg>
           <div class="rl2-track" id="rl2Track"></div>
-          <button type="button" class="rl2-pill" id="rl2Pill" tabindex="-1">View details</button>
+          <div class="rl2-bar" id="rl2Bar">
+            <button type="button" class="rl2-pill" id="rl2Pill" tabindex="-1">View details</button>
+            <button type="button" class="rl2-pill rl2-turnbtn" id="rl2TurnBtn" tabindex="-1" aria-label="Show the back of this piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span id="rl2TurnTxt">See back</span></button>
+          </div>
         </div>
       </section>
 
@@ -2140,7 +2187,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
       </div>
       <div class="fp-title">Product</div>
     </div>
-    <div class="pd-carousel" id="pdCarousel" onclick="openLightbox()"></div>
+    <div class="pd-carousel" id="pdCarousel"></div>
     <div class="pd-dots" id="pdDots"></div>
     <div class="pd-cat" id="pdCat"></div>
     <div class="pd-name" id="pdName"></div>
@@ -2328,6 +2375,11 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     return `https://picsum.photos/seed/${p.seed}/${w}/${h}`;
   }
   function productImages(p){
+    const a = productImages0(p);
+    if(typeof p.backImage === 'string' && /^https?:/i.test(p.backImage)) a.splice(1, 0, cdnImg(p.backImage, 1200));
+    return a;
+  }
+  function productImages0(p){
     if(p.images && p.images.length) return p.images.map(u=>cdnImg(u, 1200));
     if(p.imageUrl) return [cdnImg(p.imageUrl, 1200)];
     return [`https://picsum.photos/seed/${p.seed}/500/625`];
@@ -2406,14 +2458,34 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     document.getElementById('productCountTag').textContent = products.length + " items";
   }
 
+  const PCACHE_KEY = 'nxt_products_v1';
+  function readProductCache(){
+    try{
+      const o = JSON.parse(localStorage.getItem(PCACHE_KEY) || 'null');
+      if(!o || !Array.isArray(o.list) || !o.list.length || !(Date.now() - o.t < 14 * 864e5)) return null;
+      return o.list.every(p => p && typeof p === 'object' && p.seed && p.name) ? o.list : null;
+    }catch(e){ return null; }
+  }
+  function writeProductCache(js){ try{ localStorage.setItem(PCACHE_KEY, '{"t":' + Date.now() + ',"list":' + js + '}'); }catch(e){} }
+  function clearProductCache(){ try{ localStorage.removeItem(PCACHE_KEY); }catch(e){} }
+  // a price that changed while the catalogue was refreshing must never reach the bag at the old figure
+  function refreshCartPrices(){
+    let changed = false;
+    cartItems.forEach(ci => { const p = products.find(x => x.seed === ci.seed); if(p){ const np = priceForSize(p, ci.size); if(np !== ci.price){ ci.price = np; changed = true; } } });
+    if(changed) renderCart();
+  }
   function loadProductsFromDB(){
     if(!firebaseReady){
       products = defaultProducts.slice();
       renderHomeAndProducts();
       return;
     }
+    const cached = readProductCache();
+    let shownJSON = '';
+    if(cached){ products = cached; shownJSON = JSON.stringify(cached); renderHomeAndProducts(); }
     db.collection('products').get().then(snap=>{
       if(snap.empty){
+        clearProductCache();
         const batch = db.batch();
         defaultProducts.forEach(p=>{
           const ref = db.collection('products').doc(p.seed);
@@ -2423,11 +2495,16 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
           .then(()=>{ products = defaultProducts.slice(); renderHomeAndProducts(); })
           .catch(err=>{ console.warn('product seed failed', err); products = defaultProducts.slice(); renderHomeAndProducts(); });
       } else {
-        products = snap.docs.map(d=>({ seed: d.id, ...d.data() }));
-        renderHomeAndProducts();
+        const fresh = snap.docs.map(d=>({ seed: d.id, ...d.data() }));
+        let js = ''; try{ js = JSON.stringify(fresh); }catch(e){}
+        if(!cached || js !== shownJSON){
+          products = fresh; renderHomeAndProducts(); refreshCartPrices();
+          if(js) writeProductCache(js);
+        }
       }
     }).catch(err=>{
       console.warn('product load failed', err);
+      if(cached) return;                                   // offline or slow: keep the last catalogue on screen
       products = defaultProducts.slice();
       renderHomeAndProducts();
     });
@@ -2590,7 +2667,6 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
   function openProductDetail(seed, cardEl){
     const p = products.find(x=>x.seed===seed);
     detailProduct = p;
-    try{ if(window.NXModel) NXModel.warm(p); }catch(_){}
     detailSize = p.sizes[0];
     detailQty = 1;
     const oos = (p.stock !== undefined && p.stock <= 0);
@@ -4784,25 +4860,31 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     // the hero only drifts while it is on screen (no wasted frames when the person has scrolled down to the rack)
     let heroSeen = true;
     try{ const he = byId('heroSection'); if(he && window.IntersectionObserver){ new IntersectionObserver(es=>{ heroSeen = es[es.length - 1].isIntersecting; }).observe(he); } }catch(e){}
-    function point(x, y){ st.tx = clamp3((x / innerWidth - .5) * 2, -1, 1); st.ty = clamp3((y / innerHeight - .5) * 2, -1, 1); st.last = performance.now(); }
+    function point(x, y){ st.tx = clamp3((x / innerWidth - .5) * 2, -1, 1); st.ty = clamp3((y / innerHeight - .5) * 2, -1, 1); st.last = performance.now(); wake(); }
     addEventListener('pointermove', e=>{ if(e.pointerType === 'touch' && !e.isPrimary) return; point(e.clientX, e.clientY); }, { passive:true });
     addEventListener('deviceorientation', e=>{
       if(e.gamma == null || e.beta == null) return;
-      st.tx = clamp3(e.gamma / 28, -1, 1); st.ty = clamp3((e.beta - 55) / 28, -1, 1); st.last = performance.now();
+      st.tx = clamp3(e.gamma / 28, -1, 1); st.ty = clamp3((e.beta - 55) / 28, -1, 1); st.last = performance.now(); wake();
     }, { passive:true });
-    let lastX = 9, lastY = 9;
+    let lastX = 9, lastY = 9, wasOff = true, timer = 0;
     let railEl = null;
+    const DRIFT_MS = 7000;                                                         // it drifts by itself for a few seconds after the last touch, eases back to the centre and then the loop sleeps
+    const later = ms => { timer = setTimeout(()=>{ timer = 0; requestAnimationFrame(frame); }, ms); };
+    function wake(){ if(timer){ clearTimeout(timer); timer = 0; requestAnimationFrame(frame); } }
     function frame(t){
       railEl = railEl || byId('rail');
       const busy = railEl && /\b(moving|focus|touched)\b/.test(railEl.className);              // the rack is being played with: keep the main thread for it
       const tg = (document.hidden || busy) ? [] : targets();
-      if(!tg.length){ setTimeout(()=>requestAnimationFrame(frame), 250); return; }      // nothing to move: wake up 4x a second, not 60x
-      const on = motionOn();
-      const idle = on && t - st.last > 2600;
-      if(idle) setTimeout(()=>requestAnimationFrame(frame), 24); else requestAnimationFrame(frame);     // idle drift is slow: ~30 updates a second is plenty
-      if(!on){ st.tx = st.ty = 0; }
-      else if(idle){ st.tx = Math.sin(t / 2700) * .6; st.ty = Math.cos(t / 3400) * .4; }
+      if(!tg.length){ wasOff = true; later(250); return; }                          // nothing to move: wake up 4x a second, not 60x
+      if(wasOff){ wasOff = false; if(t - st.last > 2600) st.last = t - 2600; }       // just came back on screen: a few seconds of drift again
+      const on = motionOn(), quiet = t - st.last;
+      const drift = on && quiet > 2600 && quiet < 2600 + DRIFT_MS, rest = !on || quiet >= 2600 + DRIFT_MS;
+      if(rest){ st.tx = st.ty = 0; }
+      else if(drift){ st.tx = Math.sin(t / 2700) * .6; st.ty = Math.cos(t / 3400) * .4; }
       st.x += (st.tx - st.x) * .07; st.y += (st.ty - st.y) * .07;
+      if(rest && Math.abs(st.x) < .002 && Math.abs(st.y) < .002) later(250);       // settled at the centre: sleep until the next touch
+      else if(drift) later(24);                                                      // idle drift is slow: ~30 updates a second is plenty
+      else requestAnimationFrame(frame);
       if(Math.abs(st.x - lastX) < .002 && Math.abs(st.y - lastY) < .002) return;
       lastX = st.x; lastY = st.y;
       const px = st.x.toFixed(3), py = st.y.toFixed(3);
@@ -4945,16 +5027,17 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     [].forEach.call(pg.children, (el, i)=> el.style.setProperty('--k', i));
     pg.classList.remove('pd-rise'); void pg.offsetWidth;
     pg.classList.add('pd-measure', 'open');
-    const to = car.getBoundingClientRect();
+    const tr0 = byId('pdTrack') && byId('pdTrack').children[0];
+    const to = pdContain(car.getBoundingClientRect(), tr0 && tr0.naturalWidth ? tr0 : img0);   // the photo sits whole inside its box
     const ghost = pdGhost(img0.currentSrc || img0.src, from);
-    car.style.visibility = 'hidden';
+    car.classList.add('pd-ghosted');
     pg.classList.add('pd-rise');
     const pageAnim = pg.animate([{ opacity:0, transform:'translateY(22px)' }, { opacity:1, transform:'none' }], { duration:380, easing:EASE_OUT, fill:'both' });
     const gAnim = ghost.animate(rectFrames(from, to), { duration:540, easing:EASE_OUT, fill:'forwards' });
     let done = false;
     const finish = ()=>{
       if(done) return; done = true;
-      car.style.visibility = ''; ghost.remove(); pageAnim.cancel(); pg.classList.remove('pd-measure'); pdBusy = false;
+      car.classList.remove('pd-ghosted'); ghost.classList.add('pd-ghost-fade'); setTimeout(()=> ghost.remove(), 200); pageAnim.cancel(); pg.classList.remove('pd-measure'); pdBusy = false;
       setTimeout(()=> pg.classList.remove('pd-rise'), 1300);
     };
     gAnim.onfinish = finish; setTimeout(finish, 900);
@@ -4968,11 +5051,11 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     const car = byId('pdCarousel');
     const active = byId('pdTrack') && byId('pdTrack').children[pdActiveIdx];
     const to = imgEl ? imgEl.getBoundingClientRect() : null;
-    const from = car.getBoundingClientRect();
+    const from = pdContain(car.getBoundingClientRect(), active);
     if(!to || !active || !motionOn() || !pg.animate || pg.scrollTop > 8 || to.bottom < 70 || to.top > innerHeight - 70){ pg.classList.remove('open'); return; }
     pdBusy = true;
     const ghost = pdGhost(active.currentSrc || active.src, from);
-    car.style.visibility = 'hidden';
+    car.classList.add('pd-ghosted');
     pg.classList.add('pd-measure');
     const pageAnim = pg.animate([{ opacity:1 }, { opacity:0 }], { duration:300, easing:'ease-out', fill:'forwards' });
     const gAnim = ghost.animate(rectFrames(from, to), { duration:440, easing:EASE_OUT, fill:'forwards' });
@@ -4980,7 +5063,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     const finish = ()=>{
       if(done) return; done = true;
       pg.classList.remove('open'); void pg.offsetWidth;
-      car.style.visibility = ''; ghost.remove(); pageAnim.cancel(); pg.classList.remove('pd-measure', 'pd-rise'); pdBusy = false;
+      car.classList.remove('pd-ghosted'); ghost.remove(); pageAnim.cancel(); pg.classList.remove('pd-measure', 'pd-rise'); pdBusy = false;
     };
     gAnim.onfinish = finish; setTimeout(finish, 800);
   }
@@ -5145,7 +5228,11 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
   function fxSrcRect(img){
     const r = img.getBoundingClientRect();
     const ok = r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-    if(ok) return { left:r.left, top:r.top, width:r.width, height:r.height };
+    if(ok){
+      // a photo shown whole inside its box: fly the picture itself, not the empty bands around it
+      try{ if(img.naturalWidth > 0 && getComputedStyle(img).objectFit === 'contain'){ const c = pdContain(r, img); return { left:c.left, top:c.top, width:c.width, height:c.height }; } }catch(e){}
+      return { left:r.left, top:r.top, width:r.width, height:r.height };
+    }
     return { left:innerWidth / 2 - 55, top:innerHeight * .3, width:110, height:138 };
   }
   const fxDecode = (src, ms)=> new Promise(res=>{
@@ -5310,12 +5397,6 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     return true;
   }
 
-  // ---- 3D models: a product that has a .glb flies / drops in as the model (the photo is always the fallback) ----
-  const fxProd = seed => { try{ return (seed && products.find(x => x.seed === seed)) || (seed && detailProduct && detailProduct.seed === seed ? detailProduct : null) || null; }catch(_){ return null; } };
-  const fxModelP = p => (p && window.NXModel && NXModel.has(p) && NXModel.supported()) ? p : null;
-  const fxImgSeed = new WeakMap();                                 // photo element -> the product it belongs to
-  const fxSeedOf = el => { const c = el && el.closest ? el.closest('.card') : null, m = c && /openProductDetail\('([^']+)'/.exec(c.getAttribute('onclick') || ''); return m ? m[1] : null; };
-
   // ---- ADD TO CART: the cart glides in, the photo flies into it, the cart shrinks into the cart icon ----
   const FXC_MAX = 20;                                        // the cart pile shows up to this many pieces (the newest ones)
   const FXC_ROT = [-7, 4, -3, 6, -5, 3];
@@ -5347,10 +5428,6 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     const srcs = cartItems.slice(0, -1).slice(-(FXC_MAX - 1)).map(fxLineSrc);
     srcs.push(srcImg.currentSrc || srcImg.src);
     const n = srcs.length;
-    // the newest line's 3D model (when the product has one): it flies in instead of the photo
-    const ll = cartItems[cartItems.length - 1], mp = fxModelP(ll && fxProd(ll.seed));
-    let men = mp ? NXModel.peekFor(mp) : null, mReady = !mp || !!men, fm = null, fmL = null, useM = null, fmYaw = 9;
-    if(mp && !men){ NXModel.getFor(mp).then(e => { men = e; }, ()=>{}).then(()=>{ mReady = true; }); setTimeout(()=>{ mReady = true; }, 700); }
 
     const art = fxCartArt();
     const layer = document.createElement('div'); layer.className = 'fx-layer cr-layer';
@@ -5378,18 +5455,6 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     let ready = false; const ok = ()=>{ ready = true; };
     if(fl.decode) fl.decode().then(ok, ok); else if(fl.complete) ok(); else { fl.onload = ok; fl.onerror = ok; }
     setTimeout(ok, 700);
-    // the model's picture (a transparent canvas, the same centre as the photo's slot); drawn once now, then re-drawn while it turns
-    const mkModel = ()=>{
-      if(fm || !men) return;
-      try{
-        const hg = Math.min(rs.h * .9, rs.w * 1.3 / Math.max(.6, men.sx)), L = NXModel.layout(men, hg, Math.min(window.devicePixelRatio || 1, 2) * K, 1.25);
-        const cv = document.createElement('canvas'); cv.width = L.pw; cv.height = L.ph; cv.className = 'fx-ghost fx-mdl';
-        cv.style.cssText = `width:${L.cw}px;height:${L.ch}px;opacity:0;`;
-        if(!NXModel.paint(men, cv, 0)) return;
-        fm = cv; fmL = L; fmYaw = 0; v.insertBefore(cv, frontEl);
-      }catch(e){ console.warn('3D cart piece off:', e && e.message); }
-    };
-    const PM = (x, y, sc, ro)=> `translate(${x + (rs.w - fmL.cw) / 2}px,${y + (rs.h - fmL.ch) / 2}px) rotate(${ro}deg) scale(${sc})`;
     const op0 = parseFloat(getComputedStyle(srcImg).opacity) || 1, pOp = srcImg.style.opacity, pTr = srcImg.style.transition;
 
     let closed = false, ticks = 0, last = 0, t = 0, waited = 0, raf = 0;
@@ -5409,16 +5474,8 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
       v.style.transform = T(s[0], s[1], s[2], s[3], s[4]); v.style.opacity = String(op);
       if(glint){ const gp = (100 - 100 * ((Math.max(0, tt) % 1300) / 1300)).toFixed(1) + '% 0'; glint.style.webkitMaskPosition = gp; glint.style.maskPosition = gp; }       // the shine sweeps across the metal
       const u = (tt - lead) / FXC.fly;
-      if(u <= 0){ fl.style.opacity = '0'; if(fm) fm.style.opacity = '0'; }
-      else {
-        const f = fxKF(u >= 1 ? 1 : FXC_FE(u), F);
-        if(useM === null){ mkModel(); useM = !!fm; }                    // decided once, when the flight starts
-        if(useM){
-          const yw = -.8 * Math.sin(Math.PI * Math.min(1, u));         // it turns a little on the way and lands front-on
-          if(Math.abs(yw - fmYaw) > .012){ NXModel.paint(men, fm, yw); fmYaw = yw; }
-          fl.style.opacity = '0'; fm.style.opacity = '1'; fm.style.transform = PM(f[0], f[1], f[2], rs.r);
-        } else { fl.style.opacity = '1'; fl.style.transform = P(f[0], f[1], f[2], rs.r); }
-      }
+      if(u <= 0){ fl.style.opacity = '0'; }
+      else { const f = fxKF(u >= 1 ? 1 : FXC_FE(u), F); fl.style.opacity = '1'; fl.style.transform = P(f[0], f[1], f[2], rs.r); }
       const ni = tt < land ? 0 : FXC_E(Math.min(1, (tt - land) / 250)), no = tt < leaveAt ? 1 : 1 - FXC_E(Math.min(1, (tt - leaveAt) / 200));
       note.style.opacity = String(ni * no); note.style.transform = 'translate(-50%,' + ((1 - ni) * 14) + 'px)';
       // the photo it came from dims while its twin is away
@@ -5442,10 +5499,9 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
       ticks++;
       const dt = last ? Math.min(now - last, 34) : 0; last = now;
       if(ticks < 3) return;                                                // paint the art first
-      if(ticks === 3){ if(men) mkModel(); render(0); return; }
-      if(!fm && men && useM === null) mkModel();                           // the model arrived while the cart was still gliding in
+      if(ticks === 3){ render(0); return; }
       let step = dt;
-      if(!(ready && mReady) && t + step > lead - 40 && waited < 700){ const stop = Math.max(0, lead - 40 - t); waited += step - stop; step = stop; }   // wait (briefly) for the photo to decode
+      if(!ready && t + step > lead - 40 && waited < 700){ const stop = Math.max(0, lead - 40 - t); waited += step - stop; step = stop; }   // wait (briefly) for the photo to decode
       t += step;
       render(t);
       runMarks(false);
@@ -5587,21 +5643,14 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     const finish = ()=>{
       if(closed) return; closed = true;
       cancelAnimationFrame(raf); clearTimeout(wd);
-      items.forEach(it => {
-        S.remove(it);
-        if(it.userData.model){ it.traverse(o => { if(o.userData.ownMat && o.material){ [].concat(o.material).forEach(m => m.dispose()); } }); return; }     // a model: only its own material copies go (geometry + textures are shared)
-        if(it.material.map){ it.material.map.dispose(); it.material.map = null; } it.material.dispose();
-      });
+      items.forEach(it => { S.remove(it); if(it.material.map){ it.material.map.dispose(); it.material.map = null; } it.material.dispose(); });
       bag.visible = false; if(gleam) gleam.offset.x = .6;
       try{ R.setSize(4, 4, false); }catch(e){}
       layer.remove(); fxBusy = false; fxCur = null;
       proceed();
     };
-    // a product with a 3D model goes into the bag as the model (waits a moment for it; the photo is the fallback)
-    const mods = imgs.map(im => { const p = fxModelP(fxProd(fxImgSeed.get(im))); return p ? Promise.race([NXModel.getFor(p).catch(()=> null), new Promise(r => setTimeout(()=> r(null), 900))]) : Promise.resolve(null); });
-    return Promise.all([Promise.all(imgs.map(fxTexFor)), Promise.all(mods)]).then(([ims, ens]) => {
-      const okIms = [];
-      imgs.forEach((_, i)=>{ if(ims[i] || ens[i]) okIms.push({ im:ims[i], en:ens[i] }); });
+    return Promise.all(imgs.map(fxTexFor)).then(ims => {
+      const okIms = ims.filter(Boolean);
       if(closed){ return true; }
       if(!okIms.length){ closed = true; layer.remove(); return false; }
       const n = okIms.length, W = innerWidth, H = innerHeight;
@@ -5609,18 +5658,11 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
       C.aspect = W / H; C.position.set(0, 0, H / 2 / Math.tan(Math.PI / 12)); C.updateProjectionMatrix();
       const fit = Math.min(.9, W / 440), y = -H * .17, msg = layer.querySelector('.nb-msg'), glow = layer.querySelector('.nb-glow');
       const step = Math.min(.55, 4 / n), end = .9 + (n - 1) * step + 1;          // the more pieces, the quicker they follow each other
-      items = okIms.map(o => {
-        if(o.en){
-          try{ const g = NXModel.mesh(o.en, 108); g.visible = false; g.userData.ax = 1; S.add(g); return g; }
-          catch(e){ console.warn('3D bag piece off:', e && e.message); if(!o.im) throw e; }
-        }
-        const im = o.im, tx = new THREE.Texture(im); tx.encoding = THREE.sRGBEncoding; tx.needsUpdate = true;
+      items = okIms.map(im => {
+        const tx = new THREE.Texture(im); tx.encoding = THREE.sRGBEncoding; tx.needsUpdate = true;
         const q = fxPiece(tx); q.visible = false; q.userData.ax = Math.max(.8, Math.min(1.25, (im.naturalWidth / im.naturalHeight) / .75));
         S.add(q); return q;
       });
-      // models: compile + upload them now (tiny, off to the side of the action), so no piece stutters when it drops in
-      const mdl = items.filter(q => q.userData.model);
-      if(mdl.length){ try{ mdl.forEach(q => { q.visible = true; q.position.set(0, 0, 0); q.scale.setScalar(.02); }); R.render(S, C); mdl.forEach(q => { q.visible = false; }); }catch(e){} }
       bag.visible = true;
       let lastMsg = '';
       function draw(ms){
@@ -5631,7 +5673,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
           const s = .8 + i * step, p = fxSoft(fxSeg(t, s, s + 1)), side = i % 2 ? 1 : -1;
           q.visible = t > s && p < 1;
           q.position.set(side * (1 - p) * 70 * fit, y + (1 - p) * 280 * fit, 0);
-          q.rotation.set(0, side * -.35 * (1 - p) + (q.userData.model ? side * -.95 * (1 - p) : 0), side * .16 * (1 - p));
+          q.rotation.set(0, side * -.35 * (1 - p), side * .16 * (1 - p));
           const k = fit * (.7 + .3 * fxOut5(fxSeg(t, s, s + .35)) - .08 * p);
           q.scale.set(k * q.userData.ax, k, k);
           knock += Math.sin(fxSeg(t, s + .85, s + 1.2) * Math.PI);
@@ -5678,13 +5720,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     if(t.id === 'checkoutBtn') imgs = Array.from(document.querySelectorAll('#cartItemsList .cart-item img'));
     else if(t.id === 'pdBuyNow'){ const tr = byId('pdTrack'); if(tr) imgs = [tr.children[pdActiveIdx] || tr.children[0]]; }
     else { const c = t.closest('.card'); const im = c && c.querySelector('.img-wrap img'); if(im) imgs = [im]; }
-    imgs = imgs.filter(Boolean).slice(0, 40);
-    try{
-      if(t.id === 'checkoutBtn') Array.from(document.querySelectorAll('#cartItemsList .cart-item')).forEach((el, i) => { const im = el.querySelector('img'); if(im && cartItems[i]) fxImgSeed.set(im, cartItems[i].seed); });
-      else if(t.id === 'pdBuyNow'){ if(detailProduct && imgs[0]) fxImgSeed.set(imgs[0], detailProduct.seed); }
-      else { const sd = fxSeedOf(t); if(sd && imgs[0]) fxImgSeed.set(imgs[0], sd); }
-    }catch(_){}
-    return imgs;
+    return imgs.filter(Boolean).slice(0, 40);
   }
   const FX_BUY = '#checkoutBtn, #pdBuyNow, .buy-btn';
   // get ready early: the library at idle time, the photo the moment a finger lands on Buy
@@ -5695,11 +5731,7 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     document.addEventListener('pointerdown', function(e){
       const b = e.target && e.target.closest ? e.target.closest(FX_BUY) : null;
       if(!b){ if(!sd) fxWarm3(); return; }
-      fxWarm3(); fxBuyImgs(b).forEach(im => { try{ fxTexFor(im); const q = fxModelP(fxProd(fxImgSeed.get(im))); if(q) NXModel.warm(q); }catch(_){} });
-    }, { capture:true, passive:true });
-    document.addEventListener('pointerdown', function(e){                              // the + button on a card: get its model ready
-      const a = e.target && e.target.closest ? e.target.closest('.add-btn') : null; if(!a) return;
-      try{ const q = fxModelP(fxProd(fxSeedOf(a))); if(q) NXModel.warm(q); }catch(_){}
+      fxWarm3(); fxBuyImgs(b).forEach(im => { try{ fxTexFor(im); }catch(_){} });
     }, { capture:true, passive:true });
   })();
 
@@ -5728,251 +5760,6 @@ html.is-app.has-inset[data-theme="dark"]::before{ background:linear-gradient(180
     try{ started = fxRun('bag', imgs, hooks); }catch(err){ console.error(err); fxBusy = false; fxCur = null; }
     if(started){ e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
-// =====================================================================================================
-//  3D PRODUCT MODELS (.glb)  ->  window.NXModel
-//  Loads a .glb, stands it up, fits it to a height of 1 and draws it at any turn angle into a plain 2D canvas
-//  (a "sprite" - no WebGL canvas ever sits in the page), or hands a THREE group to another scene (the paper bag).
-//  Nothing here runs unless a product actually has a model. Same file is used by the store and by the admin preview.
-// =====================================================================================================
-window.NXModel = (function(){
-  'use strict';
-  const D2R = Math.PI / 180, FOV = 16, FRAME_H = 1.1, MAXT = 1024;
-  const LIB = {
-    three: ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'],
-    gltf:  ['https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js', 'https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js'],
-    draco: ['https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js', 'https://unpkg.com/three@0.128.0/examples/js/loaders/DRACOLoader.js']
-  };
-  const DRACO_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.4.1/';
-
-  // ---------- libraries (three.js is shared with the paper bag when the store already loads it) ----------
-  function script(urls, test){
-    return new Promise(res => {
-      const at = i => {
-        if(test()) return res(true);
-        if(i >= urls.length) return res(false);
-        const s = document.createElement('script'); s.src = urls[i]; s.async = true;
-        s.onload = () => { if(test()) res(true); else { s.remove(); at(i + 1); } };
-        s.onerror = () => { s.remove(); at(i + 1); };
-        document.head.appendChild(s);
-      };
-      at(0);
-    });
-  }
-  let threeP = null, libP = null, dracoP = null, libFail = 0;
-  function loadThree(){
-    if(window.THREE) return Promise.resolve(true);
-    if(typeof fxLoadThree === 'function') return Promise.resolve(fxLoadThree()).then(ok => !!(ok && window.THREE));
-    return threeP || (threeP = script(LIB.three, () => !!window.THREE).then(ok => { if(!ok) threeP = null; return ok; }));
-  }
-  function libs(){
-    if(libP) return libP;
-    if(Date.now() - libFail < 20000) return Promise.resolve(false);
-    libP = loadThree().then(ok => ok && script(LIB.gltf, () => !!(window.THREE && THREE.GLTFLoader))).then(ok => { if(!ok){ libP = null; libFail = Date.now(); } return !!ok; });
-    return libP;
-  }
-  function dracoLib(){
-    return dracoP || (dracoP = script(LIB.draco, () => !!(window.THREE && THREE.DRACOLoader)).then(ok => { if(!ok){ dracoP = null; throw new Error('Draco decoder not available'); } return true; }));
-  }
-
-  // ---------- the one hidden renderer that draws every sprite ----------
-  let R = null, scene = null, cam = null, glDead = false;
-  function ensureR(){
-    if(R && scene) return R;
-    if(glDead || !window.THREE) return null;
-    try{
-      const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
-      R = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'low-power' });
-      R.setPixelRatio(1); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0x000000, 0);
-      scene = new THREE.Scene();
-      cam = new THREE.PerspectiveCamera(FOV, 1, .1, 40);
-      // soft studio: a grey room with a few bright panels (so cloth is lit evenly) + one key light from the front-left-top (so folds show)
-      const room = new THREE.Scene(); room.background = new THREE.Color(0x3a3a3a);
-      [[0xffffff, 0, 6, 2, 7], [0xffffff, -6, 2, 4, 6], [0xe9eefc, 6, 1, 3, 5], [0xffffff, 0, -3, 7, 6]].forEach(a => {
-        const q = new THREE.Mesh(new THREE.PlaneGeometry(a[4], a[4]), new THREE.MeshBasicMaterial({ color: a[0], side: THREE.DoubleSide }));
-        q.position.set(a[1], a[2], a[3]); q.lookAt(0, 0, 0); room.add(q);
-      });
-      scene.environment = new THREE.PMREMGenerator(R).fromScene(room, .04).texture;
-      const key = new THREE.DirectionalLight(0xffffff, .36); key.position.set(-1.2, 2, 3); scene.add(key);
-      cv.addEventListener('webglcontextlost', e => { e.preventDefault(); R = null; scene = null; cam = null; });
-      return R;
-    }catch(e){
-      R = null; scene = null; cam = null; glDead = true; return null;
-    }
-  }
-
-  // ---------- loading ----------
-  const raws = new Map(), ents = new Map(), done = new Map(), failed = new Map();
-  function fetchBuf(url){
-    const ac = ('AbortController' in window) ? new AbortController() : null;
-    const to = setTimeout(() => { try{ ac && ac.abort(); }catch(e){} }, 45000);
-    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ac ? ac.signal : undefined })
-      .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-      .finally(() => clearTimeout(to));
-  }
-  function sniff(buf){
-    try{
-      const dv = new DataView(buf);
-      if(dv.getUint32(0, true) !== 0x46546C67) return '';
-      const len = dv.getUint32(12, true);
-      const txt = new TextDecoder().decode(new Uint8Array(buf, 20, Math.max(0, Math.min(len, buf.byteLength - 20))));
-      if(txt.indexOf('EXT_meshopt_compression') >= 0 || txt.indexOf('KHR_meshopt_compression') >= 0) return 'meshopt';
-      if(txt.indexOf('KHR_draco_mesh_compression') >= 0) return 'draco';
-    }catch(e){}
-    return '';
-  }
-  function parse(buf, draco){
-    return new Promise((res, rej) => {
-      let tm = setTimeout(() => rej(new Error('model took too long to read')), 40000);
-      const ok = g => { clearTimeout(tm); res(g); }, bad = e => { clearTimeout(tm); rej(e instanceof Error ? e : new Error(String((e && e.message) || e || 'bad model file'))); };
-      // r128's loader picks "ImageBitmap" textures whenever the browser has them, which Safari flips/loses; the plain image loader works everywhere.
-      // The loader picks its texture reader while parse() starts, so the switch only has to last for this call.
-      const cib = window.createImageBitmap;
-      try{
-        const L = new THREE.GLTFLoader();
-        if(draco && THREE.DRACOLoader){ const dl = new THREE.DRACOLoader(); dl.setDecoderPath(DRACO_PATH); L.setDRACOLoader(dl); }
-        const data = (new Uint8Array(buf, 0, 1)[0] === 0x7b) ? new TextDecoder().decode(buf) : buf;
-        window.createImageBitmap = undefined;
-        L.parse(data, '', ok, bad);
-      }catch(e){ bad(e); }
-      finally{ window.createImageBitmap = cib; }
-    });
-  }
-  function shrink(t){
-    if(!t || !t.image) return t;
-    const im = t.image, w = im.width || im.naturalWidth || 0, h = im.height || im.naturalHeight || 0;
-    if(w && h){
-      const s = Math.min(1, MAXT / Math.max(w, h));
-      if(s < 1){
-        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
-        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        t.image = c;
-      }
-    }
-    t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.needsUpdate = true;
-    return t;
-  }
-  // every cloth gets the same plain matte material (keeps its picture + colour) - much lighter on a phone than big normal / roughness maps
-  function plain(m){
-    const n = new THREE.MeshStandardMaterial({
-      color: m.color ? m.color.clone() : new THREE.Color(0xffffff),
-      map: m.map ? shrink(m.map) : null,
-      vertexColors: !!m.vertexColors,
-      roughness: .88, metalness: 0, side: THREE.DoubleSide,
-      transparent: !!m.transparent, opacity: m.opacity === undefined ? 1 : m.opacity, alphaTest: m.alphaTest || 0
-    });
-    ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap', 'bumpMap', 'lightMap'].forEach(k => { if(m[k] && m[k] !== m.map && m[k].dispose) m[k].dispose(); });
-    if(m.dispose) m.dispose();
-    return n;
-  }
-  function tidy(sc){
-    const kill = [];
-    sc.traverse(o => { if(o.isLight || o.isCamera) kill.push(o); });
-    kill.forEach(o => o.parent && o.parent.remove(o));
-    sc.traverse(o => {
-      if(!o.isMesh) return;
-      const was = o.material, list = Array.isArray(was) ? was : [was], now = list.map(plain);
-      o.material = Array.isArray(was) ? now : now[0];
-      o.castShadow = o.receiveShadow = false;
-    });
-  }
-  function rawLoad(url){
-    let p = raws.get(url);
-    if(p) return p;
-    p = libs().then(ok => { if(!ok) throw new Error('3D library could not be loaded (check the internet)'); return fetchBuf(url); })
-      .then(buf => {
-        const need = sniff(buf);
-        if(need === 'meshopt') throw new Error('This model uses Meshopt compression. Export it as a normal .glb.');
-        return (need === 'draco' ? dracoLib() : Promise.resolve(true)).then(() => parse(buf, need === 'draco'));
-      })
-      .then(g => {
-        const sc = g.scene || (g.scenes && g.scenes[0]);
-        if(!sc) throw new Error('the file has no model in it');
-        tidy(sc); return sc;
-      });
-    raws.set(url, p);
-    p.catch(() => { raws.delete(url); failed.set(url, Date.now()); });
-    return p;
-  }
-  // stand it up (tilt / turn chosen in the admin), centre it, and scale it to a height of exactly 1
-  function derive(raw, turn, tilt){
-    const holder = new THREE.Group(), fixed = new THREE.Group(), inner = raw.clone(true);
-    fixed.rotation.set((tilt || 0) * D2R, (turn || 0) * D2R, 0);
-    fixed.add(inner); holder.add(fixed);
-    const box = new THREE.Box3().setFromObject(holder);
-    if(box.isEmpty()) throw new Error('the model is empty');
-    const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-    if(!(size.y > 1e-6)) throw new Error('the model has no height');
-    fixed.position.copy(c).negate();
-    holder.scale.setScalar(1 / size.y);
-    let tris = 0;
-    inner.traverse(o => { if(o.isMesh && o.geometry){ const g = o.geometry; tris += g.index ? g.index.count / 3 : (g.attributes.position ? g.attributes.position.count / 3 : 0); } });
-    const sx = size.x / size.y, sz = size.z / size.y;
-    return { holder, sx, sz, R: .5 * Math.hypot(sx, sz), tris: Math.round(tris) };
-  }
-
-  const keyOf = (u, t, k) => u + '|' + (t || 0) + '|' + (k || 0);
-  function get(url, turn, tilt){
-    const key = keyOf(url, turn, tilt);
-    if(ents.has(key)) return ents.get(key);
-    if(failed.has(url) && Date.now() - failed.get(url) < 45000) return Promise.reject(new Error('this model failed to load'));
-    const p = rawLoad(url).then(raw => { const e = derive(raw, turn, tilt); e.url = url; e.turn = turn || 0; e.tilt = tilt || 0; done.set(key, e); return e; });
-    ents.set(key, p);
-    p.catch(() => { ents.delete(key); });
-    return p;
-  }
-  const peek = (url, turn, tilt) => done.get(keyOf(url, turn, tilt)) || null;
-  function ref(p){
-    const u = p && typeof p.model3d === 'string' ? p.model3d.trim() : '';
-    if(!/^(https:\/\/|blob:)/i.test(u)) return null;
-    const n = v => (((+v || 0) % 360) + 360) % 360;
-    return { url: u, turn: n(p.modelTurn), tilt: n(p.modelTilt) };
-  }
-  const has = p => !!ref(p);
-  const getFor = p => { const r = ref(p); return r ? get(r.url, r.turn, r.tilt) : Promise.reject(new Error('no model')); };
-  const peekFor = p => { const r = ref(p); return r ? peek(r.url, r.turn, r.tilt) : null; };
-  function warm(p){ const r = ref(p); if(r) get(r.url, r.turn, r.tilt).catch(() => {}); }
-  function forget(url){
-    raws.delete(url); failed.delete(url);
-    [...ents.keys()].forEach(k => { if(k.indexOf(url + '|') === 0){ ents.delete(k); done.delete(k); } });
-  }
-
-  // ---------- drawing ----------
-  // size of the sprite canvas for a piece whose garment is `hg` css px tall (room around it so nothing is cut while it turns)
-  function layout(en, hg, dpr, boost){
-    const fw = Math.max(.55, 2 * en.R * 1.2), cw = fw * hg, ch = FRAME_H * hg, k = (dpr || 1) * (boost || 1.3);
-    let pw = Math.round(cw * k), ph = Math.round(ch * k);
-    if(ph > 720){ const s = 720 / ph; pw = Math.round(pw * s); ph = 720; }
-    return { cw, ch, pw, ph, top: -(FRAME_H - 1) / 2 * hg, hg };
-  }
-  // how wide the garment looks from a given turn angle (radians) - used for the tap area and the spacing
-  const sideW = (en, yaw, hg) => (en.sx * Math.abs(Math.cos(yaw)) + en.sz * Math.abs(Math.sin(yaw))) * hg;
-  function paint(en, cv, yaw, o){
-    const r = ensureR(); if(!r || !en || !cv) return false;
-    const W = cv.width, H = cv.height; if(!W || !H) return false;
-    try{
-      if(r.domElement.width !== W || r.domElement.height !== H) r.setSize(W, H, false);
-      const fh = (o && o.fh) || FRAME_H, cy = (o && o.cy) || 0, d = (fh / 2) / Math.tan(FOV * D2R / 2);
-      cam.aspect = W / H; cam.position.set(0, cy, d); cam.lookAt(0, cy, 0); cam.updateProjectionMatrix();
-      en.holder.rotation.y = yaw || 0;
-      scene.add(en.holder);
-      r.render(scene, cam);
-      scene.remove(en.holder);
-      const x = cv.getContext('2d'); x.clearRect(0, 0, W, H); x.drawImage(r.domElement, 0, 0, W, H);
-      return true;
-    }catch(e){ try{ scene && scene.remove(en.holder); }catch(_){} return false; }
-  }
-  // a THREE group of the model `height` units tall, for another scene (shares geometry + textures with the sprite copy)
-  function mesh(en, height){
-    const g = new THREE.Group(), h = en.holder.clone(true);
-    // own material copies (cheap: the textures + geometry stay shared), so the other scene can be lit its own way and cleaned up without touching the sprites
-    h.traverse(o => { if(o.isMesh && o.material){ o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone(); o.userData.ownMat = true; o.frustumCulled = false; } });
-    h.scale.multiplyScalar(height); h.rotation.set(0, 0, 0);
-    g.add(h); g.userData.model = true; return g;
-  }
-  function supported(){ return !glDead; }
-
-  return { has, ref, get, peek, getFor, peekFor, warm, forget, layout, sideW, paint, mesh, supported, FRAME_H, FOV, _n: () => ({ raws: raws.size, ents: ents.size, done: done.size, dead: glDead, r: !!R }) };
-})();
 
 // ---------------------------------------------------------------
 // HOME: one line of category circles (Men, Boys, Women, Kids ... managed from the admin panel) + the trending cards
@@ -6052,20 +5839,20 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
 
 // =====================================================================
 // ON THE RAIL (home, under the category circles). Pieces hang in ONE line from a curved rod.
-// Slide it either way (it loops). Tap a piece: it steps straight forward and turns to face you, with "View details" under it.
+// Slide it either way (it loops). Tap a piece: it steps straight forward and turns to face you (the FRONT), with "View details" under it.
+// A piece that has a back photo can be turned over: drag it sideways (or press "See back") and the back shows; turn again for the front.
 // Nothing else moves: no swing, no bounce, no tilt. The loop only runs while something is moving.
 // =====================================================================
 (function(){
-  const stage = byId('rl2Stage'), track = byId('rl2Track'), root = byId('rail2'), rodSvg = byId('rl2Rod'), pill = byId('rl2Pill');
+  const stage = byId('rl2Stage'), track = byId('rl2Track'), root = byId('rail2'), rodSvg = byId('rl2Rod'), pill = byId('rl2Pill'), turnBtn = byId('rl2TurnBtn'), turnTxt = byId('rl2TurnTxt');
   if(!stage || !track || !root || !rodSvg || !pill) return;
 
   const MAXN = 10;                       // pieces on the rail
   const YAW = -64, FWD = 78, PERSP = 900; // side-on angle while hanging, how far a tapped piece steps forward (px), perspective
   const Y0 = 20, HOOK = 26;              // rod height in the stage, length of the hook wire
   const FR = 3.1, KS = 140, CS = 23.7;   // glide friction, snap spring (critically damped: no overshoot)
+  const FLIP_K = 0.9, FLIP_MS = 540;      // degrees of turn per px of finger travel, how long a turn takes to settle
   const clamp = (v, a, b)=> v < a ? a : (v > b ? b : v);
-  const TAU = Math.PI * 2, SIDE = YAW * Math.PI / 180;       // real 3D pieces: same side-on angle the flat pieces use
-  const GH = 0.8, ROTK = 0.011, TURN_MS = 430, BOOST = 1.45;   // garment height / box height, radians per px when turning by hand, tap-turn time, sprite sharpness
   const mod = (a, m)=> ((a % m) + m) % m;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const motionOn = ()=> document.documentElement.getAttribute('data-motion') !== 'reduced';
@@ -6074,6 +5861,7 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   let list = [], n = 0, K = 0, els = [], sig = '', gen = 0, loaded = false;
   let pos = 0, vel = 0, tgt = 0, mode = 'idle', sel = -1, running = false, last = 0, drag = null;
   const assets = new Map();              // seed -> Promise of { kind:'cut'|'photo', src, asp }
+  const backAssets = new Map();          // same, for the back photo
 
   // ---- sizes come from the width of the stage ----
   function measure(){
@@ -6094,7 +5882,6 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   }
   function sizeItem(k){
     const o = els[k]; if(!o) return;
-    if(o.m){ fitModel(k); return; }
     const a = o.asset;
     const w = a ? Math.round(H * (a.kind === 'photo' ? 0.8 : clamp(a.asp, 0.5, 1.2))) : Math.round(H * 0.46);
     o.root.style.setProperty('--w', w + 'px');
@@ -6208,9 +5995,7 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   });
   const toUrl = cv => new Promise(res => { try{ cv.toBlob(b => res(b ? URL.createObjectURL(b) : cv.toDataURL('image/png')), 'image/png'); }catch(e){ res(cv.toDataURL('image/png')); } });
   const nextTurn = ()=> new Promise(r => (window.requestIdleCallback ? requestIdleCallback(()=> r(), { timeout:160 }) : setTimeout(r, 30)));
-  function makeAsset(p){
-    const photo = productImg(p, 320, 400);
-    const src = p.railImage ? cdnImg(p.railImage, 700) : photo;
+  function cutOut(src, photo){
     return loadCors(src).then(im => {
       let r = null;
       try{ r = matte(im); }catch(e){ r = null; }
@@ -6219,6 +6004,11 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
       return toUrl(r.canvas).then(u => ({ kind:'cut', src:u, asp:r.canvas.width / r.canvas.height }));
     }, ()=> ({ kind:'photo', src:photo, asp:0.8 }));
   }
+  function makeAsset(p){
+    const photo = productImg(p, 320, 400);
+    return cutOut(p.railImage ? cdnImg(p.railImage, 700) : photo, photo);
+  }
+  const hasBack = i => { const p = list[i]; return !!(p && typeof p.backImage === 'string' && /^https?:/i.test(p.backImage)); };
   function assetOf(i){
     const p = list[i]; if(!p) return Promise.resolve(null);
     const key = p.seed + '|' + (p.railImage || (p.images && p.images[0]) || p.imageUrl || '');
@@ -6228,13 +6018,28 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   function paintAsset(i, a){
     if(!a) return;
     for(let k = i; k < K; k += n){
-      const o = els[k]; if(!o || o.m) continue;
+      const o = els[k]; if(!o) continue;
       o.asset = a;
-      const box = o.root.querySelector('.rl2-box');
+      const box = o.root.querySelector('.rl2-fr');
       box.innerHTML = '<img class="rl2-pic" alt="' + esc(list[i].name) + '" src="' + esc(a.src) + '" draggable="false" decoding="async">';
-      o.root.classList.remove('sk'); o.root.classList.toggle('photo', a.kind === 'photo');
+      o.root.classList.remove('sk'); box.classList.toggle('photo', a.kind === 'photo');
       sizeItem(k);
     }
+  }
+  // the back photo: prepared the moment its piece is tapped (the front is always shown first)
+  function paintBack(i, a){
+    if(!a) return;
+    for(let k = i; k < K; k += n){
+      const o = els[k], b = o && o.root.querySelector('.rl2-bk'); if(!b) continue;
+      b.innerHTML = '<img class="rl2-pic" alt="' + esc(list[i].name) + ', back" src="' + esc(a.src) + '" draggable="false" decoding="async">';
+      b.classList.toggle('photo', a.kind === 'photo');
+    }
+  }
+  function ensureBack(i){
+    if(!hasBack(i)) return Promise.resolve(null);
+    const p = list[i], key = p.seed + '|b|' + p.backImage, g = gen;
+    if(!backAssets.has(key)){ const u = cdnImg(p.backImage, 640); backAssets.set(key, cutOut(u, u)); }
+    return backAssets.get(key).then(a => { if(g === gen) paintBack(i, a); return a; });
   }
   async function fillAll(myGen){
     const order = []; for(let a = 0; a < n; a++){ const i = a % 2 ? n - Math.ceil(a / 2) : a / 2; if(order.indexOf(i) < 0) order.push(i); }   // the middle first, then outwards
@@ -6248,127 +6053,40 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
     }
   }
 
-  // ---- real 3D pieces: a product with a .glb model hangs as a picture of the model, drawn at the current turn angle ----
-  //      side-on on the rod -> front-on when tapped -> turned by hand (never by itself). Pieces without a model are untouched.
-  const ease3 = u => 1 - Math.pow(1 - u, 3);
-  const modelRef = p => { const r = window.NXModel && NXModel.ref(p); return r ? r.url + '/' + r.turn + '/' + r.tilt : ''; };
-  const dprNow = ()=> Math.min(window.devicePixelRatio || 1, 3);
-  function drawM(k){ const o = els[k]; if(o && o.m) NXModel.paint(o.m.en, o.m.cv, o.m.yaw); }
-  function fitModel(k){
-    const o = els[k], m = o && o.m; if(!m) return;
-    const hg = Math.round(H * GH), L = NXModel.layout(m.en, hg, dprNow(), BOOST), st = o.root.style;
-    st.setProperty('--w', Math.max(56, Math.round(NXModel.sideW(m.en, SIDE, hg) * 1.04)) + 'px');   // the box (and tap area) is only as wide as the piece looks from the side
-    st.setProperty('--cw', Math.round(L.cw) + 'px'); st.setProperty('--ch', Math.round(L.ch) + 'px');
-    st.setProperty('--ct', Math.round(L.top) + 'px'); st.setProperty('--gh', hg + 'px');
-    st.setProperty('--ss', clamp((W * 0.92) / Math.max(1, m.en.sx * hg * 1.095), 1, 1.25).toFixed(3));   // how much bigger it gets when front-on (never wider than the screen)
-    if(!m.L || m.L.pw !== L.pw || m.L.ph !== L.ph){ m.cv.width = L.pw; m.cv.height = L.ph; m.L = L; drawM(k); } else m.L = L;
-  }
-  function paintModel(i, en){
-    const probe = document.createElement('canvas'); probe.width = 32; probe.height = 32;
-    if(!NXModel.paint(en, probe, SIDE)) return false;                 // no WebGL on this phone: the flat piece stays
-    for(let k = i; k < K; k += n){
-      const o = els[k]; if(!o) continue;
-      if(!o.m){
-        const cv = document.createElement('canvas'), hit = document.createElement('div');
-        cv.className = 'rl2-cv'; cv.setAttribute('aria-hidden', 'true'); hit.className = 'rl2-hit';
-        o.m = { en:en, cv:cv, yaw:(k === sel ? 0 : SIDE), L:null, anim:false, from:0, to:0, t0:0 };
-        const box = o.root.querySelector('.rl2-box'), turn = o.root.querySelector('.rl2-turn');
-        box.innerHTML = ''; box.appendChild(cv); turn.appendChild(hit);
-        o.root.classList.add('mdl'); o.root.classList.remove('sk', 'photo');
-      } else o.m.en = en;
-      fitModel(k);
-    }
-    return true;
-  }
-  async function upgradeAll(myGen){
-    if(!window.NXModel) return;
-    const order = []; for(let a = 0; a < n; a++){ const i = a % 2 ? n - Math.ceil(a / 2) : a / 2; if(order.indexOf(i) < 0) order.push(i); }
-    const todo = order.filter(i => NXModel.has(list[i]));
-    let at = 0;
-    const run = async ()=>{
-      while(at < todo.length){
-        const i = todo[at++]; if(myGen !== gen) return;
-        let en = null; try{ en = await NXModel.getFor(list[i]); }catch(e){ en = null; }
-        if(myGen !== gen) return;
-        if(!en) continue;
-        while(drag && drag.moved){ await new Promise(r => setTimeout(r, 140)); if(myGen !== gen) return; }
-        paintModel(i, en);
-        await nextTurn();
-      }
-    };
-    await Promise.all([run(), run()]);                                 // two downloads at a time
-  }
-  function alphaAt(cv, x, y){
-    const r = cv.getBoundingClientRect(); if(!r.width || !r.height) return 0;
-    const px = Math.round((x - r.left) / r.width * cv.width), py = Math.round((y - r.top) / r.height * cv.height);
-    if(px < 0 || py < 0 || px >= cv.width || py >= cv.height) return 0;
-    try{
-      const x0 = Math.max(0, px - 5), y0 = Math.max(0, py - 5), w = Math.min(cv.width - x0, 11), h = Math.min(cv.height - y0, 11);
-      const d = cv.getContext('2d').getImageData(x0, y0, w, h).data; let m = 0;
-      for(let i = 3; i < d.length; i += 4) if(d[i] > m) m = d[i];
-      return m;
-    }catch(e){ return 255; }
-  }
-  function pick(x, y){                                                // which piece is under the finger (top-most first)
-    const all = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
-    for(const el of all){
-      const it = el.closest ? el.closest('.rl2-it') : null;
-      if(!it || !track.contains(it) || it.classList.contains('sk')) continue;
-      const k = +it.dataset.k, o = els[k];
-      if(o && o.m){ if(el.classList.contains('rl2-hit') && alphaAt(o.m.cv, x, y) > 24) return k; continue; }
-      return k;                                                       // a flat piece: its whole box counts, as before
-    }
-    return -1;
-  }
-  let yRun = false;
-  function turnTo(k, to){
-    const o = els[k], m = o && o.m; if(!m) return;
-    const t = m.yaw + (mod(to - m.yaw + Math.PI, TAU) - Math.PI);       // the short way round
-    if(!motionOn()){ m.anim = false; m.yaw = t; drawM(k); return; }
-    m.from = m.yaw; m.to = t; m.t0 = performance.now(); m.anim = true;
-    if(!yRun){ yRun = true; requestAnimationFrame(yTick); }
-  }
-  function yTick(now){
-    let busy = false;
-    for(let k = 0; k < els.length; k++){
-      const m = els[k] && els[k].m; if(!m || !m.anim) continue;
-      const u = clamp((now - m.t0) / TURN_MS, 0, 1);
-      m.yaw = m.from + (m.to - m.from) * ease3(u);
-      if(u >= 1){ m.anim = false; m.yaw = m.to; } else busy = true;
-      drawM(k);
-    }
-    if(busy) requestAnimationFrame(yTick); else yRun = false;
-  }
-
   // ---- the ring of pieces: the list is repeated if the screen is wider than the list ----
   function itemHTML(k){
     return '<div class="rl2-it sk" data-k="' + k + '">' +
       '<svg class="rl2-hook" viewBox="-7 -6 14 36" aria-hidden="true"><path d="M0 30V0C0 -6 7 -6 7 0"/></svg>' +
-      '<div class="rl2-turn"><div class="rl2-box"></div></div></div>';
+      '<div class="rl2-turn"><div class="rl2-flip"><div class="rl2-box rl2-fr"></div></div></div></div>';
   }
   function ringSize(){ const need = Math.ceil((W + 2.4 * SP) / SP) + 1; return Math.max(n, n * Math.ceil(need / Math.max(1, n))); }
   function build(){
     loaded = true;
     const src = (typeof products !== 'undefined' && products ? products : []).slice(0, MAXN);
-    const s = src.map(p => p.seed + '|' + (p.railImage || (p.images && p.images[0]) || p.imageUrl || '') + '|' + modelRef(p)).join('~');
+    const s = src.map(p => p.seed + '|' + (p.railImage || (p.images && p.images[0]) || p.imageUrl || '') + '|' + (p.backImage || '')).join('~');
     if(s === sig && els.length) return;
     sig = s; list = src; n = list.length;
     root.hidden = n === 0;
-    gen++; sel = -1; root.classList.remove('has-sel'); mode = 'idle'; vel = 0;
+    gen++; sel = -1; root.classList.remove('has-sel', 'can-turn'); mode = 'idle'; vel = 0;
     measure();
     K = n ? ringSize() : 0;
     track.innerHTML = Array.from({ length:K }, (_, k) => itemHTML(k)).join('');
-    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false }));
+    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false, fy:0, face:0 }));
+    els.forEach((o, k)=>{                                                  // a piece with a back photo gets its (still empty) back side now, so nothing is created when it is tapped
+      if(!hasBack(k % n)) return;
+      o.root.classList.add('flippable');
+      const b = document.createElement('div'); b.className = 'rl2-box rl2-bk'; o.root.querySelector('.rl2-flip').appendChild(b);
+    });
     pos = 0; tgt = 0;
     els.forEach((o, k)=> sizeItem(k));
     render();
-    if(n){ const g = gen; setTimeout(()=>{ fillAll(g).then(()=> upgradeAll(g)); }, 400); }          // let the first paint and the intro finish before the pictures are prepared
+    if(n){ const g = gen; setTimeout(()=> fillAll(g), 400); }          // let the first paint and the intro finish before the pictures are prepared
   }
   // before the catalogue arrives: a few grey shapes on the rod, so the page does not jump when the pieces come in
   function skeleton(){
     measure(); K = 7; n = 0; list = [];
     track.innerHTML = Array.from({ length:K }, (_, k) => itemHTML(k)).join('');
-    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false }));
+    els = Array.prototype.map.call(track.children, r => ({ root:r, asset:null, off:false, fy:0, face:0 }));
     els.forEach((o, k)=> sizeItem(k)); render();
   }
 
@@ -6407,22 +6125,40 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
     mode = 'snap'; kick();
   }
 
+  // ---- front / back ----
+  const flipOf = o => o && o.root.querySelector('.rl2-flip');
+  const canTurn = k => k >= 0 && k < K && n > 0 && hasBack(k % n);
+  function setFy(k, deg, anim){
+    const o = els[k], f = flipOf(o); if(!o || !f) return;
+    o.fy = deg; clearTimeout(o.fyT);
+    if(anim && motionOn()){ f.classList.add('anim'); o.fyT = setTimeout(()=> f.classList.remove('anim'), FLIP_MS + 80); }
+    else f.classList.remove('anim');
+    f.style.setProperty('--fy', deg + 'deg');
+  }
+  function syncBar(){
+    const can = sel >= 0 && canTurn(sel), back = !!(can && els[sel] && els[sel].face);
+    root.classList.toggle('can-turn', can);
+    if(!turnBtn) return;
+    turnBtn.tabIndex = can ? 0 : -1;
+    if(turnTxt) turnTxt.textContent = back ? 'See front' : 'See back';
+    turnBtn.setAttribute('aria-label', back ? 'Show the front of this piece' : 'Show the back of this piece');
+  }
+  function turnTo(k, face){ const o = els[k]; if(!o) return; o.face = face; setFy(k, face ? 180 : 0, true); syncBar(); }
+  function toggleTurn(){ if(sel < 0 || !canTurn(sel)) return; turnTo(sel, els[sel].face ? 0 : 1); }
+
   // ---- looking closer ----
   function select(k){
-    const prev = sel;
     sel = k; root.classList.add('has-sel');
-    els.forEach((o, i)=> o.root.classList.toggle('sel', i === k));
-    if(prev >= 0 && prev !== k) turnTo(prev, SIDE);                 // the one that was front-on goes back to hanging side-on
-    turnTo(k, 0);                                                   // 3D piece: turns to face you
+    els.forEach((o, i)=>{ o.root.classList.toggle('sel', i === k); if(i !== k && o.fy){ o.face = 0; setFy(i, 0, true); } });      // another piece that was turned over goes back to its front
     pill.tabIndex = 0;
+    if(canTurn(k)) ensureBack(k % n);
+    syncBar();
     snapTo(k + K * Math.round((pos - k) / K));                      // slide it to the middle of the rod, straight along the line
   }
   function unselect(){
     if(sel < 0) return;
-    const was = sel;
-    if(els[sel]) els[sel].root.classList.remove('sel');
-    sel = -1; root.classList.remove('has-sel'); pill.tabIndex = -1;
-    turnTo(was, SIDE);
+    if(els[sel]){ els[sel].root.classList.remove('sel'); if(els[sel].fy){ els[sel].face = 0; setFy(sel, 0, true); } }      // it turns back to the front while it turns side-on
+    sel = -1; root.classList.remove('has-sel'); pill.tabIndex = -1; syncBar();
   }
   function openDetail(k){
     const p = list[mod(k, n)]; if(!p) return;
@@ -6435,28 +6171,23 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
     if(!n || (e.target.closest && e.target.closest('.rl2-pill'))) return;
     const moving = mode === 'coast' || mode === 'snap';
     if(moving){ mode = 'idle'; vel = 0; }                              // a touch stops a gliding rail
-    const hk = pick(e.clientX, e.clientY), so = sel >= 0 ? els[sel] : null;
-    let rot = false;                                                                           // a finger on the front-on 3D piece turns it
-    if(so && so.m){
-      if(hk === sel) rot = true;
-      else if(hk < 0){ const r = so.m.cv.getBoundingClientRect(); rot = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }   // its picture box counts for turning, so a narrow side view is easy to grab
-    }
-    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, p0:pos, moved:false, interrupted:moving, rot:rot, k:hk, y0:rot ? so.m.yaw : 0, raf:0, pts:[[performance.now(), e.clientX]] };
+    const onSel = !moving && sel >= 0 && canTurn(sel) && !!(e.target.closest && e.target.closest('.rl2-it.sel .rl2-turn'));      // a finger on the front-on piece that has a back: sideways = turn it
+    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, p0:pos, moved:false, interrupted:moving, turn:onSel, f0:onSel ? (els[sel].fy || 0) : 0, fy:null, raf:0, pts:[[performance.now(), e.clientX]] };
   });
   stage.addEventListener('pointermove', e=>{
     if(!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if(drag.rot){
+    if(drag.turn){
       if(!drag.moved){
-        if(Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        if(Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
         drag.moved = true; stage.classList.add('rot');
+        const o = els[sel], f = flipOf(o); if(f){ clearTimeout(o.fyT); f.classList.remove('anim'); }
         try{ stage.setPointerCapture(e.pointerId); }catch(_){}
       }
-      const so = els[sel], d0 = drag;
-      if(so && so.m){
-        so.m.anim = false; so.m.yaw = d0.y0 + dx * ROTK;               // follows the finger, stops where it stops
-        if(!d0.raf) d0.raf = requestAnimationFrame(()=>{ d0.raf = 0; drawM(sel); });
-      }
+      const d0 = drag; d0.fy = clamp(d0.f0 + dx * FLIP_K, -180, 180);
+      if(!d0.raf) d0.raf = requestAnimationFrame(()=>{ d0.raf = 0; if(sel >= 0 && els[sel]) setFy(sel, d0.fy, false); });
+      const tn = performance.now(); d0.pts.push([tn, e.clientX]);
+      while(d0.pts.length > 5 || (d0.pts.length > 1 && tn - d0.pts[0][0] > 90)) d0.pts.shift();
       return;
     }
     if(!drag.moved){
@@ -6473,11 +6204,17 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
   function endDrag(e, cancelled){
     if(!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
-    stage.classList.remove('drag');
+    stage.classList.remove('drag', 'rot');
     try{ stage.releasePointerCapture(e.pointerId); }catch(_){}
-    if(d.rot){
-      stage.classList.remove('rot'); if(d.raf){ cancelAnimationFrame(d.raf); d.raf = 0; }
-      if(d.moved){ drawM(sel); if(d.interrupted) snapTo(Math.round(pos)); return; }
+    if(d.turn && d.moved){                                              // let go: settle on the front or the back, whichever is nearer (a quick flick counts)
+      if(d.raf) cancelAnimationFrame(d.raf);
+      if(sel < 0 || !els[sel]) return;
+      const tn = performance.now(), a = d.pts[0], b = d.pts[d.pts.length - 1];
+      const v = (tn - b[0] < 90 && b[0] > a[0]) ? ((b[1] - a[1]) / (b[0] - a[0])) * FLIP_K : 0;     // degrees per ms
+      const proj = (d.fy == null ? d.f0 : d.fy) + v * 140;
+      const target = Math.abs(proj) > 90 ? (proj < 0 ? -180 : 180) : 0;
+      els[sel].face = target ? 1 : 0; setFy(sel, target, true); syncBar();
+      return;
     }
     if(d.moved){
       const now = performance.now(), a = d.pts[0], b = d.pts[d.pts.length - 1];
@@ -6490,21 +6227,24 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
     }
     if(cancelled) return;
     if(d.interrupted){ snapTo(Math.round(pos)); return; }
-    const k = d.k;                                                                                     // a tap
-    if(!(k >= 0)){ unselect(); return; }
+    const it = e.target && e.target.closest ? e.target.closest('.rl2-it') : null;                     // a tap
+    if(!it || it.classList.contains('sk')){ unselect(); return; }
+    const k = +it.dataset.k;
     if(k === sel) openDetail(k); else select(k);
   }
   stage.addEventListener('pointerup', e=> endDrag(e, false));
   stage.addEventListener('pointercancel', e=> endDrag(e, true));
   pill.addEventListener('click', ()=>{ if(sel >= 0) openDetail(sel); });
+  if(turnBtn) turnBtn.addEventListener('click', toggleTurn);
   stage.addEventListener('keydown', e=>{
     if(!n) return;
     if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); unselect(); snapTo(Math.round(pos) + (e.key === 'ArrowRight' ? 1 : -1)); }
     else if(e.key === 'Enter' || e.key === ' '){
-      if(e.target === pill) return;
+      if(e.target === pill || e.target === turnBtn) return;
       e.preventDefault(); const k = mod(Math.round(pos), K); if(sel === k) openDetail(k); else select(k);
     }
     else if(e.key === 'Escape'){ unselect(); }
+    else if(e.key === 't' || e.key === 'T'){ toggleTurn(); }
   });
   let wheelAt = 0;
   stage.addEventListener('wheel', e=>{
@@ -6516,7 +6256,7 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
 
   // ---- hooks ----
   window.renderRail2 = build;
-  window.__rail2 = { get pos(){ return pos; }, get sel(){ return sel; }, get K(){ return K; }, get n(){ return n; }, get mode(){ return mode; }, get running(){ return running; }, get SP(){ return SP; }, get W(){ return W; }, get H(){ return H; }, get SAG(){ return SAG; }, els:()=> els, models:()=> els.map(o => o.m ? { yaw:o.m.yaw, anim:o.m.anim, pw:o.m.cv.width, ph:o.m.cv.height, cw:o.m.L && o.m.L.cw, ch:o.m.L && o.m.L.ch } : null), get yRunning(){ return yRun; }, pick:(x, y)=> pick(x, y), upgrade:()=> upgradeAll(gen), assetsReady:()=> Promise.all(Array.from({ length:n }, (_, i) => assetOf(i))) };
+  window.__rail2 = { get pos(){ return pos; }, get sel(){ return sel; }, get K(){ return K; }, get n(){ return n; }, get mode(){ return mode; }, get running(){ return running; }, get SP(){ return SP; }, get W(){ return W; }, get H(){ return H; }, get SAG(){ return SAG; }, get fy(){ return sel >= 0 && els[sel] ? els[sel].fy : null; }, get face(){ return sel >= 0 && els[sel] ? els[sel].face : null; }, els:()=> els, assetsReady:()=> Promise.all(Array.from({ length:n }, (_, i) => assetOf(i))) };
   if('ResizeObserver' in window) new ResizeObserver(()=>{
     const w = stage.clientWidth;
     if(!w || w === stage.__w) return;
@@ -6621,6 +6361,96 @@ window.nxtSetCategories = list => paintCats(list, true);      // test hook
     addEventListener('resize', measure); addEventListener('orientationchange', ()=>setTimeout(measure, 350)); addEventListener('pageshow', measure);
     setTimeout(measure, 600);
   })();
+
+// =========================================================
+// PRODUCT PAGE — drag the photo to slide, bottom bar stays put
+// =========================================================
+(function(){
+  const root = document.documentElement;
+  const pg = document.getElementById('productDetailPage'), cart = document.getElementById('cartDrawer');
+  const car = document.getElementById('pdCarousel');
+
+  // mouse drag (a finger already swipes the track natively)
+  if(car){
+    let d = null;
+    car.addEventListener('pointerdown', e=>{
+      if(e.pointerType !== 'mouse' || e.button !== 0) return;
+      const tr = document.getElementById('pdTrack');
+      if(!tr || tr.children.length < 2) return;
+      d = { id:e.pointerId, x:e.clientX, s:tr.scrollLeft, tr, moved:false };
+    });
+    window.addEventListener('pointermove', e=>{
+      if(!d || e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x;
+      if(!d.moved){
+        if(Math.abs(dx) < 4) return;
+        d.moved = true; d.tr.classList.add('dragging');
+        try{ car.setPointerCapture(e.pointerId); }catch(_){}
+      }
+      d.tr.scrollLeft = d.s - dx;
+      e.preventDefault();
+    }, { passive:false });
+    const end = e=>{
+      if(!d || e.pointerId !== d.id) return;
+      const o = d; d = null;
+      if(!o.moved) return;
+      const w = o.tr.clientWidth || 1, dx = e.clientX - o.x, last = o.tr.children.length - 1;
+      let i = Math.round(o.tr.scrollLeft / w);
+      if(Math.abs(dx) > 40) i = Math.max(0, Math.min(last, Math.round(o.s / w) + (dx < 0 ? 1 : -1)));
+      o.tr.classList.remove('dragging');
+      o.tr.scrollTo({ left:i * w, behavior:'smooth' });
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    car.addEventListener('dragstart', e=> e.preventDefault());
+  }
+
+  // a scrolled page that slides away becomes a transformed box: remember how far it was scrolled so its bar does not jump
+  [pg, cart].forEach(el=>{
+    if(!el) return;
+    let was = el.classList.contains('open');
+    new MutationObserver(()=>{
+      const now = el.classList.contains('open');
+      if(was && !now) el.style.setProperty('--st', el.scrollTop + 'px');
+      was = now;
+    }).observe(el, { attributes:true, attributeFilter:['class'] });
+  });
+
+  // installed app on iPhone: if the layout viewport ends above the real screen bottom, push the bars down by that gap
+  const standalone = ()=> navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  function measureGap(){
+    let g = 0;
+    try{
+      const vv = window.visualViewport;
+      if(vv && standalone()){
+        g = Math.round(vv.height + vv.offsetTop - root.clientHeight);
+        if(!(g >= 6 && g <= 120)) g = 0;
+      }
+    }catch(e){ g = 0; }
+    const cur = root.style.getPropertyValue('--vgap');
+    if(cur !== g + 'px') root.style.setProperty('--vgap', g + 'px');
+  }
+  measureGap();
+  window.addEventListener('resize', measureGap);
+  window.addEventListener('orientationchange', ()=> setTimeout(measureGap, 300));
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', measureGap);
+  [pg, cart].forEach(el=>{
+    if(!el) return;
+    new MutationObserver(()=>{
+      if(!el.classList.contains('open')) return;
+      measureGap(); setTimeout(measureGap, 120); setTimeout(measureGap, 500);
+    }).observe(el, { attributes:true, attributeFilter:['class'] });
+  });
+})();
+
+// the picture drawn whole inside its box (object-fit: contain): where it really sits
+function pdContain(r, im){
+  const nw = im && im.naturalWidth, nh = im && im.naturalHeight;
+  if(!nw || !nh || !r.width || !r.height) return r;
+  const s = Math.min(r.width / nw, r.height / nh), w = nw * s, h = nh * s;
+  const left = r.left + (r.width - w) / 2, top = r.top + (r.height - h) / 2;
+  return { left, top, width:w, height:h, right:left + w, bottom:top + h };
+}
 
 </script>
 </body>
